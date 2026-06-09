@@ -1,50 +1,34 @@
-# Welcome to your Expo app 👋
+# Letsema Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Native Expo SDK 54 migration of the Letsema React web app.
 
-## Get started
+## What Is Migrated
 
-1. Install dependencies
+- Shared Firebase backend configuration.
+- Email/password authentication.
+- Expo Router navigation with customer tabs and protected role routes.
+- Customer marketplace: Today, Browse, Kitchens, Specials, Favourites, Price Discovery, Cart, Orders, Addresses, Profile.
+- Dynamic meal detail and kitchen profile screens.
+- Cart persistence with Zustand and AsyncStorage.
+- Firestore order creation and delivery tracking document creation.
+- Seller dashboard, order controls, menu management, add-meal flow, and specials management.
+- Driver delivery dashboard.
+- Admin overview and kitchen partner status controls.
+- Cloudinary mobile image uploads.
+- Expo push-token registration helper.
+- Letsema brand colors from the web Tailwind theme.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Validation
 
 ```bash
-npm run reset-project
+npx expo install --check
+npx expo lint
+npx expo export --platform web
+npx expo start --clear --port 8099
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+All of the above were run successfully during migration.
 
-## Learn more
+## Notes
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This app intentionally does not copy web-only libraries such as React Router, Vite, Headless UI, Framer Motion, or DOM APIs. Screens are rebuilt as native React Native surfaces while preserving the Firebase data model and core business workflows.

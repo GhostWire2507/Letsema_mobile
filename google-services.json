@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "532740729413",
+    "project_id": "letsema-90d16",
+    "storage_bucket": "letsema-90d16.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:532740729413:android:7ad4d29a93eb386573912c",
+        "android_client_info": {
+          "package_name": "com.skhaftin.letsema"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDOAtE0mDVzHhbeTSPPTJJdt6QnmuvcrIA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

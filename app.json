@@ -12,6 +12,12 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.skhaftin.letsema",
+      "googleServicesFile": "./google-services.json",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "RECEIVE_BOOT_COMPLETED"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -24,6 +30,12 @@
     "web": {
       "output": "static",
       "favicon": "./assets/images/favicon.png"
+    },
+    "notification": {
+      "icon": "./assets/images/icon.png",
+      "color": "#3A7D44",
+      "androidMode": "default",
+      "androidCollapsedTitle": "Letsema"
     },
     "plugins": [
       "expo-router",
@@ -38,11 +50,24 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-secure-store",
+      "expo-notifications"
     ],
     "experiments": {
-      "typedRoutes": true,
+      "typedRoutes": false,
       "reactCompiler": true
+    },
+    "extra": {
+      "EXPO_PUBLIC_FIREBASE_API_KEY": "AIzaSyDOAtE0mDVzHhbeTSPPTJJdt6QnmuvcrIA",
+      "EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN": "letsema-90d16.firebaseapp.com",
+      "EXPO_PUBLIC_FIREBASE_PROJECT_ID": "letsema-90d16",
+      "EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET": "letsema-90d16.firebasestorage.app",
+      "EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID": "532740729413",
+      "EXPO_PUBLIC_FIREBASE_APP_ID": "1:532740729413:android:7ad4d29a93eb386573912c",
+      "EXPO_PUBLIC_FIREBASE_DATABASE_URL": "https://letsema-90d16-default-rtdb.firebaseio.com",
+      "EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME": "letsema_cloud",
+      "EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET": "letsema_unsigned"
     }
   }
 }
