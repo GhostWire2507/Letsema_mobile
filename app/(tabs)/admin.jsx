@@ -38,7 +38,7 @@ export default function AdminScreen() {
     [orders]
   );
   const activeDeliveries = useMemo(
-    () => orders.filter((order) => [OrderStatus.READY_FOR_PICKUP, OrderStatus.ASSIGNED_TO_DRIVER, OrderStatus.OUT_FOR_DELIVERY, OrderStatus.PICKED_UP, OrderStatus.IN_TRANSIT].includes(order.status)),
+    () => orders.filter((order) => [OrderStatus.READY_FOR_PICKUP, OrderStatus.ASSIGNED_TO_DRIVER, OrderStatus.DRIVER_ACCEPTED, OrderStatus.OUT_FOR_DELIVERY, OrderStatus.PICKED_UP, OrderStatus.IN_TRANSIT].includes(order.status)),
     [orders]
   );
   const totalRevenue = useMemo(

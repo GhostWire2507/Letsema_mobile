@@ -18,6 +18,7 @@ export const OrderStatus = Object.freeze({
   PREPARING: 'preparing',
   READY_FOR_PICKUP: 'ready_for_pickup',
   ASSIGNED_TO_DRIVER: 'assigned_to_driver',
+  DRIVER_ACCEPTED: 'driver_accepted',
   PICKED_UP: 'picked_up',
   IN_TRANSIT: 'in_transit',
   OUT_FOR_DELIVERY: 'out_for_delivery',

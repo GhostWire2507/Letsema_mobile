@@ -127,7 +127,8 @@ async function main() {
           if (label === 'Order Received' || label === 'Pending') return { ...step, label: 'Pending' };
           if (label === 'Accepted') return { ...step, label: 'Accepted' };
           if (label === 'Ready For Pickup') return { ...step, label: 'Ready for Pickup' };
-          if (label === 'Picked Up' || label === 'On The Way') return { ...step, label: 'Out for Delivery' };
+          if (label === 'Picked Up') return { ...step, label: 'Picked Up' };
+          if (label === 'On The Way') return { ...step, label: 'Out for Delivery' };
           return step;
         });
         // Filter out duplicate normalized labels if necessary
@@ -148,6 +149,7 @@ async function main() {
       'Preparing': 'preparing',
       'Ready for Pickup': 'ready_for_pickup',
       'Assigned to Driver': 'assigned_to_driver',
+      'Driver Accepted': 'driver_accepted',
       'Out for Delivery': 'out_for_delivery',
       'Delivered': 'delivered',
       'Confirmed by Customer': 'confirmed_by_customer',
@@ -161,6 +163,7 @@ async function main() {
       'preparing': 'preparing',
       'ready_for_pickup': 'ready_for_pickup',
       'assigned_to_driver': 'assigned_to_driver',
+      'driver_accepted': 'driver_accepted',
       'out_for_delivery': 'out_for_delivery',
       'delivered': 'delivered',
       'confirmed_by_customer': 'confirmed_by_customer',

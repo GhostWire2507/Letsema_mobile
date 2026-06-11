@@ -14,12 +14,14 @@ import { useRouter } from 'expo-router';
 
 import { useAuth } from '../../contexts/AuthContext';
 import { useThemeColors } from '../../contexts/ThemeContext';
+import PasswordInput from '../../components/PasswordInput';
 import { UserRole } from '../../types';
 
 export default function RegisterScreen() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [role, setRole] = useState(UserRole.CUSTOMER);
   const [error, setError] = useState(null);
   const { register, isLoading } = useAuth();
@@ -30,6 +32,10 @@ export default function RegisterScreen() {
   const handleRegister = async () => {
     if (!name || !email || !password) {
       setError('Please fill in all fields');
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError('Passwords do not match');
       return;
     }
 
@@ -61,13 +67,19 @@ export default function RegisterScreen() {
             keyboardType="email-address"
             autoCapitalize="none"
           />
-          <TextInput
-            style={styles.input}
+          <PasswordInput
+            style={styles.passwordInput}
             placeholder="Password"
             placeholderTextColor={colors.subtle}
             value={password}
             onChangeText={setPassword}
-            secureTextEntry
+          />
+          <PasswordInput
+            style={styles.passwordInput}
+            placeholder="Confirm password"
+            placeholderTextColor={colors.subtle}
+            value={confirmPassword}
+            onChangeText={setConfirmPassword}
           />
           <View style={styles.roleGroup}>
             {[
@@ -110,6 +122,7 @@ function createStyles(colors) {
   subtitle: { fontSize: 16, color: colors.muted, marginTop: 8 },
   form: { width: '100%' },
   input: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, color: colors.text, padding: 15, borderRadius: 10, marginBottom: 15, fontSize: 16 },
+  passwordInput: { marginBottom: 15 },
   roleGroup: { gap: 8, marginBottom: 15 },
   roleButton: { borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 13, backgroundColor: colors.surface },
   roleButtonActive: { borderColor: colors.primary, backgroundColor: colors.primarySoft },

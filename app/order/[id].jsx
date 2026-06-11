@@ -14,13 +14,18 @@ export default function OrderDetailScreen() {
   const { id } = useLocalSearchParams();
   const { user } = useAuth();
   const [order, setOrder] = useState(null);
+  const [hasLoadedOrder, setHasLoadedOrder] = useState(false);
   const [tracking, setTracking] = useState(null);
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
   const styles = createStyles(colors, insets);
 
   useEffect(() => {
-    const unsubscribe = subscribeAuthorizedOrder(id, user, setOrder);
+    setHasLoadedOrder(false);
+    const unsubscribe = subscribeAuthorizedOrder(id, user, (value) => {
+      setOrder(value);
+      setHasLoadedOrder(true);
+    });
     return unsubscribe;
   }, [id, user]);
 
@@ -47,7 +52,11 @@ export default function OrderDetailScreen() {
         },
         {
           label: 'Assigned to Driver',
-          completed: ['assigned_to_driver', 'picked_up', 'in_transit', 'out_for_delivery', 'delivered', 'confirmed_by_customer', 'completed'].includes(order?.status?.toLowerCase())
+          completed: ['assigned_to_driver', 'driver_accepted', 'picked_up', 'in_transit', 'out_for_delivery', 'delivered', 'confirmed_by_customer', 'completed'].includes(order?.status?.toLowerCase())
+        },
+        {
+          label: 'Picked Up',
+          completed: ['picked_up', 'in_transit', 'out_for_delivery', 'delivered', 'confirmed_by_customer', 'completed'].includes(order?.status?.toLowerCase())
         },
         { 
           label: 'Out for Delivery', 
@@ -90,6 +99,17 @@ export default function OrderDetailScreen() {
           <View>
             <Text style={styles.title}>{order?.vendorName || 'Kitchen order'}</Text>
             <Text style={styles.meta}>Status: {String(order?.status || 'pending').replaceAll('_', ' ')}</Text>
+            <View style={styles.infoCard}>
+              <Text style={styles.infoTitle}>Kitchen</Text>
+              <Text style={styles.infoText}>{order?.kitchenName || order?.vendorName || 'Kitchen unavailable'}</Text>
+              {order?.customerName || order?.deliveryAddress ? (
+                <>
+                  <Text style={styles.infoTitle}>Customer</Text>
+                  <Text style={styles.infoText}>{order?.customerName || 'Customer unavailable'}</Text>
+                  {order?.deliveryAddress ? <Text style={styles.infoText}>{order.deliveryAddress}</Text> : null}
+                </>
+              ) : null}
+            </View>
             {canConfirmReceipt ? (
               <Pressable style={styles.confirmButton} onPress={handleConfirmReceipt}>
                 <Text style={styles.confirmText}>Confirm receipt</Text>
@@ -111,7 +131,11 @@ export default function OrderDetailScreen() {
             <Text style={styles.sectionTitle}>Items</Text>
           </View>
         }
-        ListEmptyComponent={<Text style={styles.empty}>Loading order items...</Text>}
+        ListEmptyComponent={
+          <Text style={styles.empty}>
+            {!hasLoadedOrder ? 'Loading order items...' : order ? 'No item details were saved for this order.' : 'Order unavailable.'}
+          </Text>
+        }
         renderItem={({ item }) => (
           <View style={styles.itemRow}>
             <View style={{ flex: 1 }}>
@@ -139,6 +163,9 @@ function createStyles(colors, insets) {
   title: { fontSize: 28, fontWeight: '900', color: colors.text },
   meta: { color: colors.muted, marginTop: 5, textTransform: 'capitalize', fontWeight: '600' },
   card: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginTop: 16, marginBottom: 16 },
+  infoCard: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginTop: 14 },
+  infoTitle: { color: colors.text, fontWeight: '900', marginTop: 6 },
+  infoText: { color: colors.muted, marginTop: 4 },
   confirmButton: { backgroundColor: colors.primary, borderRadius: 8, paddingVertical: 12, alignItems: 'center', marginTop: 14 },
   confirmText: { color: '#fff', fontWeight: '900' },
   sectionTitle: { fontSize: 18, fontWeight: '900', color: colors.text, marginBottom: 10 },

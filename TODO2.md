@@ -1,343 +1,478 @@
-TODO
+You are acting as a Senior React Native Expo Architect, Firebase Engineer, Firestore Security Engineer, UX Engineer, Form Design Specialist, and Quality Assurance Auditor.
 
-- [x] Inspect data/firebase-seed.json structure and counts
-- [x] Identify 20% specials already present (special-1, special-6)
-- [x] Identify top-referenced customers (customer-20, customer-14)
-- [x] Identify top-referenced drivers (driver-8, driver-11)
-- [x] Edit data/firebase-seed.json to trim to:
-  - 2 kitchens
-  - 5 meals
-  - 2 customers (+1 admin)
-  - 2 drivers
-  - exactly 2 specials at 20% off
-- [x] Validate referential integrity (no dangling ids) and final counts via node script
+The application is largely functional, but there are several critical workflow, Firestore, role-based access, and user interface issues that must be investigated and repaired.
 
-You are acting as a Senior Firebase Architect, React Native Expo Architect, Firestore Security Engineer, Backend Systems Engineer, QA Tester, and Product Workflow Designer.
+Before making any changes:
 
-Your task is NOT to add new features blindly.
+* Analyze the entire codebase.
+* Trace imports and dependencies.
+* Inspect Firestore collections.
+* Inspect Firestore security rules.
+* Inspect role-based queries.
+* Inspect dashboard loading logic.
+* Inspect form validation logic.
+* Inspect keyboard handling.
+* Inspect order loading logic.
 
-Your task is to perform a complete end-to-end audit of the ordering workflow and ensure that every stage of the transaction process works correctly from start to finish.
+Do not assume a problem exists in a single file.
 
-Before making any changes, inspect the entire codebase, Firebase backend, Firestore collections, security rules, authentication system, user roles, dashboard logic, navigation structure, and order management logic.
-
-Do not assume functionality exists.
-
-Do not assume Firestore writes are working.
-
-Verify every step.
+Generate an audit report before implementing fixes.
 
 ---
 
-## PRIMARY OBJECTIVE
+## PHASE 1 - MEAL CREATION FORM IMPROVEMENTS
 
-The application must support a complete transaction lifecycle from customer order creation to final delivery confirmation.
+Current issue:
 
-The workflow should be:
+The meal creation form is difficult to use.
 
-1. User opens app.
-2. User browses meals.
-3. User logs in or creates account.
-4. User places order.
-5. Order is written successfully to Firestore.
-6. Kitchen partner sees the order.
-7. Admin sees the order.
-8. Admin assigns a driver.
-9. Assigned driver sees the order.
-10. Driver accepts the order.
-11. Driver updates order progress.
-12. Customer sees live order status.
-13. Driver marks order delivered.
-14. Customer confirms receipt.
-15. Transaction is completed.
-16. Order moves into completed history.
-
-The entire flow must be tested and verified.
-
----
-
-## PHASE 1 - AUTHENTICATION AUDIT
-
-Verify:
-
-* Login flow
-* Registration flow
-* User persistence
-* Session handling
-* User profile loading
-
-Confirm that user roles are loaded correctly.
-
-Roles should include:
-
-* Customer
-* Kitchen Partner
-* Driver
-* Admin
-
-Verify that each role receives the correct permissions and dashboard access.
-
----
-
-## PHASE 2 - ORDER CREATION AUDIT
-
-Inspect the entire checkout process.
-
-Verify:
-
-* Cart data
-* User data
-* Kitchen data
-* Pricing calculations
-* Delivery information
-
-Ensure that placing an order actually creates a Firestore document.
-
-Verify:
-
-* Collection names
-* Document IDs
-* Ownership fields
-* Timestamps
-* Status fields
-
-Identify any failed writes.
-
-Identify any missing data.
-
----
-
-## PHASE 3 - FIRESTORE WRITE VERIFICATION
-
-Historically the application has experienced:
-
-* Permission denied errors
-* Failed writes
-* User access issues
-
-Perform a full Firestore audit.
-
-Inspect:
-
-* Security rules
-* Authentication checks
-* Collection permissions
-* Document ownership checks
-
-Verify every write operation involved in:
-
-* Orders
-* Users
-* Kitchens
-* Drivers
-* Reviews
-* Favorites
-* Dashboards
-
-Identify exactly which rules are blocking valid operations.
-
-Identify any overly restrictive permissions.
-
-Identify any overly permissive permissions.
-
-Generate recommendations for production-safe rules.
-
----
-
-## PHASE 4 - ORDER VISIBILITY AUDIT
-
-Verify that every role sees the correct version of the order.
-
-Customer:
-
-Should see:
-
-* Their order
-* Order status
-* Driver assignment
-* Delivery progress
-
-Kitchen Partner:
-
-Should see:
-
-* Orders for their kitchen
-* Order details
-* Order status
-
-Admin:
-
-Should see:
-
-* All orders
-* Driver assignment controls
-* Order management controls
-
-Driver:
-
-Should see:
-
-* Assigned orders only
-* Delivery information
-* Status update controls
-
-Ensure role isolation works correctly.
-
-No user should see data belonging to another user unless authorized.
-
----
-
-## PHASE 5 - DRIVER ASSIGNMENT WORKFLOW
-
-Inspect the assignment process.
-
-Current objective:
-
-Admin decides which driver receives the order.
-
-Verify:
-
-* Driver selection
-* Driver assignment writes
-* Driver notifications
-* Driver order visibility
-
-Ensure the assigned driver immediately receives access to the order.
-
-Verify Firestore updates correctly.
-
----
-
-## PHASE 6 - ORDER STATUS WORKFLOW
-
-Implement and verify a complete status pipeline.
-
-Recommended statuses:
-
-Pending
-Accepted
-Preparing
-Ready for Pickup
-Assigned to Driver
-Out for Delivery
-Delivered
-Confirmed by Customer
-Completed
-
-Verify each transition.
-
-Verify each status update writes correctly to Firestore.
-
-Verify every role sees updates in real time.
-
----
-
-## PHASE 7 - CUSTOMER CONFIRMATION
-
-After delivery:
-
-Customer must be able to confirm receipt.
-
-Verify:
-
-* Confirmation button
-* Firestore update
-* Order completion logic
-
-Once confirmed:
-
-* Order moves to completed history
-* Transaction marked complete
-* Active order removed from active queue
-
----
-
-## PHASE 8 - REAL-TIME SYNCHRONIZATION
-
-Verify all order data updates in real time.
-
-Changes made by:
-
-Customer
-Driver
-Kitchen Partner
-Admin
-
-should immediately appear for authorized users.
-
-Audit:
-
-* Firestore listeners
-* Snapshot subscriptions
-* State updates
-* Cache handling
-
-Ensure no manual refresh is required.
-
----
-
-## PHASE 9 - FAILURE TESTING
-
-Test all failure scenarios.
+Food classifications and attributes are not structured correctly.
 
 Examples:
 
-* Customer not logged in
-* Missing delivery address
-* Driver assignment failure
-* Firestore permission denial
-* Missing order document
-* Network interruption
-* Invalid role permissions
+Traditional
+Curry
+Vegetarian
+Dairy
+Spicy
+Chili
 
-Ensure users receive clear feedback.
-
-Avoid generic errors.
-
-Provide meaningful explanations.
+should not behave as a single-choice field.
 
 ---
 
-## PHASE 10 - END-TO-END SYSTEM VALIDATION
+## REQUIRED FIX
 
-Perform a complete simulation:
+Convert meal attributes into structured selection controls.
 
-Customer creates order.
-Kitchen receives order.
-Admin assigns driver.
-Driver accepts order.
-Driver updates delivery progress.
-Customer receives order.
-Customer confirms delivery.
-Order enters completed history.
+Support:
 
-Verify every Firestore write.
+* Multiple selections
+* Tags
+* Categories
+* Dietary indicators
 
-Verify every Firestore read.
+Examples:
 
-Verify every security rule.
+A meal may be:
 
-Verify every dashboard.
+Traditional
+AND
+Contains Dairy
+AND
+Contains Chili
 
-Verify every role interaction.
+at the same time.
+
+kitchen partners must be able to select multiple applicable options.
+
+Audit:
+
+* Current form structure
+* Validation rules
+* Firestore storage format
+
+Ensure selections save correctly.
 
 ---
+
+## PHASE 2 - DESCRIPTION FIELD KEYBOARD ISSUE
+
+Current issue:
+
+When entering a meal description:
+
+The keyboard opens.
+
+The description field becomes hidden behind the keyboard.
+
+The user cannot see what they are typing.
+
+---
+
+## REQUIRED FIX
+
+Audit:
+
+* Scroll containers
+* Safe areas
+* Keyboard handling
+* Form layout
+
+Ensure:
+
+* The description field scrolls into view automatically.
+* The form remains visible while typing.
+* Users can comfortably enter long descriptions.
+* No form element becomes inaccessible behind the keyboard.
+
+Verify behavior on:
+
+Android
+iOS
+
+---
+
+## PHASE 3 - MEAL SAVE FAILURE
+
+Current error:
+
+Could not save meal.
+
+Unknown API key.
+
+---
+
+## REQUIRED INVESTIGATION
+
+Determine exactly why this occurs.
+
+Audit:
+
+* Firebase configuration
+* Environment variables
+* API key loading
+* Firestore initialization
+* Authentication state
+* Kitchen partner permissions
+
+Verify:
+
+* Firebase config is loaded correctly.
+* Mobile app uses correct Firebase project.
+* API keys are available in production and development.
+* Firestore writes are reaching the correct project.
+
+Generate root cause.
+
+Do not implement temporary workarounds.
+
+Identify the actual source of the error.
+
+---
+
+## PHASE 4 - CHECKOUT FAILURE
+
+Current error:
+
+Checkout failed.
+
+Missing or insufficient permissions.
+
+---
+
+## REQUIRED INVESTIGATION
+
+Audit:
+
+* Firestore security rules
+* Authentication state
+* Order creation permissions
+* Cart ownership
+* User ownership
+* Kitchen ownership
+
+Determine:
+
+Exactly which rule is blocking checkout.
+
+Verify:
+
+* Authenticated customers can create orders.
+* Orders are written successfully.
+* Order ownership fields are populated correctly.
+
+Generate root cause analysis.
+
+---
+
+## PHASE 5 - KITCHEN DASHBOARD DATA DISAPPEARING
+
+Current issue:
+
+When a kitchen partner logs in:
+
+Meals appear briefly.
+
+Orders appear briefly.
+
+Then both disappear.
+
+Admin does not experience this issue.
+
+---
+
+## REQUIRED INVESTIGATION
+
+Audit:
+
+* Role filtering
+* Firestore queries
+* Snapshot listeners
+* State updates
+* Dashboard filtering logic
+* Ownership checks
+
+Determine why data initially loads and then vanishes.
+
+Possible causes include:
+
+* Query mismatch
+* Ownership mismatch
+* State overwrite
+* Failed permissions
+* Listener conflicts
+
+Generate root cause.
+
+---
+
+## PHASE 6 - DRIVER DELIVERY MANAGEMENT
+
+Current issue:
+
+Drivers cannot properly manage delivery progress.
+
+---
+
+## REQUIRED FIX
+
+Verify drivers can update delivery status.
+
+Recommended statuses:
+
+Assigned
+Accepted
+Picked Up
+Out For Delivery
+Delivered
+
+Ensure:
+
+* Status updates are written to Firestore.
+* Customer sees updates.
+* Kitchen partner sees updates.
+* Admin sees updates.
+
+Verify permissions for each role.
+
+---
+
+## PHASE 7 - ORDER DETAILS SCREEN
+
+Current issue:
+
+Opening an order shows:
+
+"Loading order items"
+
+but actual items never appear.
+
+---
+
+## REQUIRED INVESTIGATION
+
+Audit:
+
+* Order document structure
+* Item storage format
+* Firestore reads
+* Data mapping
+* Loading state handling
+
+Determine:
+
+Whether order items are missing.
+
+Whether items are stored incorrectly.
+
+Whether the UI is reading the wrong path.
+
+Whether Firestore returns empty data.
+
+---
+
+## REQUIRED FIX
+
+Order details page must display:
+
+* Meal names
+* Quantities
+* Prices
+* Totals
+* Kitchen information
+* Customer information where appropriate
+
+Loading state should disappear when data is available.
+
+Provide proper error messages if data is missing.
+
+---
+
+## PHASE 8 - FIREBASE HEALTH CHECK
+
+Perform a complete Firebase audit.
+
+Verify:
+
+* Authentication
+* Firestore
+* Security rules
+* Collections
+* Queries
+* Document ownership
+* Environment variables
+* API configuration
+
+Identify:
+
+* Missing permissions
+* Invalid API configuration
+* Broken writes
+* Broken reads
+* Incorrect collection references
+
+---
+
+## PHASE 9 - SCROLLING AND LAYOUT BOUNDARY ISSUES
+
+Current issue:
+
+Certain screens can be scrolled too far upward.
+
+Content moves underneath or over the notification/status strip area.
+
+The application appears to ignore proper screen boundaries.
+
+This creates a poor user experience and makes the interface feel unfinished.
+
+---
+
+## REQUIRED INVESTIGATION
+
+Audit:
+
+* Safe area handling
+* ScrollView configuration
+* FlatList configuration
+* Screen containers
+* Header layouts
+* Status bar handling
+* Notification strip handling
+* Content padding
+* Content inset settings
+
+Determine why content is able to scroll into protected areas of the screen.
+
+Identify whether the issue is:
+
+* Missing SafeAreaView
+* Incorrect content container sizing
+* Negative margins
+* Incorrect padding
+* Scroll configuration issues
+* Layout calculation issues
+
+---
+
+## REQUIRED FIX
+
+Ensure:
+
+* Content never scrolls over the notification strip.
+* Content never disappears behind the status bar.
+* Content respects device safe areas.
+* Headers remain visually separated from scrolling content.
+* Scroll boundaries stop at the correct positions.
+* All screens maintain consistent spacing.
+
+Verify behavior on:
+
+* Android
+* iOS
+* Small screens
+* Large screens
+
+The application should feel polished and professionally constrained within its layout boundaries.
+
+---
+
+## PHASE 10 - PASSWORD VISIBILITY TOGGLE
+
+Current issue:
+
+Password fields currently do not provide a way for users to view what they have typed.
+
+This makes it difficult for users to verify their password when logging in or creating an account.
+
+---
+
+## REQUIRED FIX
+
+Add a simple password visibility toggle to all password input fields.
+
+The toggle should appear as a small eye icon positioned inside or at the end of the password field.
+
+Behavior:
+
+* Password is hidden by default.
+* Pressing the eye icon reveals the password.
+* Pressing the eye icon again hides the password.
+* The password value must remain unchanged.
+* The user should not lose focus from the input field.
+* The cursor position should remain intact.
+
+Apply this to:
+
+* Login password field
+* Registration password field
+* Confirm password field
+* Password reset fields
+* Any other password-related inputs
+
+---
+
+## DESIGN REQUIREMENTS
+
+Ensure:
+
+* The eye icon is clearly visible in both light mode and dark mode.
+* The icon aligns properly with the password input.
+* The icon does not overlap typed text.
+* The icon remains accessible while the keyboard is open.
+* The interaction feels instant and responsive.
+
+The objective is simply to allow users to quickly view and hide their password while typing, following the standard behavior used in modern mobile applications.
+
+
 
 ## FINAL DELIVERABLE
 
-Before making changes:
+Before implementing fixes:
 
-Generate a system audit report containing:
+Generate an audit report containing:
 
-* Workflow gaps
-* Missing Firestore writes
-* Failed reads
-* Permission issues
+* Root cause
+* Affected files
+* Firestore collections involved
 * Security rule issues
-* Ownership issues
-* Dashboard issues
+* Risk level
 
 After implementation:
 
-Generate a completion report proving that the full order lifecycle works successfully from order placement to completed delivery.
+Provide verification that:
 
-The final system should behave like a production-ready food delivery platform with reliable Firestore integration, proper user permissions, correct role-based access, and a fully functioning transaction lifecycle.
+* Meal creation works.
+* Multi-select meal attributes work.
+* Description field remains visible above keyboard.
+* Meal saving works.
+* Checkout succeeds.
+* Kitchen dashboard retains data.
+* Drivers can update delivery status.
+* Order details load correctly.
+* Firestore writes succeed.
+* Firestore reads succeed.
+* Permissions are correctly configured.
+* No existing functionality is broken.
+* Password toggle functionality
+* screen scroll has been properly fixed

@@ -358,6 +358,29 @@
       "vendorName": "Lerato's Roma Table",
       "driverId": "driver-8",
       "status": "delivered",
+      "customerName": "Kopano Tsela",
+      "deliveryAddress": "24 Berea Drive, Berea",
+      "items": [
+        {
+          "mealId": "dish-5",
+          "name": "Spicy Wings Basket",
+          "price": 74,
+          "quantity": 2,
+          "vendorId": "seller-3",
+          "vendorName": "Lerato's Roma Table"
+        },
+        {
+          "mealId": "dish-6",
+          "name": "Basotho Breakfast Plate",
+          "price": 65,
+          "quantity": 2,
+          "vendorId": "seller-3",
+          "vendorName": "Lerato's Roma Table"
+        }
+      ],
+      "subtotal": 278,
+      "deliveryFee": 15,
+      "fee": 9,
       "finalPrice": 302.0,
       "createdAt": "2026-05-05T08:10:00Z"
     },
@@ -371,6 +394,29 @@
       "vendorName": "Thaba Eats",
       "driverId": "driver-8",
       "status": "delivered",
+      "customerName": "Setumo Molapo",
+      "deliveryAddress": "30 Maseru CBD Drive, Maseru CBD",
+      "items": [
+        {
+          "mealId": "dish-4",
+          "name": "Kota Special",
+          "price": 55,
+          "quantity": 1,
+          "vendorId": "seller-6",
+          "vendorName": "Thaba Eats"
+        },
+        {
+          "mealId": "dish-2",
+          "name": "Grilled Quarter",
+          "price": 45,
+          "quantity": 1,
+          "vendorId": "seller-6",
+          "vendorName": "Thaba Eats"
+        }
+      ],
+      "subtotal": 100,
+      "deliveryFee": 15,
+      "fee": 2.4,
       "finalPrice": 117.4,
       "createdAt": "2026-03-03T16:02:00Z"
     }
@@ -437,6 +483,7 @@
         { "label": "Preparing", "completed": true, "timestamp": "2026-05-05T08:18:00Z" },
         { "label": "Ready for Pickup", "completed": true, "timestamp": "2026-05-05T08:45:00Z" },
         { "label": "Assigned to Driver", "completed": true, "timestamp": "2026-05-05T08:48:00Z" },
+        { "label": "Picked Up", "completed": true, "timestamp": "2026-05-05T08:56:00Z" },
         { "label": "Out for Delivery", "completed": true, "timestamp": "2026-05-05T09:02:00Z" },
         { "label": "Delivered", "completed": true, "timestamp": "2026-05-05T09:31:00Z" },
         { "label": "Confirmed by Customer", "completed": false, "timestamp": null },
@@ -459,6 +506,7 @@
         { "label": "Preparing", "completed": true, "timestamp": "2026-03-03T16:13:00Z" },
         { "label": "Ready for Pickup", "completed": true, "timestamp": "2026-03-03T16:35:00Z" },
         { "label": "Assigned to Driver", "completed": true, "timestamp": "2026-03-03T16:39:00Z" },
+        { "label": "Picked Up", "completed": true, "timestamp": "2026-03-03T16:46:00Z" },
         { "label": "Out for Delivery", "completed": true, "timestamp": "2026-03-03T16:52:00Z" },
         { "label": "Delivered", "completed": true, "timestamp": "2026-03-03T17:16:00Z" },
         { "label": "Confirmed by Customer", "completed": false, "timestamp": null },

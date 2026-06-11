@@ -1,26 +1,23 @@
 Firestore fix progress
 
-Completed:
+Root causes found:
 
-- Added production-safe ownership fields to created orders:
-  - `kitchenId`
-  - `kitchenPartnerId`
-  - `driverId`
-  - delivery/customer metadata
-- Added delivery tracking documents during checkout with the same ownership fields.
-- Added `subscribeAuthorizedOrder` for real-time authorized order detail reads.
-- Updated order access checks so admins, customers, kitchen partners, and assigned drivers match the same ownership model.
-- Added customer receipt confirmation through `confirmOrderReceipt`.
-- Updated driver assignment to set `assigned_to_driver`.
-- Updated tracking steps for the full lifecycle from pending through completed.
-- Updated the seed script so future Firestore seed runs keep lifecycle statuses in the app's snake-case constants.
-- Updated Firestore rules so valid checkout tracking writes are not blocked.
-- Updated Firestore rules so customer confirmation of delivered orders is permitted.
-- Updated Firestore rules to recognize both auth UID ownership and `kitchenId`-based kitchen partner ownership.
+- Checkout permission failures came from rules comparing `orders.userId` only to `request.auth.uid`; seeded/profile users can legitimately write canonical IDs like `customer-20`.
+- Kitchen partner meal/special writes had the same UID-only ownership mismatch for `kitchenPartnerId`.
+- Kitchen dashboard disappearing was consistent with listener callbacks falling back to empty state after ownership/rules mismatches.
+- The API key error was not a Firestore permission issue; Firebase config could initialize with missing Expo public env values and then fail with a vague SDK error.
 
-Verified:
+Fixes implemented:
 
-- Seed JSON parses.
-- Seed counts match TODO2.
-- No checked dangling references remain in users, kitchens, meals, specials, orders, deliveryTracking, or reviews.
-- Expo lint passes.
+- Added Firebase config validation in `utils/firebaseConfig.js`.
+- Made `firebase.js` avoid initialization when required config is missing and export a clear initialization error.
+- Updated Firestore service meal/order creation errors to include the Firebase initialization root cause.
+- Updated rules to recognize both `request.auth.uid` and `users/{uid}.id` profile IDs.
+- Applied profile ID ownership to kitchens, meals, daily specials, orders, and delivery tracking.
+- Preserved role isolation: customers can create/read their own orders, kitchen partners can manage owned kitchen data, drivers can update assigned orders, admins retain global access.
+- Added driver lifecycle status support through `driver_accepted`, `picked_up`, `out_for_delivery`, and `delivered`.
+
+Verification:
+
+- `npm run lint` passed.
+- Local seed/reference validation passed with no failures.

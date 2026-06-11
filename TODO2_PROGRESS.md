@@ -1,67 +1,29 @@
-TODO2 completion report
+Updated TODO2 implementation report
 
-Implemented changes:
+Audit findings:
 
-- Seed data now matches the requested trimmed demo scope:
-  - 2 kitchens
-  - 5 meals
-  - 2 customers plus 1 admin in the customer/admin slice
-  - 2 drivers
-  - exactly 2 daily specials, both at 20% off
-- Seed referential integrity was repaired:
-  - kitchens now include `kitchenPartnerId`
-  - orders now include kitchen ownership fields and kitchen names
-  - specials now include `kitchenPartnerId`
-  - delivery tracking documents now exist for seeded orders
-  - the dangling review user was pointed at an existing customer
-- Order lifecycle statuses now cover the requested pipeline:
-  - pending
-  - accepted
-  - preparing
-  - ready_for_pickup
-  - assigned_to_driver
-  - out_for_delivery
-  - delivered
-  - confirmed_by_customer
-  - completed
-- Checkout now writes production order ownership and delivery fields:
-  - customer name/email/phone
-  - delivery address
-  - vendor/kitchen/kitchenPartner IDs
-  - kitchen/vendor names
-- Firestore order creation writes both `orders` and `deliveryTracking`.
-- Delivery tracking step labels now match the TODO2 pipeline.
-- The Firestore seed script now preserves app-compatible snake-case lifecycle statuses.
-- Admin can choose an active driver instead of assigning the first driver automatically.
-- Driver dashboard supports assigned delivery acceptance, out-for-delivery progress, and delivered status.
-- Customer order detail is now real-time via `subscribeAuthorizedOrder`.
-- Customer can confirm receipt after driver delivery; confirmation completes the order.
-- Firestore rules now permit the valid paired `deliveryTracking` create after checkout.
-- Firestore rules now allow:
-  - customers to read their own orders and confirm delivered orders
-  - kitchen partners to read/update their kitchen orders
-  - assigned drivers to read/update their assigned deliveries
-  - admins to manage all orders
+- Meal form root cause: `app/(tabs)/add-meal.jsx` stored category as a free-text single field, so classifications like Traditional, Vegetarian, Dairy, Spicy, and Chili could not coexist cleanly.
+- Description keyboard root cause: the add-meal form used a plain `ScrollView` without safe-area insets, keyboard-aware behavior, or enough description height.
+- Unknown API key root cause: Firebase config values were read directly from `EXPO_PUBLIC_FIREBASE_*`, but missing values were not detected before Firebase initialization. This allowed Firebase to surface a vague API-key error.
+- Checkout permission root cause: rules only trusted `request.auth.uid`, while seeded/profile users use canonical business IDs such as `customer-20` and `seller-3`. Valid profile-mapped customers could be rejected.
+- Kitchen dashboard disappearing root cause: kitchen partner reads/writes also depended on inconsistent UID vs profile ID ownership. When listeners hit permission/ownership mismatch, data could briefly load and then be replaced by empty subscription state.
+- Order details root cause: seeded orders did not contain `items`, and the UI showed `Loading order items...` even after a loaded order had an empty item list.
 
-Audit findings fixed:
+Implemented fixes:
 
-- `deliveryTracking` create was blocked for normal customers because the old rule only allowed writes against existing tracking documents owned by vendor/driver/admin.
-- Order detail fetched once, so live status updates were not reflected for customers.
-- Customers had no receipt confirmation path.
-- Driver assignment did not advance the status pipeline.
-- Admin driver assignment did not let the admin choose a driver.
-- Seed data was trimmed but still missing some ownership fields used by rules and verification scripts.
+- Added structured multi-select controls for meal categories, dietary indicators, and attributes.
+- Meal creation now saves `categories`, `tags`, `dietaryTags`, `attributes`, and boolean indicators such as `containsDairy`, `containsNuts`, and `containsChili`.
+- Add-meal uses `KeyboardAvoidingView`, safe-area padding, keyboard-aware scroll behavior, and a taller long-description field.
+- Firebase config is now validated before initialization, with explicit missing-key errors.
+- Firestore service errors now surface Firebase initialization details for meal creation and checkout.
+- Firestore rules now recognize both Firebase UID and canonical profile IDs for kitchens, meals, specials, orders, and delivery tracking.
+- Password visibility toggles were added to login, registration password, and registration confirmation fields.
+- Registration now validates confirm password before creating an account.
+- Driver delivery controls now support accept, picked up, out for delivery, and delivered status updates.
+- Order details now distinguish loading, missing items, and unavailable orders; seeded orders include item rows.
+- Seeded delivery tracking now includes an explicit Picked Up step.
 
 Validation:
 
-- Local seed validation passed with:
-  - users: 7
-  - kitchens: 2
-  - meals: 5
-  - customers: 2
-  - drivers: 2
-  - specials: 2
-  - orders: 2
-  - deliveryTracking: 2
-  - failures: 0
 - `npm run lint` passed.
+- Local seed/reference validation passed with `failures: 0`, including seeded order item checks.

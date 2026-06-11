@@ -48,11 +48,14 @@ export default function DriverScreen() {
           <Text style={styles.meta}>{item.items?.length || 0} items • M {Number(item.total || 0).toFixed(2)}</Text>
           <Text style={styles.status}>{String(item.status || 'pending').replaceAll('_', ' ')}</Text>
           <View style={styles.actions}>
-            <Pressable style={styles.actionButton} onPress={() => setStatus(item.id, OrderStatus.OUT_FOR_DELIVERY)}>
+            <Pressable style={styles.actionButton} onPress={() => setStatus(item.id, OrderStatus.DRIVER_ACCEPTED)}>
               <Text style={styles.actionText}>Accept</Text>
             </Pressable>
+            <Pressable style={styles.actionButton} onPress={() => setStatus(item.id, OrderStatus.PICKED_UP)}>
+              <Text style={styles.actionText}>Picked up</Text>
+            </Pressable>
             <Pressable style={styles.actionButton} onPress={() => setStatus(item.id, OrderStatus.OUT_FOR_DELIVERY)}>
-              <Text style={styles.actionText}>On way</Text>
+              <Text style={styles.actionText}>Out</Text>
             </Pressable>
             <Pressable style={styles.actionButton} onPress={() => setStatus(item.id, OrderStatus.DELIVERED)}>
               <Text style={styles.actionText}>Delivered</Text>
@@ -75,8 +78,8 @@ function createStyles(colors) {
   name: { fontSize: 17, fontWeight: '900', color: colors.text },
   meta: { color: colors.muted, marginTop: 6 },
   status: { color: colors.primaryDark, fontWeight: '800', textTransform: 'capitalize', marginTop: 8 },
-  actions: { flexDirection: 'row', gap: 8, marginTop: 12 },
-  actionButton: { flex: 1, backgroundColor: colors.mode === 'dark' ? colors.elevated : '#111', borderRadius: 8, paddingVertical: 10, alignItems: 'center', borderWidth: colors.mode === 'dark' ? 1 : 0, borderColor: colors.border },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
+  actionButton: { minWidth: '47%', flexGrow: 1, backgroundColor: colors.mode === 'dark' ? colors.elevated : '#111', borderRadius: 8, paddingVertical: 10, alignItems: 'center', borderWidth: colors.mode === 'dark' ? 1 : 0, borderColor: colors.border },
   actionText: { color: '#fff', fontWeight: '800', fontSize: 12 },
 });
 }

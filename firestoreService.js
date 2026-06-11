@@ -17,7 +17,7 @@ import {
 } from 'firebase/firestore';
 
 import seedData from './data/firebase-seed.json';
-import { db } from './firebase';
+import { db, firebaseInitializationError } from './firebase';
 import { OrderStatus, UserRole } from './types';
 
 // Toggle this to true to bypass Firestore and use local JSON data
@@ -77,6 +77,7 @@ const trackingStepLabels = [
   'Preparing',
   'Ready for Pickup',
   'Assigned to Driver',
+  'Picked Up',
   'Out for Delivery',
   'Delivered',
   'Confirmed by Customer',
@@ -89,12 +90,13 @@ const trackingStepByStatus = {
   [OrderStatus.PREPARING]: 2,
   [OrderStatus.READY_FOR_PICKUP]: 3,
   [OrderStatus.ASSIGNED_TO_DRIVER]: 4,
+  [OrderStatus.DRIVER_ACCEPTED]: 4,
   [OrderStatus.PICKED_UP]: 5,
-  [OrderStatus.IN_TRANSIT]: 5,
-  [OrderStatus.OUT_FOR_DELIVERY]: 5,
-  [OrderStatus.DELIVERED]: 6,
-  [OrderStatus.CONFIRMED_BY_CUSTOMER]: 7,
-  [OrderStatus.COMPLETED]: 8,
+  [OrderStatus.IN_TRANSIT]: 6,
+  [OrderStatus.OUT_FOR_DELIVERY]: 6,
+  [OrderStatus.DELIVERED]: 7,
+  [OrderStatus.CONFIRMED_BY_CUSTOMER]: 8,
+  [OrderStatus.COMPLETED]: 9,
 };
 
 function buildTrackingSteps(status, existingSteps = []) {
@@ -186,7 +188,11 @@ export function normalizeMeal(docId, data = {}, kitchens = [], userLocation = nu
     images: data.images || [data.image || fallbackImage],
     price: Number(data.price || 0),
     category: data.category || 'Traditional',
+    categories: data.categories || [data.category || 'Traditional'],
     cuisine: data.cuisine || data.category || 'Traditional',
+    tags: data.tags || data.attributes || [],
+    dietaryTags: data.dietaryTags || [],
+    attributes: data.attributes || [],
     ingredients: data.ingredients || [],
     preparationTime: Number(data.preparationTime || data.prepTime || 30),
     rating: Number(data.averageRating ?? data.rating ?? 0),
@@ -195,6 +201,9 @@ export function normalizeMeal(docId, data = {}, kitchens = [], userLocation = nu
     orderCount: Number(data.orderCount || 0),
     isVegetarian: Boolean(data.isVegetarian),
     isSpicy: Boolean(data.isSpicy),
+    containsDairy: Boolean(data.containsDairy),
+    containsNuts: Boolean(data.containsNuts),
+    containsChili: Boolean(data.containsChili),
     isPopular: Boolean(data.isPopular) || Number(data.orderCount || 0) > 20,
     isOpen: data.isOpen ?? kitchen?.isOpen ?? true,
     createdAt: toIsoDate(data.createdAt),
@@ -432,7 +441,7 @@ export function subscribeOrders(callback, max = 100) {
 }
 
 export async function createMeal(mealData) {
-  if (!db) throw new Error('Firebase is not configured. Menu management requires Firestore.');
+  if (!db) throw new Error(firebaseInitializationError || 'Firebase is not configured. Menu management requires Firestore.');
   if (!mealData.kitchenPartnerId && !mealData.kitchenId) throw new Error('Meal must be attached to a kitchen owner.');
 
   const mealRef = await addDoc(collection(db, collectionNames.meals), {
@@ -451,7 +460,7 @@ export async function createMeal(mealData) {
 }
 
 export async function updateMeal(mealId, updates) {
-  if (!db || !mealId) throw new Error('Firebase is not configured. Menu management requires Firestore.');
+  if (!db || !mealId) throw new Error(firebaseInitializationError || 'Firebase is not configured. Menu management requires Firestore.');
   if (updates?.ownerId) {
     const meal = await getDocument(collectionNames.meals, mealId);
     if (!ownsKitchenRecord(meal, kitchenOwnerIds(updates.ownerId))) throw new Error('You can only update meals owned by your kitchen.');
@@ -464,7 +473,7 @@ export async function updateMeal(mealId, updates) {
 }
 
 export async function deleteMeal(mealId, ownerId = null) {
-  if (!db || !mealId) throw new Error('Firebase is not configured. Menu management requires Firestore.');
+  if (!db || !mealId) throw new Error(firebaseInitializationError || 'Firebase is not configured. Menu management requires Firestore.');
   if (ownerId) {
     const meal = await getDocument(collectionNames.meals, mealId);
     if (!ownsKitchenRecord(meal, kitchenOwnerIds(ownerId))) throw new Error('You can only delete meals owned by your kitchen.');
@@ -473,7 +482,7 @@ export async function deleteMeal(mealId, ownerId = null) {
 }
 
 export async function createSpecial(specialData) {
-  if (!db) throw new Error('Firebase is not configured. Special creation requires Firestore.');
+  if (!db) throw new Error(firebaseInitializationError || 'Firebase is not configured. Special creation requires Firestore.');
   if (!specialData.kitchenPartnerId && !specialData.kitchenId) throw new Error('Special must be attached to a kitchen owner.');
 
   const specialRef = await addDoc(collection(db, collectionNames.dailySpecials), {
@@ -605,7 +614,7 @@ export async function addReviewReply(reviewId, user, comment) {
 }
 
 export async function createOrder(orderData) {
-  if (!db) throw new Error('Firebase is not configured. Checkout requires Firestore.');
+  if (!db) throw new Error(firebaseInitializationError || 'Firebase is not configured. Checkout requires Firestore.');
 
   const subtotal = orderData.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const deliveryFee = Number(orderData.deliveryFee || 0);

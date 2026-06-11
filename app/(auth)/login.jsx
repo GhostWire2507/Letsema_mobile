@@ -15,6 +15,7 @@ import { useRouter } from 'expo-router';
 
 import { useAuth } from '../../contexts/AuthContext';
 import { useThemeColors } from '../../contexts/ThemeContext';
+import PasswordInput from '../../components/PasswordInput';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
@@ -83,13 +84,12 @@ export default function LoginScreen() {
             autoCapitalize="none"
           />
 
-          <TextInput
-            style={styles.input}
+          <PasswordInput
+            style={styles.passwordInput}
             placeholder="Password"
             placeholderTextColor={colors.subtle}
             value={password}
             onChangeText={setPassword}
-            secureTextEntry
           />
 
           <TouchableOpacity 
@@ -131,6 +131,7 @@ function createStyles(colors) {
   subtitle: { fontSize: 16, color: colors.muted, marginTop: 8 },
   form: { width: '100%' },
   input: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, color: colors.text, padding: 15, borderRadius: 10, marginBottom: 15, fontSize: 16 },
+  passwordInput: { marginBottom: 15 },
   button: { backgroundColor: colors.primary, padding: 15, borderRadius: 10, alignItems: 'center', marginTop: 10 },
   buttonText: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
   googleButton: { borderWidth: 1, borderColor: colors.secondary, padding: 15, borderRadius: 10, alignItems: 'center', marginTop: 12 },
