@@ -16,8 +16,12 @@ import {
   where,
 } from 'firebase/firestore';
 
+import seedData from './data/firebase-seed.json';
 import { db } from './firebase';
 import { OrderStatus, UserRole } from './types';
+
+// Toggle this to true to bypass Firestore and use local JSON data
+const USE_LOCAL_DATA = false;
 
 export const collectionNames = {
   users: 'users',
@@ -67,17 +71,30 @@ export function todayName(date = new Date()) {
   return date.toLocaleDateString(undefined, { weekday: 'long' });
 }
 
-const trackingStepLabels = ['Order Received', 'Preparing', 'Ready For Pickup', 'Picked Up', 'On The Way', 'Delivered'];
+const trackingStepLabels = [
+  'Pending',
+  'Accepted',
+  'Preparing',
+  'Ready for Pickup',
+  'Assigned to Driver',
+  'Out for Delivery',
+  'Delivered',
+  'Confirmed by Customer',
+  'Completed',
+];
 
 const trackingStepByStatus = {
   [OrderStatus.PENDING]: 0,
-  [OrderStatus.ACCEPTED]: 0,
-  [OrderStatus.PREPARING]: 1,
-  [OrderStatus.READY_FOR_PICKUP]: 2,
-  [OrderStatus.PICKED_UP]: 3,
-  [OrderStatus.IN_TRANSIT]: 4,
-  [OrderStatus.DELIVERED]: 5,
-  [OrderStatus.COMPLETED]: 5,
+  [OrderStatus.ACCEPTED]: 1,
+  [OrderStatus.PREPARING]: 2,
+  [OrderStatus.READY_FOR_PICKUP]: 3,
+  [OrderStatus.ASSIGNED_TO_DRIVER]: 4,
+  [OrderStatus.PICKED_UP]: 5,
+  [OrderStatus.IN_TRANSIT]: 5,
+  [OrderStatus.OUT_FOR_DELIVERY]: 5,
+  [OrderStatus.DELIVERED]: 6,
+  [OrderStatus.CONFIRMED_BY_CUSTOMER]: 7,
+  [OrderStatus.COMPLETED]: 8,
 };
 
 function buildTrackingSteps(status, existingSteps = []) {
@@ -138,13 +155,19 @@ function ownsKitchenRecord(record, ownerIds = []) {
 function canAccessOrder(order, user) {
   if (!order || !user?.id) return false;
   if (user.role === UserRole.ADMIN || user.role === 'admin') return true;
-  return order.userId === user.id || order.vendorId === user.id || order.driverId === user.id;
+  return order.userId === user.id || order.vendorId === user.id || order.kitchenPartnerId === user.id || order.driverId === user.id;
 }
 
-function canUpdateOrder(order, user) {
+function canUpdateOrder(order, user, updates = {}) {
   if (!order || !user?.id) return false;
   if (user.role === UserRole.ADMIN || user.role === 'admin') return true;
-  return order.vendorId === user.id || order.driverId === user.id;
+  if (order.vendorId === user.id || order.kitchenPartnerId === user.id) return true;
+  if (order.driverId === user.id) return true;
+  return (
+    order.userId === user.id &&
+    order.status === OrderStatus.DELIVERED &&
+    [OrderStatus.CONFIRMED_BY_CUSTOMER, OrderStatus.COMPLETED].includes(updates.status)
+  );
 }
 
 export function normalizeMeal(docId, data = {}, kitchens = [], userLocation = null) {
@@ -207,6 +230,12 @@ export function normalizeSpecial(docId, data = {}, meals = [], kitchens = []) {
 function emptyUnsubscribe() {}
 
 export function subscribeCollection(collectionName, callback, options = {}) {
+  if (USE_LOCAL_DATA) {
+    const data = seedData[collectionName] || [];
+    callback(data);
+    return emptyUnsubscribe;
+  }
+
   if (!db) {
     callback([]);
     return emptyUnsubscribe;
@@ -227,6 +256,10 @@ export function subscribeCollection(collectionName, callback, options = {}) {
 }
 
 export async function getCollection(collectionName, constraints = []) {
+  if (USE_LOCAL_DATA) {
+    return seedData[collectionName] || [];
+  }
+
   if (!db) return [];
   const collectionRef = collection(db, collectionName);
   const collectionQuery = constraints.length ? query(collectionRef, ...constraints) : collectionRef;
@@ -235,6 +268,11 @@ export async function getCollection(collectionName, constraints = []) {
 }
 
 export async function getDocument(collectionName, id) {
+  if (USE_LOCAL_DATA) {
+    const item = (seedData[collectionName] || []).find(d => d.id === id || d.uid === id);
+    return item || null;
+  }
+
   if (!db || !id) return null;
   const snapshot = await getDoc(doc(db, collectionName, id));
   return snapshot.exists() ? { id: snapshot.id, ...snapshot.data() } : null;
@@ -325,6 +363,29 @@ export function subscribeOrderTracking(orderId, callback) {
     (snapshot) => callback(snapshot.exists() ? { id: snapshot.id, ...snapshot.data() } : null),
     (error) => {
       console.warn('Delivery tracking subscription failed:', error);
+      callback(null);
+    }
+  );
+}
+
+export function subscribeAuthorizedOrder(orderId, user, callback) {
+  if (!orderId || !db || !user?.id) {
+    callback(null);
+    return emptyUnsubscribe;
+  }
+
+  return onSnapshot(
+    doc(db, collectionNames.orders, orderId),
+    (snapshot) => {
+      if (!snapshot.exists()) {
+        callback(null);
+        return;
+      }
+      const order = { id: snapshot.id, ...snapshot.data() };
+      callback(canAccessOrder(order, user) ? { ...order, createdAt: toIsoDate(order.createdAt) } : null);
+    },
+    (error) => {
+      console.warn('Order subscription failed:', error);
       callback(null);
     }
   );
@@ -555,6 +616,9 @@ export async function createOrder(orderData) {
 
   const orderRef = await addDoc(collection(db, collectionNames.orders), {
     ...orderData,
+    kitchenId: orderData.kitchenId || orderData.vendorId || '',
+    kitchenPartnerId: orderData.kitchenPartnerId || orderData.vendorId || '',
+    driverId: orderData.driverId || '',
     status: OrderStatus.PENDING,
     originalPrice: subtotal,
     subtotal,
@@ -571,6 +635,8 @@ export async function createOrder(orderData) {
     orderId: orderRef.id,
     userId: orderData.userId,
     vendorId: orderData.vendorId || '',
+    kitchenId: orderData.kitchenId || orderData.vendorId || '',
+    kitchenPartnerId: orderData.kitchenPartnerId || orderData.vendorId || '',
     driverId: orderData.driverId || '',
     status: OrderStatus.PENDING,
     steps: buildTrackingSteps(OrderStatus.PENDING),
@@ -598,10 +664,14 @@ export async function updateOrder(orderId, updates, actor = null) {
   const orderSnapshot = await getDoc(orderRef);
   if (!orderSnapshot.exists()) throw new Error(`Order ${orderId} does not exist in Firestore.`);
   const order = { id: orderSnapshot.id, ...orderSnapshot.data() };
-  if (actor && !canUpdateOrder(order, actor)) throw new Error('You are not allowed to update this order.');
+  if (actor && !canUpdateOrder(order, actor, updates)) throw new Error('You are not allowed to update this order.');
 
   await updateDoc(orderRef, {
     ...updates,
+    ...(updates.status === OrderStatus.DELIVERED ? { deliveredAt: serverTimestamp() } : {}),
+    ...(updates.status === OrderStatus.CONFIRMED_BY_CUSTOMER || updates.status === OrderStatus.COMPLETED
+      ? { customerConfirmedAt: serverTimestamp(), completedAt: serverTimestamp() }
+      : {}),
     updatedAt: serverTimestamp(),
   });
 
@@ -617,6 +687,8 @@ export async function updateOrder(orderId, updates, actor = null) {
         orderId,
         userId: order.userId || '',
         vendorId: order.vendorId || '',
+        kitchenId: order.kitchenId || order.vendorId || '',
+        kitchenPartnerId: order.kitchenPartnerId || order.vendorId || '',
         driverId: updates.driverId || order.driverId || '',
         status: currentStatus,
         steps:
@@ -636,7 +708,12 @@ export async function assignDriver(orderId, driver, actor = null) {
     driverId: driver.id,
     driverName: driver.name || driver.email || 'Driver',
     driverLocation: driver.currentLocation || null,
+    status: OrderStatus.ASSIGNED_TO_DRIVER,
   }, actor);
+}
+
+export async function confirmOrderReceipt(orderId, actor) {
+  await updateOrder(orderId, { status: OrderStatus.COMPLETED }, actor);
 }
 
 export async function getAuthorizedOrder(orderId, user) {

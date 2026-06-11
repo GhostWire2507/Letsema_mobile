@@ -1,134 +1,215 @@
-You are acting as a Senior React Native Expo Architect, Firebase Engineer, Firestore Data Architect, UI/UX Engineer, Animation Specialist, and Software Quality Auditor.
+TODO
 
-The application is largely functional, but several important systems still need to be completed and refined.
+- [x] Inspect data/firebase-seed.json structure and counts
+- [x] Identify 20% specials already present (special-1, special-6)
+- [x] Identify top-referenced customers (customer-20, customer-14)
+- [x] Identify top-referenced drivers (driver-8, driver-11)
+- [x] Edit data/firebase-seed.json to trim to:
+  - 2 kitchens
+  - 5 meals
+  - 2 customers (+1 admin)
+  - 2 drivers
+  - exactly 2 specials at 20% off
+- [x] Validate referential integrity (no dangling ids) and final counts via node script
 
-Before making any changes, perform a full codebase analysis and generate an implementation plan.
+You are acting as a Senior Firebase Architect, React Native Expo Architect, Firestore Security Engineer, Backend Systems Engineer, QA Tester, and Product Workflow Designer.
 
-IMPORTANT:
+Your task is NOT to add new features blindly.
 
-Do not only inspect files that appear related to the issue.
+Your task is to perform a complete end-to-end audit of the ordering workflow and ensure that every stage of the transaction process works correctly from start to finish.
 
-The AI must perform a project-wide dependency and usage analysis before making changes.
+Before making any changes, inspect the entire codebase, Firebase backend, Firestore collections, security rules, authentication system, user roles, dashboard logic, navigation structure, and order management logic.
 
-Search the ENTIRE codebase for:
+Do not assume functionality exists.
 
-* Components
-* Screens
-* Hooks
-* Services
-* Context providers
-* Firestore services
-* Firebase collections
-* Navigation structure
-* Shared utilities
-* State management
-* Animations
-* Reusable UI components
+Do not assume Firestore writes are working.
 
-Do not assume functionality is isolated to a single file.
-
-Trace imports and usage relationships before modifying anything.
+Verify every step.
 
 ---
 
-## PHASE 1 - ORDER SYSTEM COMPLETION
+## PRIMARY OBJECTIVE
 
-The application contains:
+The application must support a complete transaction lifecycle from customer order creation to final delivery confirmation.
 
+The workflow should be:
+
+1. User opens app.
+2. User browses meals.
+3. User logs in or creates account.
+4. User places order.
+5. Order is written successfully to Firestore.
+6. Kitchen partner sees the order.
+7. Admin sees the order.
+8. Admin assigns a driver.
+9. Assigned driver sees the order.
+10. Driver accepts the order.
+11. Driver updates order progress.
+12. Customer sees live order status.
+13. Driver marks order delivered.
+14. Customer confirms receipt.
+15. Transaction is completed.
+16. Order moves into completed history.
+
+The entire flow must be tested and verified.
+
+---
+
+## PHASE 1 - AUTHENTICATION AUDIT
+
+Verify:
+
+* Login flow
+* Registration flow
+* User persistence
+* Session handling
+* User profile loading
+
+Confirm that user roles are loaded correctly.
+
+Roles should include:
+
+* Customer
+* Kitchen Partner
+* Driver
+* Admin
+
+Verify that each role receives the correct permissions and dashboard access.
+
+---
+
+## PHASE 2 - ORDER CREATION AUDIT
+
+Inspect the entire checkout process.
+
+Verify:
+
+* Cart data
+* User data
+* Kitchen data
+* Pricing calculations
+* Delivery information
+
+Ensure that placing an order actually creates a Firestore document.
+
+Verify:
+
+* Collection names
+* Document IDs
+* Ownership fields
+* Timestamps
+* Status fields
+
+Identify any failed writes.
+
+Identify any missing data.
+
+---
+
+## PHASE 3 - FIRESTORE WRITE VERIFICATION
+
+Historically the application has experienced:
+
+* Permission denied errors
+* Failed writes
+* User access issues
+
+Perform a full Firestore audit.
+
+Inspect:
+
+* Security rules
+* Authentication checks
+* Collection permissions
+* Document ownership checks
+
+Verify every write operation involved in:
+
+* Orders
 * Users
 * Kitchens
-* Meals
-* Cart functionality
-* Authentication
-* Role-based dashboards
+* Drivers
+* Reviews
+* Favorites
+* Dashboards
 
-However, the order lifecycle is not fully implemented.
+Identify exactly which rules are blocking valid operations.
 
-The system already contains sufficient information to generate proper orders.
+Identify any overly restrictive permissions.
 
-Audit:
+Identify any overly permissive permissions.
 
-* Cart structure
-* Meal structure
-* Kitchen structure
-* User structure
-* Existing Firestore collections
-* Checkout flow
-* Payment flow (if present)
-
-Determine what information already exists and how it should be converted into orders.
+Generate recommendations for production-safe rules.
 
 ---
 
-## REQUIRED ORDER MODEL
+## PHASE 4 - ORDER VISIBILITY AUDIT
 
-When a customer checks out:
+Verify that every role sees the correct version of the order.
 
-Create a Firestore order document containing:
+Customer:
 
-Customer Information:
+Should see:
 
-* User ID
-* Customer name
-* Contact details
+* Their order
+* Order status
+* Driver assignment
+* Delivery progress
 
-Order Information:
+Kitchen Partner:
 
-* Order ID
-* Timestamp
-* Status
-* Payment status
+Should see:
 
-Items:
+* Orders for their kitchen
+* Order details
+* Order status
 
-* Meals ordered
-* Quantities
-* Prices
+Admin:
 
-Kitchen Information:
-
-* Kitchen ID
-* Kitchen name
-
-Delivery Information:
-
-* Delivery address
-* Assigned driver
-* Delivery status
-
-Financial Information:
-
-* Subtotal
-* Delivery fee
-* Total amount
-
----
-
-## ORDER OWNERSHIP
-
-Customer should see:
-
-* Their own orders
-* Current order status
-* Order history
-
-Kitchen partner should see:
-
-* Orders for their kitchen only
-* Pending orders
-* Completed orders
-
-Driver should see:
-
-* Orders assigned to them
-
-Admin should see:
+Should see:
 
 * All orders
+* Driver assignment controls
+* Order management controls
+
+Driver:
+
+Should see:
+
+* Assigned orders only
+* Delivery information
+* Status update controls
+
+Ensure role isolation works correctly.
+
+No user should see data belonging to another user unless authorized.
 
 ---
 
-## ORDER STATUS WORKFLOW
+## PHASE 5 - DRIVER ASSIGNMENT WORKFLOW
+
+Inspect the assignment process.
+
+Current objective:
+
+Admin decides which driver receives the order.
+
+Verify:
+
+* Driver selection
+* Driver assignment writes
+* Driver notifications
+* Driver order visibility
+
+Ensure the assigned driver immediately receives access to the order.
+
+Verify Firestore updates correctly.
+
+---
+
+## PHASE 6 - ORDER STATUS WORKFLOW
+
+Implement and verify a complete status pipeline.
 
 Recommended statuses:
 
@@ -136,158 +217,127 @@ Pending
 Accepted
 Preparing
 Ready for Pickup
+Assigned to Driver
 Out for Delivery
 Delivered
-Cancelled
+Confirmed by Customer
+Completed
 
-Ensure status updates propagate correctly throughout the app.
+Verify each transition.
+
+Verify each status update writes correctly to Firestore.
+
+Verify every role sees updates in real time.
 
 ---
 
-## PHASE 2 - FIRESTORE ORDER INTEGRATION
+## PHASE 7 - CUSTOMER CONFIRMATION
 
-Orders must be stored in Firestore.
+After delivery:
+
+Customer must be able to confirm receipt.
 
 Verify:
 
-* Collection names
-* Document creation
-* Ownership fields
-* Queries
-* Security rules
+* Confirmation button
+* Firestore update
+* Order completion logic
 
-Ensure every role retrieves only the orders relevant to them.
+Once confirmed:
 
-Verify all Firestore reads and writes.
-
-Prevent duplicate order creation.
-
-Prevent orphaned orders.
+* Order moves to completed history
+* Transaction marked complete
+* Active order removed from active queue
 
 ---
 
-## PHASE 3 - SCROLL ANIMATION AUDIT
+## PHASE 8 - REAL-TIME SYNCHRONIZATION
 
-Current issue:
+Verify all order data updates in real time.
 
-Some animations continue all the way to the edge of the screen during scrolling.
+Changes made by:
 
-This creates a poor visual experience.
+Customer
+Driver
+Kitchen Partner
+Admin
 
-The animation feels disconnected from the layout boundaries.
+should immediately appear for authorized users.
 
 Audit:
 
-* Reanimated animations
-* Scroll listeners
-* Shared values
-* Interpolation ranges
-* Entering animations
-* Layout animations
+* Firestore listeners
+* Snapshot subscriptions
+* State updates
+* Cache handling
 
-Determine why elements continue animating beyond their intended visual boundaries.
+Ensure no manual refresh is required.
 
 ---
 
-## REQUIRED FIX
+## PHASE 9 - FAILURE TESTING
 
-Animations must respect screen padding and layout constraints.
+Test all failure scenarios.
 
-Food cards should:
+Examples:
 
-* Animate within their container
-* Never slide beyond the visible design margins
-* Never touch screen edges unexpectedly
-* Never clip into navigation areas
+* Customer not logged in
+* Missing delivery address
+* Driver assignment failure
+* Firestore permission denial
+* Missing order document
+* Network interruption
+* Invalid role permissions
 
-Recommended behavior:
+Ensure users receive clear feedback.
 
-* Fade
-* Scale
-* Small vertical movement
+Avoid generic errors.
 
-Avoid excessive translation values.
-
-Avoid animations that make content appear detached from the layout.
-
----
-
-## PHASE 4 - MOBILE UI POLISH
-
-Review all scrolling interactions.
-
-Verify:
-
-* Card spacing
-* Safe area handling
-* Bottom navigation overlap
-* Header overlap
-* Screen padding consistency
-
-Ensure all animations feel natural and premium.
-
-The application should feel similar to a production food delivery application.
+Provide meaningful explanations.
 
 ---
 
-## PHASE 5 - CODEBASE ANALYSIS REQUIREMENTS
+## PHASE 10 - END-TO-END SYSTEM VALIDATION
 
-The AI currently does not fully parse the codebase before making changes.
+Perform a complete simulation:
 
-This causes regressions and incorrect assumptions.
+Customer creates order.
+Kitchen receives order.
+Admin assigns driver.
+Driver accepts order.
+Driver updates delivery progress.
+Customer receives order.
+Customer confirms delivery.
+Order enters completed history.
 
-Before modifying any feature:
+Verify every Firestore write.
 
-1. Build a dependency map.
-2. Trace all imports.
-3. Trace all exports.
-4. Identify shared state.
-5. Identify reused components.
-6. Identify Firebase services involved.
-7. Identify navigation dependencies.
-8. Identify role-based dependencies.
+Verify every Firestore read.
 
-Do not modify a file without understanding how it affects other parts of the application.
+Verify every security rule.
+
+Verify every dashboard.
+
+Verify every role interaction.
 
 ---
 
-## CHANGE SAFETY REQUIREMENTS
+## FINAL DELIVERABLE
 
-Before implementing any change:
+Before making changes:
 
-Generate a report containing:
+Generate a system audit report containing:
 
-* Files involved
-* Dependencies affected
-* Components affected
-* Firestore collections affected
-* Risk level
+* Workflow gaps
+* Missing Firestore writes
+* Failed reads
+* Permission issues
+* Security rule issues
+* Ownership issues
+* Dashboard issues
 
 After implementation:
 
-Generate a verification report confirming:
+Generate a completion report proving that the full order lifecycle works successfully from order placement to completed delivery.
 
-* Orders are created correctly
-* Orders are saved to Firestore
-* Customer orders display correctly
-* Kitchen orders display correctly
-* Driver orders display correctly
-* Admin orders display correctly
-* Scroll animations stay within layout boundaries
-* No UI overflow occurs
-* No navigation regressions occur
-* No existing functionality is broken
-
----
-
-## FINAL OBJECTIVE
-
-The application should behave like a production-ready food delivery platform.
-
-Orders must be fully functional and connected to Firestore.
-
-Role-specific order views must work correctly.
-
-Scroll animations must remain visually contained within the design.
-
-All fixes must be implemented only after a full codebase analysis rather than assumptions based on individual files.
+The final system should behave like a production-ready food delivery platform with reliable Firestore integration, proper user permissions, correct role-based access, and a fully functioning transaction lifecycle.

@@ -16,6 +16,21 @@ service cloud.firestore {
       return isSignedIn() && getUserData().role == 'admin';
     }
 
+    function userKitchenId() {
+      return getUserData().kitchenId;
+    }
+
+    function isOrderParty(data) {
+      return isSignedIn() && (
+        data.userId == request.auth.uid ||
+        data.vendorId == request.auth.uid ||
+        data.kitchenPartnerId == request.auth.uid ||
+        data.vendorId == userKitchenId() ||
+        data.kitchenId == userKitchenId() ||
+        data.driverId == request.auth.uid
+      );
+    }
+
     // Users: Users can read/write their own profile. Admins can manage all.
     match /users/{userId} {
       allow read: if isSignedIn();
@@ -42,28 +57,37 @@ service cloud.firestore {
 
     // Orders: Private to involved parties (Customer, Vendor, Driver) and Admins.
     match /orders/{orderId} {
-      allow read: if isAdmin() || (isSignedIn() && (
-        resource.data.userId == request.auth.uid || 
-        resource.data.vendorId == request.auth.uid || 
-        resource.data.driverId == request.auth.uid
-      ));
+      allow read: if isAdmin() || isOrderParty(resource.data);
       allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
       allow update: if isAdmin() || (isSignedIn() && (
         resource.data.vendorId == request.auth.uid || 
-        resource.data.driverId == request.auth.uid
+        resource.data.kitchenPartnerId == request.auth.uid ||
+        resource.data.vendorId == userKitchenId() ||
+        resource.data.kitchenId == userKitchenId() ||
+        resource.data.driverId == request.auth.uid ||
+        (
+          resource.data.userId == request.auth.uid &&
+          resource.data.status == 'delivered' &&
+          request.resource.data.status in ['confirmed_by_customer', 'completed']
+        )
       ));
     }
 
     // Delivery Tracking: Matches Order visibility.
     match /deliveryTracking/{orderId} {
-      allow read: if isAdmin() || (isSignedIn() && (
-        resource.data.userId == request.auth.uid || 
-        resource.data.vendorId == request.auth.uid || 
-        resource.data.driverId == request.auth.uid
-      ));
+      allow read: if isAdmin() || isOrderParty(resource.data);
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
       allow write: if isAdmin() || (isSignedIn() && (
         resource.data.vendorId == request.auth.uid || 
-        resource.data.driverId == request.auth.uid
+        resource.data.kitchenPartnerId == request.auth.uid ||
+        resource.data.vendorId == userKitchenId() ||
+        resource.data.kitchenId == userKitchenId() ||
+        resource.data.driverId == request.auth.uid ||
+        (
+          resource.data.userId == request.auth.uid &&
+          resource.data.status == 'delivered' &&
+          request.resource.data.status in ['confirmed_by_customer', 'completed']
+        )
       ));
     }
 

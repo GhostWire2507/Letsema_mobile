@@ -28,17 +28,17 @@ export default function AdminScreen() {
     () => users.filter((user) => user.role === 'kitchen_partner' && user.status === 'pending'),
     [users]
   );
-  const drivers = useMemo(() => users.filter((user) => user.role === UserRole.DELIVERY_DRIVER), [users]);
+  const drivers = useMemo(() => users.filter((user) => user.role === UserRole.DELIVERY_DRIVER && user.status === 'active'), [users]);
   const assignableOrders = useMemo(
-    () => orders.filter((order) => !order.driverId && !['delivered', 'completed', 'cancelled'].includes(order.status)).slice(0, 8),
+    () => orders.filter((order) => !order.driverId && ![OrderStatus.DELIVERED, OrderStatus.CONFIRMED_BY_CUSTOMER, OrderStatus.COMPLETED, OrderStatus.CANCELLED].includes(order.status)).slice(0, 8),
     [orders]
   );
   const completedOrders = useMemo(
-    () => orders.filter((order) => [OrderStatus.DELIVERED, OrderStatus.COMPLETED].includes(order.status)).length,
+    () => orders.filter((order) => [OrderStatus.CONFIRMED_BY_CUSTOMER, OrderStatus.COMPLETED].includes(order.status)).length,
     [orders]
   );
   const activeDeliveries = useMemo(
-    () => orders.filter((order) => [OrderStatus.READY_FOR_PICKUP, OrderStatus.PICKED_UP, OrderStatus.IN_TRANSIT].includes(order.status)),
+    () => orders.filter((order) => [OrderStatus.READY_FOR_PICKUP, OrderStatus.ASSIGNED_TO_DRIVER, OrderStatus.OUT_FOR_DELIVERY, OrderStatus.PICKED_UP, OrderStatus.IN_TRANSIT].includes(order.status)),
     [orders]
   );
   const totalRevenue = useMemo(
@@ -65,14 +65,9 @@ export default function AdminScreen() {
     }
   };
 
-  const assignFirstDriver = async (orderId) => {
-    if (!drivers.length) {
-      Alert.alert('No drivers', 'Create or approve a delivery driver first.');
-      return;
-    }
-
+  const assignSelectedDriver = async (orderId, driver) => {
     try {
-      await assignDriver(orderId, drivers[0], user);
+      await assignDriver(orderId, driver, user);
     } catch (error) {
       Alert.alert('Could not assign driver', error.message || 'Please try again.');
     }
@@ -112,9 +107,11 @@ export default function AdminScreen() {
               <Text style={styles.name}>{item.vendorName || 'Order needing driver'}</Text>
               <Text style={styles.meta}>{item.items?.length || 0} items • {money(item.total || item.finalPrice)}</Text>
               <View style={styles.actions}>
-                <Pressable style={styles.actionButton} onPress={() => assignFirstDriver(item.id)}>
-                  <Text style={styles.actionText}>Assign driver</Text>
-                </Pressable>
+                {drivers.length ? drivers.map((driver) => (
+                  <Pressable key={driver.id} style={styles.driverButton} onPress={() => assignSelectedDriver(item.id, driver)}>
+                    <Text style={styles.actionText}>{driver.name || driver.email || 'Driver'}</Text>
+                  </Pressable>
+                )) : <Text style={styles.meta}>No active drivers available.</Text>}
               </View>
             </View>
           );
@@ -156,8 +153,9 @@ function createStyles(colors) {
   card: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginBottom: 12 },
   name: { fontSize: 17, fontWeight: '900', color: colors.text },
   meta: { color: colors.muted, marginTop: 6 },
-  actions: { flexDirection: 'row', gap: 8, marginTop: 12 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
   actionButton: { flex: 1, backgroundColor: colors.mode === 'dark' ? colors.elevated : '#111', borderRadius: 8, paddingVertical: 10, alignItems: 'center', borderWidth: colors.mode === 'dark' ? 1 : 0, borderColor: colors.border },
+  driverButton: { minWidth: 126, flexGrow: 1, backgroundColor: colors.mode === 'dark' ? colors.elevated : '#111', borderRadius: 8, paddingVertical: 10, paddingHorizontal: 10, alignItems: 'center', borderWidth: colors.mode === 'dark' ? 1 : 0, borderColor: colors.border },
   dangerButton: { backgroundColor: colors.error, borderWidth: 0 },
   actionText: { color: '#fff', fontWeight: '800' },
 });

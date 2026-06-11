@@ -17,9 +17,12 @@ export const OrderStatus = Object.freeze({
   ACCEPTED: 'accepted',
   PREPARING: 'preparing',
   READY_FOR_PICKUP: 'ready_for_pickup',
+  ASSIGNED_TO_DRIVER: 'assigned_to_driver',
   PICKED_UP: 'picked_up',
   IN_TRANSIT: 'in_transit',
+  OUT_FOR_DELIVERY: 'out_for_delivery',
   DELIVERED: 'delivered',
+  CONFIRMED_BY_CUSTOMER: 'confirmed_by_customer',
   COMPLETED: 'completed',
   CANCELLED: 'cancelled',
 });

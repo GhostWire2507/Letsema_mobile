@@ -1,13 +1,14 @@
 import { FlashList } from '@shopify/flash-list';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { money } from '../../constants/theme';
 import { useAuth } from '../../contexts/AuthContext';
 import { useThemeColors } from '../../contexts/ThemeContext';
-import { getAuthorizedOrder, subscribeOrderTracking } from '../../firestoreService';
+import { confirmOrderReceipt, subscribeAuthorizedOrder, subscribeOrderTracking } from '../../firestoreService';
+import { OrderStatus } from '../../types';
 
 export default function OrderDetailScreen() {
   const { id } = useLocalSearchParams();
@@ -19,20 +20,8 @@ export default function OrderDetailScreen() {
   const styles = createStyles(colors, insets);
 
   useEffect(() => {
-    let mounted = true;
-    getAuthorizedOrder(id, user)
-      .then((value) => {
-        if (mounted) setOrder(value);
-      })
-      .catch((error) => {
-        if (mounted) {
-          setOrder(null);
-          Alert.alert('Order unavailable', error.message || 'You cannot view this order.');
-        }
-      });
-    return () => {
-      mounted = false;
-    };
+    const unsubscribe = subscribeAuthorizedOrder(id, user, setOrder);
+    return unsubscribe;
   }, [id, user]);
 
   useEffect(() => subscribeOrderTracking(id, setTracking), [id]);
@@ -54,19 +43,41 @@ export default function OrderDetailScreen() {
         },
         { 
           label: 'Ready for Pickup', 
-          completed: ['ready_for_pickup', 'picked_up', 'in_transit', 'delivered', 'completed'].includes(order?.status?.toLowerCase()) 
+          completed: ['ready_for_pickup', 'assigned_to_driver', 'picked_up', 'in_transit', 'out_for_delivery', 'delivered', 'confirmed_by_customer', 'completed'].includes(order?.status?.toLowerCase()) 
+        },
+        {
+          label: 'Assigned to Driver',
+          completed: ['assigned_to_driver', 'picked_up', 'in_transit', 'out_for_delivery', 'delivered', 'confirmed_by_customer', 'completed'].includes(order?.status?.toLowerCase())
         },
         { 
           label: 'Out for Delivery', 
-          completed: ['picked_up', 'in_transit', 'out for delivery', 'delivered', 'completed'].includes(order?.status?.toLowerCase()) 
+          completed: ['picked_up', 'in_transit', 'out_for_delivery', 'delivered', 'confirmed_by_customer', 'completed'].includes(order?.status?.toLowerCase()) 
         },
         { 
           label: 'Delivered', 
-          completed: ['delivered', 'completed'].includes(order?.status?.toLowerCase()) 
+          completed: ['delivered', 'confirmed_by_customer', 'completed'].includes(order?.status?.toLowerCase()) 
+        },
+        {
+          label: 'Confirmed by Customer',
+          completed: ['confirmed_by_customer', 'completed'].includes(order?.status?.toLowerCase())
+        },
+        {
+          label: 'Completed',
+          completed: ['completed'].includes(order?.status?.toLowerCase())
         },
       ],
     [tracking?.steps, order?.status]
   );
+
+  const canConfirmReceipt = user?.id === order?.userId && order?.status === OrderStatus.DELIVERED;
+
+  const handleConfirmReceipt = async () => {
+    try {
+      await confirmOrderReceipt(order.id, user);
+    } catch (error) {
+      Alert.alert('Could not confirm delivery', error.message || 'Please try again.');
+    }
+  };
 
   return (
     <>
@@ -79,6 +90,11 @@ export default function OrderDetailScreen() {
           <View>
             <Text style={styles.title}>{order?.vendorName || 'Kitchen order'}</Text>
             <Text style={styles.meta}>Status: {String(order?.status || 'pending').replaceAll('_', ' ')}</Text>
+            {canConfirmReceipt ? (
+              <Pressable style={styles.confirmButton} onPress={handleConfirmReceipt}>
+                <Text style={styles.confirmText}>Confirm receipt</Text>
+              </Pressable>
+            ) : null}
             <View style={styles.card}>
               <Text style={styles.sectionTitle}>Tracking</Text>
               {steps.map((step, index) => (
@@ -123,6 +139,8 @@ function createStyles(colors, insets) {
   title: { fontSize: 28, fontWeight: '900', color: colors.text },
   meta: { color: colors.muted, marginTop: 5, textTransform: 'capitalize', fontWeight: '600' },
   card: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginTop: 16, marginBottom: 16 },
+  confirmButton: { backgroundColor: colors.primary, borderRadius: 8, paddingVertical: 12, alignItems: 'center', marginTop: 14 },
+  confirmText: { color: '#fff', fontWeight: '900' },
   sectionTitle: { fontSize: 18, fontWeight: '900', color: colors.text, marginBottom: 10 },
   stepRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
   dot: { width: 14, height: 14, borderRadius: 7, backgroundColor: colors.border },

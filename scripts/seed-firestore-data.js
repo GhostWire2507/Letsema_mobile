@@ -57,7 +57,8 @@ async function main() {
   const db = adminFirestore.getFirestore(initializedApps[0]);
   // --- End Firebase Admin SDK Initialization ---
 
-  const seedPath = path.join(process.cwd(), 'data', 'firebase-seed.json');
+  const seedFile = process.env.SEED_FILE || 'firebase-seed.json';
+  const seedPath = path.join(process.cwd(), 'data', seedFile);
   if (!fs.existsSync(seedPath)) {
     console.error(`Error: Seed file not found at: ${seedPath}`);
     process.exit(1);
@@ -142,16 +143,29 @@ async function main() {
 
   function mapToTODO2Status(status) {
     const map = {
-      'in_transit': 'Out for Delivery',
-      'on_the_way': 'Out for Delivery',
-      'picked_up': 'Out for Delivery',
-      'pending': 'Pending',
-      'accepted': 'Accepted',
-      'preparing': 'Preparing',
-      'ready_for_pickup': 'Ready for Pickup',
-      'delivered': 'Delivered',
-      'completed': 'Delivered',
-      'cancelled': 'Cancelled'
+      'Pending': 'pending',
+      'Accepted': 'accepted',
+      'Preparing': 'preparing',
+      'Ready for Pickup': 'ready_for_pickup',
+      'Assigned to Driver': 'assigned_to_driver',
+      'Out for Delivery': 'out_for_delivery',
+      'Delivered': 'delivered',
+      'Confirmed by Customer': 'confirmed_by_customer',
+      'Completed': 'completed',
+      'Cancelled': 'cancelled',
+      'in_transit': 'out_for_delivery',
+      'on_the_way': 'out_for_delivery',
+      'picked_up': 'out_for_delivery',
+      'pending': 'pending',
+      'accepted': 'accepted',
+      'preparing': 'preparing',
+      'ready_for_pickup': 'ready_for_pickup',
+      'assigned_to_driver': 'assigned_to_driver',
+      'out_for_delivery': 'out_for_delivery',
+      'delivered': 'delivered',
+      'confirmed_by_customer': 'confirmed_by_customer',
+      'completed': 'completed',
+      'cancelled': 'cancelled'
     };
     return map[status] || status;
   }

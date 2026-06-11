@@ -1,19 +1,22 @@
 import {
-  createUserWithEmailAndPassword,
-  onAuthStateChanged,
-  sendEmailVerification,
-  sendPasswordResetEmail,
-  signInWithEmailAndPassword,
-  signOut,
-  updateProfile,
+    createUserWithEmailAndPassword,
+    onAuthStateChanged,
+    sendEmailVerification,
+    sendPasswordResetEmail,
+    signInWithEmailAndPassword,
+    signOut,
+    updateProfile,
 } from 'firebase/auth';
 import { collection, doc, getDoc, getDocs, limit, query, serverTimestamp, setDoc, updateDoc, where } from 'firebase/firestore';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 import { clearCachedAuthUser, loadCachedAuthUser, saveCachedAuthUser } from '../authSessionStore';
+import seedData from '../data/firebase-seed.json';
 import { auth, db } from '../firebase';
 import { mapBackendUserToUser, UserRole } from '../types';
 import { firebaseConfigMissingKeys } from '../utils/firebaseConfig';
+
+const USE_LOCAL_DATA = false;
 
 const AuthContext = createContext(undefined);
 
@@ -123,6 +126,25 @@ export function AuthProvider({ children }) {
   const login = useCallback(async (email, password) => {
     setIsLoading(true);
     try {
+      if (USE_LOCAL_DATA) {
+        const normEmail = email.trim().toLowerCase();
+        // Find user in any of the seed collections
+        const allUsers = [...(seedData.users || []), ...(seedData.kitchens || []), ...(seedData.drivers || [])];
+        const found = allUsers.find(u => u.email?.toLowerCase() === normEmail);
+
+        if (found) {
+          const mapped = mapBackendUserToUser(found);
+          setUser(mapped);
+          setActiveCartOwnerId(mapped.id || mapped.uid);
+          await saveCachedAuthUser(mapped);
+          return { success: true };
+        }
+        return {
+          success: false,
+          message: 'User not found in local demo data.',
+        };
+      }
+
       if (!isFirebaseConfigured() || !auth) {
         throw new Error(
           `Firebase is not configured${firebaseConfigMissingKeys.length ? ': missing ' + firebaseConfigMissingKeys.join(', ') : ''}`

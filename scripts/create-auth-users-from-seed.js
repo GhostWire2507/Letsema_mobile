@@ -55,7 +55,8 @@ async function main() {
   const appInstance = initializedApps[0];
   const auth = adminAuth.getAuth(appInstance);
 
-  const seedPath = path.join(process.cwd(), 'data', 'firebase-seed.json');
+  const seedFile = process.env.SEED_FILE || 'firebase-seed.json';
+  const seedPath = path.join(process.cwd(), 'data', seedFile);
   if (!fs.existsSync(seedPath)) {
     console.error(`Error: Seed file not found at: ${seedPath}`);
     process.exit(1);

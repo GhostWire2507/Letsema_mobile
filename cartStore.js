@@ -5,6 +5,11 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { createOrder } from './firestoreService';
 import { OrderStatus, TRANSACTION_FEE_RATE } from './types';
 
+// Demo-only mode: when true, checkout will simulate a successful order placement
+// (no Firestore writes). This is for UI demos only.
+const DEMO_MODE = false;
+
+
 const deliveryFee = 15;
 
 function calculateCart(items) {
@@ -94,15 +99,60 @@ export const useCartStore = create(
         const ownerId = cartOwnerId(user);
         if (get().activeOwnerId !== ownerId) get().setActiveOwner(ownerId);
         const cart = calculateCart(get().items);
-        if (!user?.id) throw new Error('You need to sign in before checkout.');
-        if (!cart.items.length) throw new Error('Your cart is empty.');
+        if (!user?.id) throw new Error('Please sign in to complete your order.');
+        if (!cart.items.length) throw new Error('Your cart is empty. Add some delicious meals first!');
+        if (!user.address && !user.location) throw new Error('Add a delivery address to your profile before checkout.');
 
         set({ isCheckingOut: true });
         try {
+          if (DEMO_MODE) {
+            // Demo simulation: do not create anything in Firestore.
+            // This keeps the UI flow working even when the backend is failing.
+            
+            await new Promise((resolve) => setTimeout(resolve, 1500)); // Simulate network delay
+
+            const now = new Date().toISOString();
+            const fakeOrderId = `demo_${Date.now()}`;
+            const vendorId = cart.items[0]?.vendorId || '';
+            const vendorName = cart.items[0]?.vendorName || '';
+
+            const order = {
+              id: fakeOrderId,
+              orderId: fakeOrderId,
+              userId: user.id,
+              vendorId,
+              vendorName,
+              driverId: '',
+              items: cart.items,
+              subtotal: cart.subtotal,
+              originalPrice: cart.subtotal,
+              deliveryFee: cart.deliveryFee,
+              fee: cart.fee,
+              discountApplied: 0,
+              total: cart.total,
+              status: OrderStatus.PENDING,
+              createdAt: now,
+              updatedAt: now,
+              finalPrice: cart.total,
+              // Mark as demo so UI/debug can display it.
+              demo: true,
+            };
+
+            get().clearCart();
+            return order;
+          }
+
           const order = await createOrder({
             userId: user.id,
+            customerName: user.name || user.email || 'Customer',
+            customerEmail: user.email || '',
+            customerPhone: user.phone || '',
+            deliveryAddress: user.address || user.location || '',
             vendorId: cart.items[0]?.vendorId || '',
+            kitchenId: cart.items[0]?.vendorId || '',
+            kitchenPartnerId: cart.items[0]?.vendorId || '',
             vendorName: cart.items[0]?.vendorName || '',
+            kitchenName: cart.items[0]?.vendorName || '',
             items: cart.items,
             subtotal: cart.subtotal,
             deliveryFee: cart.deliveryFee,
@@ -110,6 +160,7 @@ export const useCartStore = create(
             total: cart.total,
             status: OrderStatus.PENDING,
           });
+
           get().clearCart();
           return order;
         } finally {

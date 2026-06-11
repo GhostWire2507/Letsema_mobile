@@ -40,7 +40,7 @@ export default function SellerScreen() {
 
   const stats = useMemo(() => {
     const active = orders.filter(
-      (order) => ![OrderStatus.DELIVERED, OrderStatus.COMPLETED, OrderStatus.CANCELLED].includes(order.status)
+      (order) => ![OrderStatus.DELIVERED, OrderStatus.CONFIRMED_BY_CUSTOMER, OrderStatus.COMPLETED, OrderStatus.CANCELLED].includes(order.status)
     ).length;
     const revenue = orders.reduce((sum, order) => sum + Number(order.total || order.finalPrice || 0), 0);
     return { active, revenue };

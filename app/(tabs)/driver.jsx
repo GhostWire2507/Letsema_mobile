@@ -18,7 +18,7 @@ export default function DriverScreen() {
   useEffect(() => subscribeDriverOrders(user?.id, setOrders), [user?.id]);
 
   const activeDeliveries = useMemo(
-    () => orders.filter((order) => ![OrderStatus.DELIVERED, OrderStatus.COMPLETED, OrderStatus.CANCELLED].includes(order.status)),
+    () => orders.filter((order) => ![OrderStatus.COMPLETED, OrderStatus.CONFIRMED_BY_CUSTOMER, OrderStatus.CANCELLED].includes(order.status)),
     [orders]
   );
 
@@ -48,10 +48,10 @@ export default function DriverScreen() {
           <Text style={styles.meta}>{item.items?.length || 0} items • M {Number(item.total || 0).toFixed(2)}</Text>
           <Text style={styles.status}>{String(item.status || 'pending').replaceAll('_', ' ')}</Text>
           <View style={styles.actions}>
-            <Pressable style={styles.actionButton} onPress={() => setStatus(item.id, OrderStatus.PICKED_UP)}>
-              <Text style={styles.actionText}>Picked up</Text>
+            <Pressable style={styles.actionButton} onPress={() => setStatus(item.id, OrderStatus.OUT_FOR_DELIVERY)}>
+              <Text style={styles.actionText}>Accept</Text>
             </Pressable>
-            <Pressable style={styles.actionButton} onPress={() => setStatus(item.id, OrderStatus.IN_TRANSIT)}>
+            <Pressable style={styles.actionButton} onPress={() => setStatus(item.id, OrderStatus.OUT_FOR_DELIVERY)}>
               <Text style={styles.actionText}>On way</Text>
             </Pressable>
             <Pressable style={styles.actionButton} onPress={() => setStatus(item.id, OrderStatus.DELIVERED)}>
