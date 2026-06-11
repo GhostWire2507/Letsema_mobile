@@ -1,11 +1,12 @@
-import React, { useEffect, useMemo, useState } from 'react';
 import { FlashList } from '@shopify/flash-list';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useCartStore } from '../../cartStore';
+import { money } from '../../constants/theme';
+import { useThemeColors } from '../../contexts/ThemeContext';
 import { subscribeKitchens, subscribeMeals, subscribeSpecials } from '../../firestoreService';
-import { colors, money } from '../../constants/theme';
 
 export default function SpecialsScreen() {
   const router = useRouter();
@@ -13,6 +14,8 @@ export default function SpecialsScreen() {
   const [kitchens, setKitchens] = useState([]);
   const [meals, setMeals] = useState([]);
   const [specials, setSpecials] = useState([]);
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
 
   useEffect(() => subscribeKitchens(setKitchens), []);
   useEffect(() => subscribeMeals(setMeals, kitchens), [kitchens]);
@@ -45,9 +48,12 @@ export default function SpecialsScreen() {
               <View style={styles.row}>
                 <Text style={styles.price}>{meal ? money(discounted) : 'Special'}</Text>
                 {meal ? (
-                  <Pressable style={styles.button} onPress={() => addItem({ ...meal, price: discounted })}>
-                    <Text style={styles.buttonText}>Add</Text>
-                  </Pressable>
+                  <SpecialAddButton
+                    meal={meal}
+                    discountedPrice={discounted}
+                    onAdd={() => addItem({ ...meal, price: discounted })}
+                    styles={styles}
+                  />
                 ) : null}
               </View>
             </View>
@@ -58,20 +64,66 @@ export default function SpecialsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function SpecialAddButton({ meal, discountedPrice, onAdd, styles }) {
+  const [added, setAdded] = useState(false);
+  const addScale = useRef(new Animated.Value(1)).current;
+  const resetTimer = useRef(null);
+
+
+  useEffect(() => () => {
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+  }, []);
+
+  const handlePress = () => {
+    onAdd?.();
+    setAdded(true);
+
+    Animated.sequence([
+      Animated.spring(addScale, {
+        toValue: 0.92,
+        friction: 6,
+        tension: 200,
+        useNativeDriver: true,
+      }),
+      Animated.spring(addScale, {
+        toValue: 1,
+        friction: 6,
+        tension: 160,
+        useNativeDriver: true,
+      }),
+    ]).start();
+
+    if (resetTimer.current) clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => setAdded(false), 900);
+  };
+
+  return (
+    <Pressable style={styles.buttonPressable} onPress={handlePress} accessibilityRole="button" accessibilityLabel={`Add ${meal?.name || 'special'} to cart`}>
+      <Animated.View style={[styles.buttonAnimated, added && styles.buttonAdded, { transform: [{ scale: addScale }] }]}>
+        <Text style={styles.buttonText}>{added ? 'Added' : 'Add'}</Text>
+      </Animated.View>
+    </Pressable>
+  );
+}
+
+function createStyles(colors) {
+  return StyleSheet.create({
   content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: colors.background, flexGrow: 1 },
   header: { marginBottom: 14 },
-  title: { fontSize: 28, fontWeight: '900', color: colors.charcoal },
+  title: { fontSize: 28, fontWeight: '900', color: colors.text },
   subtitle: { color: colors.muted, marginTop: 8 },
   empty: { color: colors.muted, padding: 24, textAlign: 'center' },
   card: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, marginBottom: 12, overflow: 'hidden' },
-  image: { width: 112, minHeight: 132, backgroundColor: colors.border },
+  image: { width: 112, minHeight: 132, backgroundColor: colors.surfaceAlt },
   body: { flex: 1, padding: 12 },
   discount: { alignSelf: 'flex-start', backgroundColor: colors.accentSoft, color: '#80511E', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 5, fontWeight: '900', marginBottom: 8 },
-  name: { fontSize: 17, fontWeight: '900', color: colors.charcoal },
+  name: { fontSize: 17, fontWeight: '900', color: colors.text },
   meta: { color: colors.muted, marginTop: 5 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 16 },
   price: { fontWeight: '900', color: colors.primary },
-  button: { backgroundColor: colors.primary, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 8 },
+  buttonPressable: { borderRadius: 8, overflow: 'hidden' },
+  buttonAnimated: { backgroundColor: colors.primary, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 8, alignItems: 'center' },
+  buttonAdded: { backgroundColor: colors.success },
   buttonText: { color: '#fff', fontWeight: '900' },
 });
+}

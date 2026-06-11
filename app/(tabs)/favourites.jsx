@@ -1,16 +1,20 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FlashList } from '@shopify/flash-list';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { useAuth } from '../../contexts/AuthContext';
 import { useCartStore } from '../../cartStore';
 import { subscribeFavourites, subscribeKitchens, subscribeMeals } from '../../firestoreService';
-import { colors, money } from '../../constants/theme';
+import { useThemeColors } from '../../contexts/ThemeContext';
+import FoodCard from '../../components/FoodCard';
+import EmptyState from '../../components/EmptyState';
 
 export default function FavouritesScreen() {
   const { user } = useAuth();
   const router = useRouter();
+  const colors = useThemeColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const addItem = useCartStore((state) => state.addItem);
   const [favourites, setFavourites] = useState([]);
   const [kitchens, setKitchens] = useState([]);
@@ -25,6 +29,7 @@ export default function FavouritesScreen() {
   return (
     <FlashList
       data={favouriteMeals}
+      numColumns={2}
       keyExtractor={(item) => item.id}
       contentContainerStyle={styles.content}
       ListHeaderComponent={
@@ -33,39 +38,19 @@ export default function FavouritesScreen() {
           <Text style={styles.subtitle}>Meals you have saved for fast reordering.</Text>
         </View>
       }
-      ListEmptyComponent={<Text style={styles.empty}>No favourites yet. Tap the heart on a meal to save it.</Text>}
+      ListEmptyComponent={<EmptyState title="No favourites yet" message="Tap the heart on a meal to keep it close for fast reordering." icon="heart-outline" />}
       renderItem={({ item }) => (
-        <Pressable style={styles.card} onPress={() => router.push(`/meal/${item.id}`)}>
-          <Image source={{ uri: item.image }} style={styles.image} />
-          <View style={styles.body}>
-            <Text style={styles.name}>{item.name}</Text>
-            <Text style={styles.meta}>{item.kitchenName || 'Kitchen'} • ★ {item.rating.toFixed(1)}</Text>
-            <View style={styles.row}>
-              <Text style={styles.price}>{money(item.price)}</Text>
-              <Pressable style={styles.button} onPress={() => addItem(item)}>
-                <Text style={styles.buttonText}>Add</Text>
-              </Pressable>
-            </View>
-          </View>
-        </Pressable>
+        <FoodCard meal={item} onOpen={() => router.push(`/meal/${item.id}`)} onAdd={() => addItem(item)} />
       )}
     />
   );
 }
 
-const styles = StyleSheet.create({
-  content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: colors.background, flexGrow: 1 },
-  header: { marginBottom: 14 },
-  title: { fontSize: 28, fontWeight: '900', color: colors.charcoal },
+function createStyles(colors) {
+  return StyleSheet.create({
+  content: { padding: 10, paddingTop: 56, paddingBottom: 32, backgroundColor: colors.background, flexGrow: 1 },
+  header: { marginBottom: 14, paddingHorizontal: 6 },
+  title: { fontSize: 28, fontWeight: '900', color: colors.text },
   subtitle: { color: colors.muted, marginTop: 8 },
-  empty: { color: colors.muted, padding: 24, textAlign: 'center' },
-  card: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, marginBottom: 12, overflow: 'hidden' },
-  image: { width: 106, minHeight: 124, backgroundColor: colors.border },
-  body: { flex: 1, padding: 12 },
-  name: { fontSize: 17, fontWeight: '900', color: colors.charcoal },
-  meta: { color: colors.muted, marginTop: 5 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 16 },
-  price: { fontWeight: '900', color: colors.charcoal },
-  button: { backgroundColor: colors.primary, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 8 },
-  buttonText: { color: '#fff', fontWeight: '900' },
-});
+  });
+}

@@ -4,11 +4,13 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { subscribeKitchens } from '../../firestoreService';
-import { colors } from '../../constants/theme';
+import { useThemeColors } from '../../contexts/ThemeContext';
 
 export default function KitchensScreen() {
   const router = useRouter();
   const [kitchens, setKitchens] = useState([]);
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
 
   useEffect(() => subscribeKitchens(setKitchens), []);
 
@@ -43,18 +45,20 @@ export default function KitchensScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors) {
+  return StyleSheet.create({
   content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: colors.background },
   header: { marginBottom: 14 },
-  title: { fontSize: 28, fontWeight: '800', color: colors.charcoal },
-  subtitle: { color: '#666', marginTop: 8, lineHeight: 20 },
-  emptyText: { color: '#666', padding: 24, textAlign: 'center' },
+  title: { fontSize: 28, fontWeight: '800', color: colors.text },
+  subtitle: { color: colors.muted, marginTop: 8, lineHeight: 20 },
+  emptyText: { color: colors.muted, padding: 24, textAlign: 'center' },
   card: { backgroundColor: colors.surface, borderRadius: 8, overflow: 'hidden', borderWidth: 1, borderColor: colors.border, marginBottom: 14 },
-  banner: { width: '100%', height: 140, backgroundColor: '#eee' },
+  banner: { width: '100%', height: 140, backgroundColor: colors.surfaceAlt },
   body: { padding: 14 },
-  name: { fontSize: 19, fontWeight: '800', color: '#161616' },
-  meta: { color: '#777', marginTop: 4 },
-  description: { color: '#444', marginTop: 8, lineHeight: 20 },
+  name: { fontSize: 19, fontWeight: '800', color: colors.text },
+  meta: { color: colors.muted, marginTop: 4 },
+  description: { color: colors.subtle, marginTop: 8, lineHeight: 20 },
   stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
-  stat: { backgroundColor: '#F3F3F3', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7, color: '#333', fontWeight: '700' },
+  stat: { backgroundColor: colors.surfaceAlt, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7, color: colors.text, fontWeight: '700' },
 });
+}

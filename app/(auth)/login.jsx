@@ -14,12 +14,15 @@ import {
 import { useRouter } from 'expo-router';
 
 import { useAuth } from '../../contexts/AuthContext';
+import { useThemeColors } from '../../contexts/ThemeContext';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const { login, loginWithGoogle, resetPassword, isLoading } = useAuth();
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   const router = useRouter();
 
   const handleLogin = async () => {
@@ -30,7 +33,7 @@ export default function LoginScreen() {
     setError(null);
     const result = await login(email, password);
     if (!result.success) {
-      setError(result.error);
+      setError(result.message || 'Login failed');
     }
     // Layout handles navigation on success via AuthContext state changes
   };
@@ -73,6 +76,7 @@ export default function LoginScreen() {
           <TextInput
             style={styles.input}
             placeholder="Email"
+            placeholderTextColor={colors.subtle}
             value={email}
             onChangeText={setEmail}
             keyboardType="email-address"
@@ -82,6 +86,7 @@ export default function LoginScreen() {
           <TextInput
             style={styles.input}
             placeholder="Password"
+            placeholderTextColor={colors.subtle}
             value={password}
             onChangeText={setPassword}
             secureTextEntry
@@ -117,20 +122,22 @@ export default function LoginScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
+function createStyles(colors) {
+  return StyleSheet.create({
+  container: { flex: 1, backgroundColor: colors.background },
   scrollContent: { flexGrow: 1, padding: 20, justifyContent: 'center' },
   header: { marginBottom: 40, alignItems: 'center' },
-  title: { fontSize: 28, fontWeight: 'bold', color: '#1A1A1A' },
-  subtitle: { fontSize: 16, color: '#666', marginTop: 8 },
+  title: { fontSize: 28, fontWeight: 'bold', color: colors.text },
+  subtitle: { fontSize: 16, color: colors.muted, marginTop: 8 },
   form: { width: '100%' },
-  input: { backgroundColor: '#F5F5F5', padding: 15, borderRadius: 10, marginBottom: 15, fontSize: 16 },
-  button: { backgroundColor: '#3A7D44', padding: 15, borderRadius: 10, alignItems: 'center', marginTop: 10 },
+  input: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, color: colors.text, padding: 15, borderRadius: 10, marginBottom: 15, fontSize: 16 },
+  button: { backgroundColor: colors.primary, padding: 15, borderRadius: 10, alignItems: 'center', marginTop: 10 },
   buttonText: { color: '#fff', fontSize: 18, fontWeight: 'bold' },
-  googleButton: { borderWidth: 1, borderColor: '#E07A5F', padding: 15, borderRadius: 10, alignItems: 'center', marginTop: 12 },
-  googleButtonText: { color: '#E07A5F', fontSize: 16, fontWeight: 'bold' },
-  errorText: { color: '#EF4444', marginBottom: 15, textAlign: 'center' },
+  googleButton: { borderWidth: 1, borderColor: colors.secondary, padding: 15, borderRadius: 10, alignItems: 'center', marginTop: 12 },
+  googleButtonText: { color: colors.secondary, fontSize: 16, fontWeight: 'bold' },
+  errorText: { color: colors.error, marginBottom: 15, textAlign: 'center' },
   linkButton: { marginTop: 20, alignItems: 'center' },
-  linkText: { color: '#3A7D44', fontSize: 14 },
-  secondaryLinkText: { color: '#737373', fontSize: 14, fontWeight: '600' }
+  linkText: { color: colors.primaryDark, fontSize: 14 },
+  secondaryLinkText: { color: colors.subtle, fontSize: 14, fontWeight: '600' }
 });
+}

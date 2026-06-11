@@ -5,11 +5,10 @@
 // If authDomain/appId are missing, use the values from the web project's VITE_FIREBASE_* env.
 
 export const firebaseConfig = {
-  apiKey: 'AIzaSyDOAtE0mDVzHhbeTSPPTJJdt6QnmuvcrIA',
-  authDomain: 'letsema-90d16.firebaseapp.com',
-  projectId: 'letsema-90d16',
-  storageBucket: 'letsema-90d16.firebasestorage.app',
-  messagingSenderId: '532740729413',
-  appId: '1:532740729413:android:7ad4d29a93eb386573912c',
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
-

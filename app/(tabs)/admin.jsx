@@ -5,15 +5,20 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
 import AnimatedPressable from '../../components/AnimatedPressable';
+import { useAuth } from '../../contexts/AuthContext';
+import { useThemeColors } from '../../contexts/ThemeContext';
 import { assignDriver, subscribeKitchens, subscribeOrders, subscribeUsers, updateUserStatus } from '../../firestoreService';
 import { OrderStatus, UserRole } from '../../types';
-import { colors, money } from '../../constants/theme';
+import { money } from '../../constants/theme';
 
 export default function AdminScreen() {
+  const { user } = useAuth();
   const router = useRouter();
   const [users, setUsers] = useState([]);
   const [kitchens, setKitchens] = useState([]);
   const [orders, setOrders] = useState([]);
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
 
   useEffect(() => subscribeUsers(setUsers), []);
   useEffect(() => subscribeKitchens(setKitchens), []);
@@ -67,7 +72,7 @@ export default function AdminScreen() {
     }
 
     try {
-      await assignDriver(orderId, drivers[0]);
+      await assignDriver(orderId, drivers[0], user);
     } catch (error) {
       Alert.alert('Could not assign driver', error.message || 'Please try again.');
     }
@@ -134,24 +139,26 @@ export default function AdminScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors) {
+  return StyleSheet.create({
   content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: colors.background, flexGrow: 1 },
-  title: { fontSize: 28, fontWeight: '900', color: colors.charcoal, marginBottom: 14 },
+  title: { fontSize: 28, fontWeight: '900', color: colors.text, marginBottom: 14 },
   statsRow: { flexDirection: 'row', gap: 8, marginBottom: 18 },
   statCard: { flex: 1, backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 12 },
   statValue: { fontSize: 20, fontWeight: '900', color: colors.primary },
-  statLabel: { color: '#666', marginTop: 4, fontSize: 12 },
-  sectionTitle: { fontSize: 18, fontWeight: '900', marginBottom: 10 },
+  statLabel: { color: colors.muted, marginTop: 4, fontSize: 12 },
+  sectionTitle: { fontSize: 18, fontWeight: '900', color: colors.text, marginBottom: 10 },
   sectionGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 18 },
   sectionCard: { width: 106, minHeight: 104, backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 10, justifyContent: 'space-between' },
-  sectionValue: { fontSize: 17, fontWeight: '900', color: colors.charcoal, marginTop: 8 },
+  sectionValue: { fontSize: 17, fontWeight: '900', color: colors.text, marginTop: 8 },
   sectionLabel: { color: colors.muted, fontSize: 12, fontWeight: '700' },
-  emptyText: { color: '#666', padding: 24, textAlign: 'center' },
+  emptyText: { color: colors.muted, padding: 24, textAlign: 'center' },
   card: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginBottom: 12 },
-  name: { fontSize: 17, fontWeight: '900', color: colors.charcoal },
-  meta: { color: '#666', marginTop: 6 },
+  name: { fontSize: 17, fontWeight: '900', color: colors.text },
+  meta: { color: colors.muted, marginTop: 6 },
   actions: { flexDirection: 'row', gap: 8, marginTop: 12 },
-  actionButton: { flex: 1, backgroundColor: '#111', borderRadius: 8, paddingVertical: 10, alignItems: 'center' },
-  dangerButton: { backgroundColor: '#EF4444' },
+  actionButton: { flex: 1, backgroundColor: colors.mode === 'dark' ? colors.elevated : '#111', borderRadius: 8, paddingVertical: 10, alignItems: 'center', borderWidth: colors.mode === 'dark' ? 1 : 0, borderColor: colors.border },
+  dangerButton: { backgroundColor: colors.error, borderWidth: 0 },
   actionText: { color: '#fff', fontWeight: '800' },
 });
+}

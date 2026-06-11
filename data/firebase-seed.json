@@ -1,0 +1,6446 @@
+{
+  "users": [
+    {
+      "id": "admin-1",
+      "_id": "admin-1",
+      "name": "Sarah Administrator",
+      "email": "admin@letsema.com",
+      "role": "admin",
+      "avatar": "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "status": "active",
+      "createdAt": "2026-05-01T08:00:00Z"
+    },
+    {
+      "id": "seller-1",
+      "_id": "seller-1",
+      "name": "Nomsa Mthembu",
+      "email": "nomsa.mthembu@letsema.com",
+      "role": "kitchen_partner",
+      "avatar": "https://images.pexels.com/photos/1239001/pexels-photo-1239001.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bio": "Traditional Sotho favorites and homemade sauces.",
+      "location": "Maseru West",
+      "address": "8 Maseru West Road",
+      "city": "Maseru West",
+      "district": "Maseru West",
+      "country": "Lesotho",
+      "latitude": -29.3158,
+      "longitude": 27.4869,
+      "subscriptionStatus": "active",
+      "billingModel": "monthly",
+      "subscriptionPlan": "premium",
+      "monthlyFee": 299,
+      "monthlyOrderLimit": 120,
+      "monthlyOrderCount": 45,
+      "overageFee": 99,
+      "mealCount": 3,
+      "status": "active",
+      "createdAt": "2026-04-19T00:00:00Z"
+    },
+    {
+      "id": "seller-2",
+      "_id": "seller-2",
+      "name": "Ahmed Hassan",
+      "email": "ahmed.hassan@letsema.com",
+      "role": "kitchen_partner",
+      "avatar": "https://images.pexels.com/photos/1239002/pexels-photo-1239002.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bio": "Spicy Cape Malay dishes and warming curries.",
+      "location": "Thetsane",
+      "address": "16 Thetsane Road",
+      "city": "Thetsane",
+      "district": "Thetsane",
+      "country": "Lesotho",
+      "latitude": -29.3461,
+      "longitude": 27.5033,
+      "subscriptionStatus": "active",
+      "billingModel": "monthly",
+      "subscriptionPlan": "transaction",
+      "monthlyFee": 399,
+      "monthlyOrderLimit": 120,
+      "monthlyOrderCount": 60,
+      "overageFee": 99,
+      "mealCount": 4,
+      "status": "active",
+      "createdAt": "2026-04-20T00:00:00Z"
+    },
+    {
+      "id": "seller-3",
+      "_id": "seller-3",
+      "name": "Lerato Molefe",
+      "email": "lerato.molefe@letsema.com",
+      "role": "kitchen_partner",
+      "avatar": "https://images.pexels.com/photos/1239003/pexels-photo-1239003.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bio": "Modern breakfast bowls and weekend comfort meals.",
+      "location": "Roma",
+      "address": "24 Roma Road",
+      "city": "Roma",
+      "district": "Roma",
+      "country": "Lesotho",
+      "latitude": -29.4466,
+      "longitude": 27.7129,
+      "subscriptionStatus": "active",
+      "billingModel": "monthly",
+      "subscriptionPlan": "standard",
+      "monthlyFee": 399,
+      "monthlyOrderLimit": 120,
+      "monthlyOrderCount": 30,
+      "overageFee": 99,
+      "mealCount": 2,
+      "status": "active",
+      "createdAt": "2026-04-21T00:00:00Z"
+    },
+    {
+      "id": "seller-4",
+      "_id": "seller-4",
+      "name": "Tshepo Khopo",
+      "email": "tshepo.khopo@letsema.com",
+      "role": "kitchen_partner",
+      "avatar": "https://images.pexels.com/photos/1239004/pexels-photo-1239004.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bio": "Mountain-inspired grills and hearty local plates.",
+      "location": "Berea",
+      "address": "32 Berea Road",
+      "city": "Berea",
+      "district": "Berea",
+      "country": "Lesotho",
+      "latitude": -29.3098,
+      "longitude": 27.5345,
+      "subscriptionStatus": "active",
+      "billingModel": "monthly",
+      "subscriptionPlan": "basic",
+      "monthlyFee": 299,
+      "monthlyOrderLimit": 120,
+      "monthlyOrderCount": 60,
+      "overageFee": 99,
+      "mealCount": 4,
+      "status": "active",
+      "createdAt": "2026-04-22T00:00:00Z"
+    },
+    {
+      "id": "seller-5",
+      "_id": "seller-5",
+      "name": "Marelise Diphofa",
+      "email": "marelise.diphofa@letsema.com",
+      "role": "kitchen_partner",
+      "avatar": "https://images.pexels.com/photos/1239005/pexels-photo-1239005.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bio": "Coffee, light lunches, salads and bakery favorites.",
+      "location": "Maseru CBD",
+      "address": "40 Maseru CBD Road",
+      "city": "Maseru CBD",
+      "district": "Maseru CBD",
+      "country": "Lesotho",
+      "latitude": -29.3145,
+      "longitude": 27.4868,
+      "subscriptionStatus": "active",
+      "billingModel": "transaction",
+      "subscriptionPlan": "transaction",
+      "monthlyFee": 299,
+      "monthlyOrderLimit": 120,
+      "monthlyOrderCount": 75,
+      "overageFee": 99,
+      "mealCount": 5,
+      "status": "active",
+      "createdAt": "2026-04-23T00:00:00Z"
+    },
+    {
+      "id": "seller-6",
+      "_id": "seller-6",
+      "name": "Kabelo Sechele",
+      "email": "kabelo.sechele@letsema.com",
+      "role": "kitchen_partner",
+      "avatar": "https://images.pexels.com/photos/1239006/pexels-photo-1239006.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bio": "Quick Kota specials and family combos.",
+      "location": "Leribe",
+      "address": "48 Leribe Road",
+      "city": "Leribe",
+      "district": "Leribe",
+      "country": "Lesotho",
+      "latitude": -29.0494,
+      "longitude": 27.582,
+      "subscriptionStatus": "active",
+      "billingModel": "transaction",
+      "subscriptionPlan": "standard",
+      "monthlyFee": 199,
+      "monthlyOrderLimit": 120,
+      "monthlyOrderCount": 75,
+      "overageFee": 99,
+      "mealCount": 5,
+      "status": "active",
+      "createdAt": "2026-04-24T00:00:00Z"
+    },
+    {
+      "id": "seller-7",
+      "_id": "seller-7",
+      "name": "Lefika Mahlatsi",
+      "email": "lefika.mahlatsi@letsema.com",
+      "role": "kitchen_partner",
+      "avatar": "https://images.pexels.com/photos/1239007/pexels-photo-1239007.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bio": "Grilled chicken, steak, and sizzling braai feasts.",
+      "location": "Butha-Buthe",
+      "address": "56 Butha-Buthe Road",
+      "city": "Butha-Buthe",
+      "district": "Butha-Buthe",
+      "country": "Lesotho",
+      "latitude": -28.7436,
+      "longitude": 28.2866,
+      "subscriptionStatus": "active",
+      "billingModel": "monthly",
+      "subscriptionPlan": "basic",
+      "monthlyFee": 399,
+      "monthlyOrderLimit": 120,
+      "monthlyOrderCount": 60,
+      "overageFee": 99,
+      "mealCount": 4,
+      "status": "active",
+      "createdAt": "2026-04-25T00:00:00Z"
+    },
+    {
+      "id": "seller-8",
+      "_id": "seller-8",
+      "name": "Palesa Mofolo",
+      "email": "palesa.mofolo@letsema.com",
+      "role": "kitchen_partner",
+      "avatar": "https://images.pexels.com/photos/1239008/pexels-photo-1239008.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bio": "Highland snacks, soups and fresh breads.",
+      "location": "Mokhotlong",
+      "address": "64 Mokhotlong Road",
+      "city": "Mokhotlong",
+      "district": "Mokhotlong",
+      "country": "Lesotho",
+      "latitude": -29.2633,
+      "longitude": 29.0609,
+      "subscriptionStatus": "active",
+      "billingModel": "monthly",
+      "subscriptionPlan": "basic",
+      "monthlyFee": 399,
+      "monthlyOrderLimit": 120,
+      "monthlyOrderCount": 30,
+      "overageFee": 99,
+      "mealCount": 2,
+      "status": "active",
+      "createdAt": "2026-04-26T00:00:00Z"
+    },
+    {
+      "id": "seller-9",
+      "_id": "seller-9",
+      "name": "Kholumo Mohapi",
+      "email": "kholumo.mohapi@letsema.com",
+      "role": "kitchen_partner",
+      "avatar": "https://images.pexels.com/photos/1239009/pexels-photo-1239009.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bio": "Chargrilled meats, burgers and savoury platters.",
+      "location": "Maputsoe",
+      "address": "72 Maputsoe Road",
+      "city": "Maputsoe",
+      "district": "Maputsoe",
+      "country": "Lesotho",
+      "latitude": -28.9722,
+      "longitude": 27.807,
+      "subscriptionStatus": "active",
+      "billingModel": "transaction",
+      "subscriptionPlan": "basic",
+      "monthlyFee": 399,
+      "monthlyOrderLimit": 120,
+      "monthlyOrderCount": 45,
+      "overageFee": 99,
+      "mealCount": 3,
+      "status": "active",
+      "createdAt": "2026-04-27T00:00:00Z"
+    },
+    {
+      "id": "seller-10",
+      "_id": "seller-10",
+      "name": "Mapaseka Ntsu",
+      "email": "mapaseka.ntsu@letsema.com",
+      "role": "kitchen_partner",
+      "avatar": "https://images.pexels.com/photos/1239010/pexels-photo-1239010.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bio": "Flavorful street food with a local twist.",
+      "location": "Mafeteng",
+      "address": "80 Mafeteng Road",
+      "city": "Mafeteng",
+      "district": "Mafeteng",
+      "country": "Lesotho",
+      "latitude": -29.8089,
+      "longitude": 27.17,
+      "subscriptionStatus": "active",
+      "billingModel": "monthly",
+      "subscriptionPlan": "premium",
+      "monthlyFee": 399,
+      "monthlyOrderLimit": 120,
+      "monthlyOrderCount": 45,
+      "overageFee": 99,
+      "mealCount": 3,
+      "status": "active",
+      "createdAt": "2026-04-28T00:00:00Z"
+    },
+    {
+      "id": "seller-11",
+      "_id": "seller-11",
+      "name": "Reabetswe Majoro",
+      "email": "reabetswe.majoro@letsema.com",
+      "role": "kitchen_partner",
+      "avatar": "https://images.pexels.com/photos/1239011/pexels-photo-1239011.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bio": "Pastries, breakfast plates and coffee combos.",
+      "location": "Qacha's Nek",
+      "address": "88 Qacha's Nek Road",
+      "city": "Qacha's Nek",
+      "district": "Qacha's Nek",
+      "country": "Lesotho",
+      "latitude": -29.946,
+      "longitude": 28.669,
+      "subscriptionStatus": "active",
+      "billingModel": "monthly",
+      "subscriptionPlan": "basic",
+      "monthlyFee": 399,
+      "monthlyOrderLimit": 120,
+      "monthlyOrderCount": 75,
+      "overageFee": 99,
+      "mealCount": 5,
+      "status": "active",
+      "createdAt": "2026-04-29T00:00:00Z"
+    },
+    {
+      "id": "seller-12",
+      "_id": "seller-12",
+      "name": "Nthabiseng Mofokeng",
+      "email": "nthabiseng.mofokeng@letsema.com",
+      "role": "kitchen_partner",
+      "avatar": "https://images.pexels.com/photos/1239012/pexels-photo-1239012.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bio": "Fresh deli boards, sandwiches and salads.",
+      "location": "Semonkong",
+      "address": "96 Semonkong Road",
+      "city": "Semonkong",
+      "district": "Semonkong",
+      "country": "Lesotho",
+      "latitude": -29.787,
+      "longitude": 28.158,
+      "subscriptionStatus": "active",
+      "billingModel": "transaction",
+      "subscriptionPlan": "basic",
+      "monthlyFee": 399,
+      "monthlyOrderLimit": 120,
+      "monthlyOrderCount": 60,
+      "overageFee": 99,
+      "mealCount": 4,
+      "status": "active",
+      "createdAt": "2026-04-30T00:00:00Z"
+    },
+    {
+      "id": "customer-1",
+      "_id": "customer-1",
+      "name": "Thabo Matlala",
+      "email": "thabo.matlala@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100001/pexels-photo-100001.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Leribe",
+      "address": "11 Leribe Drive, Leribe",
+      "status": "active",
+      "createdAt": "2026-04-17T00:00:00Z"
+    },
+    {
+      "id": "customer-2",
+      "_id": "customer-2",
+      "name": "Mpho Ralebese",
+      "email": "mpho.ralebese@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100002/pexels-photo-100002.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Thetsane",
+      "address": "12 Thetsane Drive, Thetsane",
+      "status": "active",
+      "createdAt": "2026-04-19T00:00:00Z"
+    },
+    {
+      "id": "customer-3",
+      "_id": "customer-3",
+      "name": "Naledi Khabo",
+      "email": "naledi.khabo@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100003/pexels-photo-100003.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Semonkong",
+      "address": "13 Semonkong Drive, Semonkong",
+      "status": "active",
+      "createdAt": "2026-04-21T00:00:00Z"
+    },
+    {
+      "id": "customer-4",
+      "_id": "customer-4",
+      "name": "Lebohang Moletsane",
+      "email": "lebohang.moletsane@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100004/pexels-photo-100004.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Butha-Buthe",
+      "address": "14 Butha-Buthe Drive, Butha-Buthe",
+      "status": "active",
+      "createdAt": "2026-04-23T00:00:00Z"
+    },
+    {
+      "id": "customer-5",
+      "_id": "customer-5",
+      "name": "Khotso Mahlangu",
+      "email": "khotso.mahlangu@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100005/pexels-photo-100005.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Leribe",
+      "address": "15 Leribe Drive, Leribe",
+      "status": "active",
+      "createdAt": "2026-04-25T00:00:00Z"
+    },
+    {
+      "id": "customer-6",
+      "_id": "customer-6",
+      "name": "Marelise Khomo",
+      "email": "marelise.khomo@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100006/pexels-photo-100006.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Leribe",
+      "address": "16 Leribe Drive, Leribe",
+      "status": "active",
+      "createdAt": "2026-04-27T00:00:00Z"
+    },
+    {
+      "id": "customer-7",
+      "_id": "customer-7",
+      "name": "Keneuoe Khumalo",
+      "email": "keneuoe.khumalo@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100007/pexels-photo-100007.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru CBD",
+      "address": "17 Maseru CBD Drive, Maseru CBD",
+      "status": "active",
+      "createdAt": "2026-04-29T00:00:00Z"
+    },
+    {
+      "id": "customer-8",
+      "_id": "customer-8",
+      "name": "Palesa Sekhonyana",
+      "email": "palesa.sekhonyana@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100008/pexels-photo-100008.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Butha-Buthe",
+      "address": "18 Butha-Buthe Drive, Butha-Buthe",
+      "status": "active",
+      "createdAt": "2026-05-01T00:00:00Z"
+    },
+    {
+      "id": "customer-9",
+      "_id": "customer-9",
+      "name": "Nthabiseng Makhetha",
+      "email": "nthabiseng.makhetha@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100009/pexels-photo-100009.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Leribe",
+      "address": "19 Leribe Drive, Leribe",
+      "status": "active",
+      "createdAt": "2026-05-03T00:00:00Z"
+    },
+    {
+      "id": "customer-10",
+      "_id": "customer-10",
+      "name": "Mokete Phakisi",
+      "email": "mokete.phakisi@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100010/pexels-photo-100010.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maputsoe",
+      "address": "20 Maputsoe Drive, Maputsoe",
+      "status": "active",
+      "createdAt": "2026-05-05T00:00:00Z"
+    },
+    {
+      "id": "customer-11",
+      "_id": "customer-11",
+      "name": "Sefako Ramabakhane",
+      "email": "sefako.ramabakhane@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100011/pexels-photo-100011.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru CBD",
+      "address": "21 Maseru CBD Drive, Maseru CBD",
+      "status": "active",
+      "createdAt": "2026-05-07T00:00:00Z"
+    },
+    {
+      "id": "customer-12",
+      "_id": "customer-12",
+      "name": "Neo Mphanya",
+      "email": "neo.mphanya@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100012/pexels-photo-100012.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Mafeteng",
+      "address": "22 Mafeteng Drive, Mafeteng",
+      "status": "active",
+      "createdAt": "2026-05-09T00:00:00Z"
+    },
+    {
+      "id": "customer-13",
+      "_id": "customer-13",
+      "name": "Boitumelo Mokhosi",
+      "email": "boitumelo.mokhosi@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100013/pexels-photo-100013.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Butha-Buthe",
+      "address": "23 Butha-Buthe Drive, Butha-Buthe",
+      "status": "active",
+      "createdAt": "2026-05-11T00:00:00Z"
+    },
+    {
+      "id": "customer-14",
+      "_id": "customer-14",
+      "name": "Kopano Tsela",
+      "email": "kopano.tsela@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100014/pexels-photo-100014.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Berea",
+      "address": "24 Berea Drive, Berea",
+      "status": "active",
+      "createdAt": "2026-05-13T00:00:00Z"
+    },
+    {
+      "id": "customer-15",
+      "_id": "customer-15",
+      "name": "Lesedi Mogotsi",
+      "email": "lesedi.mogotsi@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100015/pexels-photo-100015.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Semonkong",
+      "address": "25 Semonkong Drive, Semonkong",
+      "status": "active",
+      "createdAt": "2026-05-15T00:00:00Z"
+    },
+    {
+      "id": "customer-16",
+      "_id": "customer-16",
+      "name": "Keletso Maama",
+      "email": "keletso.maama@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100016/pexels-photo-100016.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Butha-Buthe",
+      "address": "26 Butha-Buthe Drive, Butha-Buthe",
+      "status": "active",
+      "createdAt": "2026-05-17T00:00:00Z"
+    },
+    {
+      "id": "customer-17",
+      "_id": "customer-17",
+      "name": "Tshepo Thopa",
+      "email": "tshepo.thopa@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100017/pexels-photo-100017.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Mafeteng",
+      "address": "27 Mafeteng Drive, Mafeteng",
+      "status": "active",
+      "createdAt": "2026-05-19T00:00:00Z"
+    },
+    {
+      "id": "customer-18",
+      "_id": "customer-18",
+      "name": "Pule Teboho",
+      "email": "pule.teboho@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100018/pexels-photo-100018.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maputsoe",
+      "address": "28 Maputsoe Drive, Maputsoe",
+      "status": "active",
+      "createdAt": "2026-05-21T00:00:00Z"
+    },
+    {
+      "id": "customer-19",
+      "_id": "customer-19",
+      "name": "Rorisang Mohlala",
+      "email": "rorisang.mohlala@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100019/pexels-photo-100019.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Thetsane",
+      "address": "29 Thetsane Drive, Thetsane",
+      "status": "active",
+      "createdAt": "2026-05-23T00:00:00Z"
+    },
+    {
+      "id": "customer-20",
+      "_id": "customer-20",
+      "name": "Setumo Molapo",
+      "email": "setumo.molapo@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100020/pexels-photo-100020.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru CBD",
+      "address": "30 Maseru CBD Drive, Maseru CBD",
+      "status": "active",
+      "createdAt": "2026-05-25T00:00:00Z"
+    },
+    {
+      "id": "customer-21",
+      "_id": "customer-21",
+      "name": "Lerato Nthite",
+      "email": "lerato.nthite@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100021/pexels-photo-100021.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru West",
+      "address": "31 Maseru West Drive, Maseru West",
+      "status": "active",
+      "createdAt": "2026-05-27T00:00:00Z"
+    },
+    {
+      "id": "customer-22",
+      "_id": "customer-22",
+      "name": "Reabetswe Tlali",
+      "email": "reabetswe.tlali@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100022/pexels-photo-100022.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maputsoe",
+      "address": "32 Maputsoe Drive, Maputsoe",
+      "status": "active",
+      "createdAt": "2026-05-29T00:00:00Z"
+    },
+    {
+      "id": "customer-23",
+      "_id": "customer-23",
+      "name": "Mokhothu Ntate",
+      "email": "mokhothu.ntate@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100023/pexels-photo-100023.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Roma",
+      "address": "33 Roma Drive, Roma",
+      "status": "active",
+      "createdAt": "2026-05-31T00:00:00Z"
+    },
+    {
+      "id": "customer-24",
+      "_id": "customer-24",
+      "name": "Nokuthula Sechele",
+      "email": "nokuthula.sechele@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100024/pexels-photo-100024.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru West",
+      "address": "34 Maseru West Drive, Maseru West",
+      "status": "active",
+      "createdAt": "2026-06-02T00:00:00Z"
+    },
+    {
+      "id": "customer-25",
+      "_id": "customer-25",
+      "name": "Mapaseka Thamae",
+      "email": "mapaseka.thamae@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100025/pexels-photo-100025.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Thetsane",
+      "address": "35 Thetsane Drive, Thetsane",
+      "status": "active",
+      "createdAt": "2026-06-04T00:00:00Z"
+    },
+    {
+      "id": "customer-26",
+      "_id": "customer-26",
+      "name": "Lefu Motaung",
+      "email": "lefu.motaung@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100026/pexels-photo-100026.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Semonkong",
+      "address": "36 Semonkong Drive, Semonkong",
+      "status": "active",
+      "createdAt": "2026-06-06T00:00:00Z"
+    },
+    {
+      "id": "customer-27",
+      "_id": "customer-27",
+      "name": "Mahlebelela Nteo",
+      "email": "mahlebelela.nteo@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100027/pexels-photo-100027.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru CBD",
+      "address": "37 Maseru CBD Drive, Maseru CBD",
+      "status": "active",
+      "createdAt": "2026-06-08T00:00:00Z"
+    },
+    {
+      "id": "customer-28",
+      "_id": "customer-28",
+      "name": "Kholumo Sello",
+      "email": "kholumo.sello@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100028/pexels-photo-100028.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru CBD",
+      "address": "38 Maseru CBD Drive, Maseru CBD",
+      "status": "active",
+      "createdAt": "2026-06-10T00:00:00Z"
+    },
+    {
+      "id": "customer-29",
+      "_id": "customer-29",
+      "name": "Mashilo Tsolo",
+      "email": "mashilo.tsolo@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100029/pexels-photo-100029.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Mafeteng",
+      "address": "39 Mafeteng Drive, Mafeteng",
+      "status": "active",
+      "createdAt": "2026-06-12T00:00:00Z"
+    },
+    {
+      "id": "customer-30",
+      "_id": "customer-30",
+      "name": "Mabutho Letuka",
+      "email": "mabutho.letuka@letsema.com",
+      "role": "customer",
+      "avatar": "https://images.pexels.com/photos/100030/pexels-photo-100030.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Semonkong",
+      "address": "40 Semonkong Drive, Semonkong",
+      "status": "active",
+      "createdAt": "2026-06-14T00:00:00Z"
+    },
+    {
+      "id": "driver-1",
+      "_id": "driver-1",
+      "name": "Kabelo Dlamini",
+      "email": "kabelo.dlamini@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220001/pexels-photo-220001.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru West",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -29.3158,
+        "longitude": 27.4869,
+        "label": "Maseru West",
+        "lastUpdated": "2026-06-06T10:10:00Z"
+      },
+      "createdAt": "2026-04-21T00:00:00Z"
+    },
+    {
+      "id": "driver-2",
+      "_id": "driver-2",
+      "name": "Neo Khumalo",
+      "email": "neo.khumalo@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220002/pexels-photo-220002.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru West",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -29.3158,
+        "longitude": 27.4869,
+        "label": "Maseru West",
+        "lastUpdated": "2026-06-06T11:10:00Z"
+      },
+      "createdAt": "2026-04-22T00:00:00Z"
+    },
+    {
+      "id": "driver-3",
+      "_id": "driver-3",
+      "name": "Mokete Kholo",
+      "email": "mokete.kholo@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220003/pexels-photo-220003.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru West",
+      "status": "active",
+      "isOnline": false,
+      "currentLocation": {
+        "latitude": -29.3158,
+        "longitude": 27.4869,
+        "label": "Maseru West",
+        "lastUpdated": "2026-06-06T12:10:00Z"
+      },
+      "createdAt": "2026-04-23T00:00:00Z"
+    },
+    {
+      "id": "driver-4",
+      "_id": "driver-4",
+      "name": "Lerato Ntoi",
+      "email": "lerato.ntoi@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220004/pexels-photo-220004.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru West",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -29.3158,
+        "longitude": 27.4869,
+        "label": "Maseru West",
+        "lastUpdated": "2026-06-06T13:10:00Z"
+      },
+      "createdAt": "2026-04-24T00:00:00Z"
+    },
+    {
+      "id": "driver-5",
+      "_id": "driver-5",
+      "name": "Sefako Lebona",
+      "email": "sefako.lebona@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220005/pexels-photo-220005.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Semonkong",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -29.787,
+        "longitude": 28.158,
+        "label": "Semonkong",
+        "lastUpdated": "2026-06-06T14:10:00Z"
+      },
+      "createdAt": "2026-04-25T00:00:00Z"
+    },
+    {
+      "id": "driver-6",
+      "_id": "driver-6",
+      "name": "Pule Motseki",
+      "email": "pule.motseki@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220006/pexels-photo-220006.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maputsoe",
+      "status": "active",
+      "isOnline": false,
+      "currentLocation": {
+        "latitude": -28.9722,
+        "longitude": 27.807,
+        "label": "Maputsoe",
+        "lastUpdated": "2026-06-06T09:10:00Z"
+      },
+      "createdAt": "2026-04-26T00:00:00Z"
+    },
+    {
+      "id": "driver-7",
+      "_id": "driver-7",
+      "name": "Boitumelo Maleka",
+      "email": "boitumelo.maleka@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220007/pexels-photo-220007.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maputsoe",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -28.9722,
+        "longitude": 27.807,
+        "label": "Maputsoe",
+        "lastUpdated": "2026-06-06T10:10:00Z"
+      },
+      "createdAt": "2026-04-27T00:00:00Z"
+    },
+    {
+      "id": "driver-8",
+      "_id": "driver-8",
+      "name": "Thabo Lehlohonolo",
+      "email": "thabo.lehlohonolo@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220008/pexels-photo-220008.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maputsoe",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -28.9722,
+        "longitude": 27.807,
+        "label": "Maputsoe",
+        "lastUpdated": "2026-06-06T11:10:00Z"
+      },
+      "createdAt": "2026-04-28T00:00:00Z"
+    },
+    {
+      "id": "driver-9",
+      "_id": "driver-9",
+      "name": "Tumelo Semenya",
+      "email": "tumelo.semenya@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220009/pexels-photo-220009.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Roma",
+      "status": "active",
+      "isOnline": false,
+      "currentLocation": {
+        "latitude": -29.4466,
+        "longitude": 27.7129,
+        "label": "Roma",
+        "lastUpdated": "2026-06-06T12:10:00Z"
+      },
+      "createdAt": "2026-04-29T00:00:00Z"
+    },
+    {
+      "id": "driver-10",
+      "_id": "driver-10",
+      "name": "Mahlasela Monyake",
+      "email": "mahlasela.monyake@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220010/pexels-photo-220010.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maputsoe",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -28.9722,
+        "longitude": 27.807,
+        "label": "Maputsoe",
+        "lastUpdated": "2026-06-06T13:10:00Z"
+      },
+      "createdAt": "2026-04-30T00:00:00Z"
+    },
+    {
+      "id": "driver-11",
+      "_id": "driver-11",
+      "name": "Nono Nkhahle",
+      "email": "nono.nkhahle@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220011/pexels-photo-220011.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Mafeteng",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -29.8089,
+        "longitude": 27.17,
+        "label": "Mafeteng",
+        "lastUpdated": "2026-06-06T14:10:00Z"
+      },
+      "createdAt": "2026-05-01T00:00:00Z"
+    },
+    {
+      "id": "driver-12",
+      "_id": "driver-12",
+      "name": "Mosito Mofoka",
+      "email": "mosito.mofoka@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220012/pexels-photo-220012.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Butha-Buthe",
+      "status": "active",
+      "isOnline": false,
+      "currentLocation": {
+        "latitude": -28.7436,
+        "longitude": 28.2866,
+        "label": "Butha-Buthe",
+        "lastUpdated": "2026-06-06T09:10:00Z"
+      },
+      "createdAt": "2026-05-02T00:00:00Z"
+    }
+  ],
+  "kitchens": [
+    {
+      "id": "seller-1",
+      "ownerId": "seller-1",
+      "name": "Nomsa's Heritage Kitchen",
+      "kitchenName": "Nomsa's Heritage Kitchen",
+      "logo": "https://images.pexels.com/photos/1239001/pexels-photo-1239001.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "avatar": "https://images.pexels.com/photos/1239001/pexels-photo-1239001.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bannerImage": "https://images.pexels.com/photos/7363683/pexels-photo-7363683.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "description": "Traditional Sotho favorites and homemade sauces.",
+      "address": "8 Maseru West Road",
+      "city": "Maseru West",
+      "district": "Maseru West",
+      "country": "Lesotho",
+      "latitude": -29.3158,
+      "longitude": 27.4869,
+      "openingHours": "07:00 - 21:00",
+      "rating": 4.5,
+      "averageRating": 4.5,
+      "reviewCount": 90,
+      "orderCount": 392,
+      "mealCount": 3,
+      "status": "active",
+      "isOpen": true,
+      "createdAt": "2026-04-19T00:00:00Z"
+    },
+    {
+      "id": "seller-2",
+      "ownerId": "seller-2",
+      "name": "Ahmed's Curry Corner",
+      "kitchenName": "Ahmed's Curry Corner",
+      "logo": "https://images.pexels.com/photos/1239002/pexels-photo-1239002.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "avatar": "https://images.pexels.com/photos/1239002/pexels-photo-1239002.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bannerImage": "https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "description": "Spicy Cape Malay dishes and warming curries.",
+      "address": "16 Thetsane Road",
+      "city": "Thetsane",
+      "district": "Thetsane",
+      "country": "Lesotho",
+      "latitude": -29.3461,
+      "longitude": 27.5033,
+      "openingHours": "07:00 - 21:00",
+      "rating": 4.4,
+      "averageRating": 4.4,
+      "reviewCount": 96,
+      "orderCount": 85,
+      "mealCount": 4,
+      "status": "active",
+      "isOpen": true,
+      "createdAt": "2026-04-20T00:00:00Z"
+    },
+    {
+      "id": "seller-3",
+      "ownerId": "seller-3",
+      "name": "Lerato's Roma Table",
+      "kitchenName": "Lerato's Roma Table",
+      "logo": "https://images.pexels.com/photos/1239003/pexels-photo-1239003.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "avatar": "https://images.pexels.com/photos/1239003/pexels-photo-1239003.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bannerImage": "https://images.pexels.com/photos/101533/pexels-photo-101533.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "description": "Modern breakfast bowls and weekend comfort meals.",
+      "address": "24 Roma Road",
+      "city": "Roma",
+      "district": "Roma",
+      "country": "Lesotho",
+      "latitude": -29.4466,
+      "longitude": 27.7129,
+      "openingHours": "07:00 - 21:00",
+      "rating": 4.8,
+      "averageRating": 4.8,
+      "reviewCount": 55,
+      "orderCount": 259,
+      "mealCount": 2,
+      "status": "active",
+      "isOpen": true,
+      "createdAt": "2026-04-21T00:00:00Z"
+    },
+    {
+      "id": "seller-4",
+      "ownerId": "seller-4",
+      "name": "Maluti Kitchen",
+      "kitchenName": "Maluti Kitchen",
+      "logo": "https://images.pexels.com/photos/1239004/pexels-photo-1239004.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "avatar": "https://images.pexels.com/photos/1239004/pexels-photo-1239004.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bannerImage": "https://images.pexels.com/photos/533325/pexels-photo-533325.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "description": "Mountain-inspired grills and hearty local plates.",
+      "address": "32 Berea Road",
+      "city": "Berea",
+      "district": "Berea",
+      "country": "Lesotho",
+      "latitude": -29.3098,
+      "longitude": 27.5345,
+      "openingHours": "07:00 - 21:00",
+      "rating": 4.5,
+      "averageRating": 4.5,
+      "reviewCount": 162,
+      "orderCount": 416,
+      "mealCount": 4,
+      "status": "active",
+      "isOpen": true,
+      "createdAt": "2026-04-22T00:00:00Z"
+    },
+    {
+      "id": "seller-5",
+      "ownerId": "seller-5",
+      "name": "Roma Cafe",
+      "kitchenName": "Roma Cafe",
+      "logo": "https://images.pexels.com/photos/1239005/pexels-photo-1239005.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "avatar": "https://images.pexels.com/photos/1239005/pexels-photo-1239005.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bannerImage": "https://images.pexels.com/photos/1240005/pexels-photo-1240005.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "description": "Coffee, light lunches, salads and bakery favorites.",
+      "address": "40 Maseru CBD Road",
+      "city": "Maseru CBD",
+      "district": "Maseru CBD",
+      "country": "Lesotho",
+      "latitude": -29.3145,
+      "longitude": 27.4868,
+      "openingHours": "07:00 - 21:00",
+      "rating": 4.7,
+      "averageRating": 4.7,
+      "reviewCount": 104,
+      "orderCount": 216,
+      "mealCount": 5,
+      "status": "active",
+      "isOpen": true,
+      "createdAt": "2026-04-23T00:00:00Z"
+    },
+    {
+      "id": "seller-6",
+      "ownerId": "seller-6",
+      "name": "Thaba Eats",
+      "kitchenName": "Thaba Eats",
+      "logo": "https://images.pexels.com/photos/1239006/pexels-photo-1239006.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "avatar": "https://images.pexels.com/photos/1239006/pexels-photo-1239006.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bannerImage": "https://images.pexels.com/photos/1240006/pexels-photo-1240006.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "description": "Quick Kota specials and family combos.",
+      "address": "48 Leribe Road",
+      "city": "Leribe",
+      "district": "Leribe",
+      "country": "Lesotho",
+      "latitude": -29.0494,
+      "longitude": 27.582,
+      "openingHours": "07:00 - 21:00",
+      "rating": 4.8,
+      "averageRating": 4.8,
+      "reviewCount": 160,
+      "orderCount": 367,
+      "mealCount": 5,
+      "status": "active",
+      "isOpen": true,
+      "createdAt": "2026-04-24T00:00:00Z"
+    },
+    {
+      "id": "seller-7",
+      "ownerId": "seller-7",
+      "name": "Leribe Flame Grill",
+      "kitchenName": "Leribe Flame Grill",
+      "logo": "https://images.pexels.com/photos/1239007/pexels-photo-1239007.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "avatar": "https://images.pexels.com/photos/1239007/pexels-photo-1239007.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bannerImage": "https://images.pexels.com/photos/1240007/pexels-photo-1240007.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "description": "Grilled chicken, steak, and sizzling braai feasts.",
+      "address": "56 Butha-Buthe Road",
+      "city": "Butha-Buthe",
+      "district": "Butha-Buthe",
+      "country": "Lesotho",
+      "latitude": -28.7436,
+      "longitude": 28.2866,
+      "openingHours": "07:00 - 21:00",
+      "rating": 4.3,
+      "averageRating": 4.3,
+      "reviewCount": 77,
+      "orderCount": 190,
+      "mealCount": 4,
+      "status": "active",
+      "isOpen": true,
+      "createdAt": "2026-04-25T00:00:00Z"
+    },
+    {
+      "id": "seller-8",
+      "ownerId": "seller-8",
+      "name": "Mokhotlong Bites",
+      "kitchenName": "Mokhotlong Bites",
+      "logo": "https://images.pexels.com/photos/1239008/pexels-photo-1239008.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "avatar": "https://images.pexels.com/photos/1239008/pexels-photo-1239008.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bannerImage": "https://images.pexels.com/photos/1240008/pexels-photo-1240008.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "description": "Highland snacks, soups and fresh breads.",
+      "address": "64 Mokhotlong Road",
+      "city": "Mokhotlong",
+      "district": "Mokhotlong",
+      "country": "Lesotho",
+      "latitude": -29.2633,
+      "longitude": 29.0609,
+      "openingHours": "07:00 - 21:00",
+      "rating": 4.6,
+      "averageRating": 4.6,
+      "reviewCount": 126,
+      "orderCount": 198,
+      "mealCount": 2,
+      "status": "active",
+      "isOpen": true,
+      "createdAt": "2026-04-26T00:00:00Z"
+    },
+    {
+      "id": "seller-9",
+      "ownerId": "seller-9",
+      "name": "Maseru Grill",
+      "kitchenName": "Maseru Grill",
+      "logo": "https://images.pexels.com/photos/1239009/pexels-photo-1239009.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "avatar": "https://images.pexels.com/photos/1239009/pexels-photo-1239009.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bannerImage": "https://images.pexels.com/photos/1240009/pexels-photo-1240009.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "description": "Chargrilled meats, burgers and savoury platters.",
+      "address": "72 Maputsoe Road",
+      "city": "Maputsoe",
+      "district": "Maputsoe",
+      "country": "Lesotho",
+      "latitude": -28.9722,
+      "longitude": 27.807,
+      "openingHours": "07:00 - 21:00",
+      "rating": 4.6,
+      "averageRating": 4.6,
+      "reviewCount": 75,
+      "orderCount": 262,
+      "mealCount": 3,
+      "status": "active",
+      "isOpen": true,
+      "createdAt": "2026-04-27T00:00:00Z"
+    },
+    {
+      "id": "seller-10",
+      "ownerId": "seller-10",
+      "name": "Senqu Street Kitchen",
+      "kitchenName": "Senqu Street Kitchen",
+      "logo": "https://images.pexels.com/photos/1239010/pexels-photo-1239010.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "avatar": "https://images.pexels.com/photos/1239010/pexels-photo-1239010.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bannerImage": "https://images.pexels.com/photos/1240010/pexels-photo-1240010.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "description": "Flavorful street food with a local twist.",
+      "address": "80 Mafeteng Road",
+      "city": "Mafeteng",
+      "district": "Mafeteng",
+      "country": "Lesotho",
+      "latitude": -29.8089,
+      "longitude": 27.17,
+      "openingHours": "07:00 - 21:00",
+      "rating": 4.9,
+      "averageRating": 4.9,
+      "reviewCount": 158,
+      "orderCount": 152,
+      "mealCount": 3,
+      "status": "active",
+      "isOpen": true,
+      "createdAt": "2026-04-28T00:00:00Z"
+    },
+    {
+      "id": "seller-11",
+      "ownerId": "seller-11",
+      "name": "Butha-Buthe Bakery",
+      "kitchenName": "Butha-Buthe Bakery",
+      "logo": "https://images.pexels.com/photos/1239011/pexels-photo-1239011.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "avatar": "https://images.pexels.com/photos/1239011/pexels-photo-1239011.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bannerImage": "https://images.pexels.com/photos/1240011/pexels-photo-1240011.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "description": "Pastries, breakfast plates and coffee combos.",
+      "address": "88 Qacha's Nek Road",
+      "city": "Qacha's Nek",
+      "district": "Qacha's Nek",
+      "country": "Lesotho",
+      "latitude": -29.946,
+      "longitude": 28.669,
+      "openingHours": "07:00 - 21:00",
+      "rating": 4.6,
+      "averageRating": 4.6,
+      "reviewCount": 49,
+      "orderCount": 348,
+      "mealCount": 5,
+      "status": "active",
+      "isOpen": true,
+      "createdAt": "2026-04-29T00:00:00Z"
+    },
+    {
+      "id": "seller-12",
+      "ownerId": "seller-12",
+      "name": "Qacha's Peak Deli",
+      "kitchenName": "Qacha's Peak Deli",
+      "logo": "https://images.pexels.com/photos/1239012/pexels-photo-1239012.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "avatar": "https://images.pexels.com/photos/1239012/pexels-photo-1239012.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "bannerImage": "https://images.pexels.com/photos/1240012/pexels-photo-1240012.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "description": "Fresh deli boards, sandwiches and salads.",
+      "address": "96 Semonkong Road",
+      "city": "Semonkong",
+      "district": "Semonkong",
+      "country": "Lesotho",
+      "latitude": -29.787,
+      "longitude": 28.158,
+      "openingHours": "07:00 - 21:00",
+      "rating": 4.3,
+      "averageRating": 4.3,
+      "reviewCount": 116,
+      "orderCount": 132,
+      "mealCount": 4,
+      "status": "active",
+      "isOpen": true,
+      "createdAt": "2026-04-30T00:00:00Z"
+    }
+  ],
+  "drivers": [
+    {
+      "id": "driver-1",
+      "userId": "driver-1",
+      "name": "Kabelo Dlamini",
+      "email": "kabelo.dlamini@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220001/pexels-photo-220001.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru West",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -29.3158,
+        "longitude": 27.4869,
+        "label": "Maseru West",
+        "lastUpdated": "2026-06-06T10:10:00Z"
+      },
+      "vehicle": "Toyota Hilux",
+      "deliveryCount": 119,
+      "earnings": 1736.11,
+      "rating": 4.85,
+      "createdAt": "2026-04-21T00:00:00Z"
+    },
+    {
+      "id": "driver-2",
+      "userId": "driver-2",
+      "name": "Neo Khumalo",
+      "email": "neo.khumalo@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220002/pexels-photo-220002.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru West",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -29.3158,
+        "longitude": 27.4869,
+        "label": "Maseru West",
+        "lastUpdated": "2026-06-06T11:10:00Z"
+      },
+      "vehicle": "Mazda BT-50",
+      "deliveryCount": 48,
+      "earnings": 874.14,
+      "rating": 4.21,
+      "createdAt": "2026-04-22T00:00:00Z"
+    },
+    {
+      "id": "driver-3",
+      "userId": "driver-3",
+      "name": "Mokete Kholo",
+      "email": "mokete.kholo@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220003/pexels-photo-220003.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru West",
+      "status": "active",
+      "isOnline": false,
+      "currentLocation": {
+        "latitude": -29.3158,
+        "longitude": 27.4869,
+        "label": "Maseru West",
+        "lastUpdated": "2026-06-06T12:10:00Z"
+      },
+      "vehicle": "Mazda BT-50",
+      "deliveryCount": 49,
+      "earnings": 734.53,
+      "rating": 4.77,
+      "createdAt": "2026-04-23T00:00:00Z"
+    },
+    {
+      "id": "driver-4",
+      "userId": "driver-4",
+      "name": "Lerato Ntoi",
+      "email": "lerato.ntoi@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220004/pexels-photo-220004.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maseru West",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -29.3158,
+        "longitude": 27.4869,
+        "label": "Maseru West",
+        "lastUpdated": "2026-06-06T13:10:00Z"
+      },
+      "vehicle": "Toyota Hilux",
+      "deliveryCount": 105,
+      "earnings": 1753.68,
+      "rating": 4.85,
+      "createdAt": "2026-04-24T00:00:00Z"
+    },
+    {
+      "id": "driver-5",
+      "userId": "driver-5",
+      "name": "Sefako Lebona",
+      "email": "sefako.lebona@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220005/pexels-photo-220005.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Semonkong",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -29.787,
+        "longitude": 28.158,
+        "label": "Semonkong",
+        "lastUpdated": "2026-06-06T14:10:00Z"
+      },
+      "vehicle": "Nissan Navara",
+      "deliveryCount": 39,
+      "earnings": 603.5,
+      "rating": 4.73,
+      "createdAt": "2026-04-25T00:00:00Z"
+    },
+    {
+      "id": "driver-6",
+      "userId": "driver-6",
+      "name": "Pule Motseki",
+      "email": "pule.motseki@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220006/pexels-photo-220006.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maputsoe",
+      "status": "active",
+      "isOnline": false,
+      "currentLocation": {
+        "latitude": -28.9722,
+        "longitude": 27.807,
+        "label": "Maputsoe",
+        "lastUpdated": "2026-06-06T09:10:00Z"
+      },
+      "vehicle": "Hyundai H100",
+      "deliveryCount": 55,
+      "earnings": 887.99,
+      "rating": 4.61,
+      "createdAt": "2026-04-26T00:00:00Z"
+    },
+    {
+      "id": "driver-7",
+      "userId": "driver-7",
+      "name": "Boitumelo Maleka",
+      "email": "boitumelo.maleka@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220007/pexels-photo-220007.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maputsoe",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -28.9722,
+        "longitude": 27.807,
+        "label": "Maputsoe",
+        "lastUpdated": "2026-06-06T10:10:00Z"
+      },
+      "vehicle": "Ford Ranger",
+      "deliveryCount": 99,
+      "earnings": 1580.31,
+      "rating": 4.39,
+      "createdAt": "2026-04-27T00:00:00Z"
+    },
+    {
+      "id": "driver-8",
+      "userId": "driver-8",
+      "name": "Thabo Lehlohonolo",
+      "email": "thabo.lehlohonolo@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220008/pexels-photo-220008.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maputsoe",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -28.9722,
+        "longitude": 27.807,
+        "label": "Maputsoe",
+        "lastUpdated": "2026-06-06T11:10:00Z"
+      },
+      "vehicle": "Nissan Navara",
+      "deliveryCount": 97,
+      "earnings": 1268.76,
+      "rating": 4.6,
+      "createdAt": "2026-04-28T00:00:00Z"
+    },
+    {
+      "id": "driver-9",
+      "userId": "driver-9",
+      "name": "Tumelo Semenya",
+      "email": "tumelo.semenya@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220009/pexels-photo-220009.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Roma",
+      "status": "active",
+      "isOnline": false,
+      "currentLocation": {
+        "latitude": -29.4466,
+        "longitude": 27.7129,
+        "label": "Roma",
+        "lastUpdated": "2026-06-06T12:10:00Z"
+      },
+      "vehicle": "Mazda BT-50",
+      "deliveryCount": 58,
+      "earnings": 927.58,
+      "rating": 4.66,
+      "createdAt": "2026-04-29T00:00:00Z"
+    },
+    {
+      "id": "driver-10",
+      "userId": "driver-10",
+      "name": "Mahlasela Monyake",
+      "email": "mahlasela.monyake@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220010/pexels-photo-220010.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Maputsoe",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -28.9722,
+        "longitude": 27.807,
+        "label": "Maputsoe",
+        "lastUpdated": "2026-06-06T13:10:00Z"
+      },
+      "vehicle": "Toyota Hilux",
+      "deliveryCount": 57,
+      "earnings": 963.92,
+      "rating": 4.6,
+      "createdAt": "2026-04-30T00:00:00Z"
+    },
+    {
+      "id": "driver-11",
+      "userId": "driver-11",
+      "name": "Nono Nkhahle",
+      "email": "nono.nkhahle@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220011/pexels-photo-220011.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Mafeteng",
+      "status": "active",
+      "isOnline": true,
+      "currentLocation": {
+        "latitude": -29.8089,
+        "longitude": 27.17,
+        "label": "Mafeteng",
+        "lastUpdated": "2026-06-06T14:10:00Z"
+      },
+      "vehicle": "Mazda BT-50",
+      "deliveryCount": 28,
+      "earnings": 379.24,
+      "rating": 4.3,
+      "createdAt": "2026-05-01T00:00:00Z"
+    },
+    {
+      "id": "driver-12",
+      "userId": "driver-12",
+      "name": "Mosito Mofoka",
+      "email": "mosito.mofoka@letsema.com",
+      "role": "delivery_driver",
+      "avatar": "https://images.pexels.com/photos/220012/pexels-photo-220012.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "location": "Butha-Buthe",
+      "status": "active",
+      "isOnline": false,
+      "currentLocation": {
+        "latitude": -28.7436,
+        "longitude": 28.2866,
+        "label": "Butha-Buthe",
+        "lastUpdated": "2026-06-06T09:10:00Z"
+      },
+      "vehicle": "Mazda BT-50",
+      "deliveryCount": 116,
+      "earnings": 1519.99,
+      "rating": 4.38,
+      "createdAt": "2026-05-02T00:00:00Z"
+    }
+  ],
+  "meals": [
+    {
+      "id": "dish-1",
+      "kitchenId": "seller-1",
+      "kitchenPartnerId": "seller-1",
+      "kitchenName": "Nomsa's Heritage Kitchen",
+      "name": "Maluti Trout Plate",
+      "description": "Pan-seared trout with lemon butter vegetables and herbed rice.",
+      "price": 120,
+      "image": "https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Dinner",
+      "cuisine": "Lesotho",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 437,
+        "protein": "36g",
+        "carbs": "62g",
+        "fat": "19g"
+      },
+      "preparationTime": 47,
+      "rating": 4.5,
+      "averageRating": 4.5,
+      "reviewCount": 27,
+      "ratingDistribution": {
+        "5": 18,
+        "4": 5,
+        "3": 2,
+        "2": 0,
+        "1": 2
+      },
+      "orderCount": 91,
+      "isVegetarian": true,
+      "isSpicy": false,
+      "containsDairy": true,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-02T00:00:00Z"
+    },
+    {
+      "id": "dish-2",
+      "kitchenId": "seller-1",
+      "kitchenPartnerId": "seller-1",
+      "kitchenName": "Nomsa's Heritage Kitchen",
+      "name": "Grilled Chicken Combo",
+      "description": "Grilled chicken thighs with roasted pap, greens, and peri-peri sauce.",
+      "price": 98,
+      "image": "https://images.pexels.com/photos/2673353/pexels-photo-2673353.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/2673353/pexels-photo-2673353.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Lunch",
+      "cuisine": "African",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 652,
+        "protein": "12g",
+        "carbs": "67g",
+        "fat": "9g"
+      },
+      "preparationTime": 39,
+      "rating": 4.4,
+      "averageRating": 4.4,
+      "reviewCount": 31,
+      "ratingDistribution": {
+        "5": 18,
+        "4": 7,
+        "3": 1,
+        "2": 1,
+        "1": 4
+      },
+      "orderCount": 82,
+      "isVegetarian": false,
+      "isSpicy": true,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-03T00:00:00Z"
+    },
+    {
+      "id": "dish-3",
+      "kitchenId": "seller-2",
+      "kitchenPartnerId": "seller-2",
+      "kitchenName": "Ahmed's Curry Corner",
+      "name": "Beef Stew with Papa",
+      "description": "Slow-cooked beef with pap, pumpkin, and traditional relish.",
+      "price": 92,
+      "image": "https://images.pexels.com/photos/2313686/pexels-photo-2313686.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/2313686/pexels-photo-2313686.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Dinner",
+      "cuisine": "Traditional",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 626,
+        "protein": "25g",
+        "carbs": "62g",
+        "fat": "27g"
+      },
+      "preparationTime": 40,
+      "rating": 4.2,
+      "averageRating": 4.2,
+      "reviewCount": 40,
+      "ratingDistribution": {
+        "5": 25,
+        "4": 9,
+        "3": 3,
+        "2": 0,
+        "1": 3
+      },
+      "orderCount": 89,
+      "isVegetarian": false,
+      "isSpicy": false,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-04T00:00:00Z"
+    },
+    {
+      "id": "dish-4",
+      "kitchenId": "seller-2",
+      "kitchenPartnerId": "seller-2",
+      "kitchenName": "Ahmed's Curry Corner",
+      "name": "Kota Special",
+      "description": "A local kota loaded with sausage, egg, salad and cheese.",
+      "price": 58,
+      "image": "https://images.pexels.com/photos/1633578/pexels-photo-1633578.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/1633578/pexels-photo-1633578.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Snack",
+      "cuisine": "Street Food",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 706,
+        "protein": "33g",
+        "carbs": "41g",
+        "fat": "19g"
+      },
+      "preparationTime": 20,
+      "rating": 4.7,
+      "averageRating": 4.7,
+      "reviewCount": 15,
+      "ratingDistribution": {
+        "5": 9,
+        "4": 3,
+        "3": 0,
+        "2": 0,
+        "1": 3
+      },
+      "orderCount": 43,
+      "isVegetarian": false,
+      "isSpicy": true,
+      "containsDairy": true,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-05T00:00:00Z"
+    },
+    {
+      "id": "dish-5",
+      "kitchenId": "seller-3",
+      "kitchenPartnerId": "seller-3",
+      "kitchenName": "Lerato's Roma Table",
+      "name": "Spicy Wings Basket",
+      "description": "Crispy wings in peri peri sauce with fries and slaw.",
+      "price": 74,
+      "image": "https://images.pexels.com/photos/10361458/pexels-photo-10361458.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/10361458/pexels-photo-10361458.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Snack",
+      "cuisine": "Fusion",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 642,
+        "protein": "35g",
+        "carbs": "35g",
+        "fat": "16g"
+      },
+      "preparationTime": 35,
+      "rating": 4.7,
+      "averageRating": 4.7,
+      "reviewCount": 38,
+      "ratingDistribution": {
+        "5": 22,
+        "4": 8,
+        "3": 3,
+        "2": 0,
+        "1": 5
+      },
+      "orderCount": 46,
+      "isVegetarian": false,
+      "isSpicy": true,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-06T00:00:00Z"
+    },
+    {
+      "id": "dish-6",
+      "kitchenId": "seller-3",
+      "kitchenPartnerId": "seller-3",
+      "kitchenName": "Lerato's Roma Table",
+      "name": "Basotho Breakfast Plate",
+      "description": "Eggs, grilled tomato, bacon, toast and fresh fruit.",
+      "price": 65,
+      "image": "https://images.pexels.com/photos/101533/pexels-photo-101533.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/101533/pexels-photo-101533.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Breakfast",
+      "cuisine": "Breakfast",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 452,
+        "protein": "25g",
+        "carbs": "62g",
+        "fat": "21g"
+      },
+      "preparationTime": 32,
+      "rating": 4.1,
+      "averageRating": 4.1,
+      "reviewCount": 10,
+      "ratingDistribution": {
+        "5": 6,
+        "4": 1,
+        "3": 1,
+        "2": 0,
+        "1": 2
+      },
+      "orderCount": 139,
+      "isVegetarian": false,
+      "isSpicy": false,
+      "containsDairy": true,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-07T00:00:00Z"
+    },
+    {
+      "id": "dish-7",
+      "kitchenId": "seller-4",
+      "kitchenPartnerId": "seller-4",
+      "kitchenName": "Maluti Kitchen",
+      "name": "Creamy Chicken Pasta",
+      "description": "Pasta in creamy sauce with grilled chicken and spinach.",
+      "price": 82,
+      "image": "https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Lunch",
+      "cuisine": "Western",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 602,
+        "protein": "16g",
+        "carbs": "46g",
+        "fat": "13g"
+      },
+      "preparationTime": 38,
+      "rating": 4.3,
+      "averageRating": 4.3,
+      "reviewCount": 43,
+      "ratingDistribution": {
+        "5": 29,
+        "4": 11,
+        "3": 3,
+        "2": 1,
+        "1": 0
+      },
+      "orderCount": 93,
+      "isVegetarian": false,
+      "isSpicy": false,
+      "containsDairy": true,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-08T00:00:00Z"
+    },
+    {
+      "id": "dish-8",
+      "kitchenId": "seller-4",
+      "kitchenPartnerId": "seller-4",
+      "kitchenName": "Maluti Kitchen",
+      "name": "Braai Combo Feast",
+      "description": "Steak, sausage, boerewors, pap and chakalaka for two.",
+      "price": 210,
+      "image": "https://images.pexels.com/photos/533325/pexels-photo-533325.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/533325/pexels-photo-533325.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Dinner",
+      "cuisine": "Braai",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 588,
+        "protein": "16g",
+        "carbs": "85g",
+        "fat": "14g"
+      },
+      "preparationTime": 44,
+      "rating": 4.5,
+      "averageRating": 4.5,
+      "reviewCount": 43,
+      "ratingDistribution": {
+        "5": 24,
+        "4": 12,
+        "3": 2,
+        "2": 1,
+        "1": 4
+      },
+      "orderCount": 124,
+      "isVegetarian": false,
+      "isSpicy": true,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-09T00:00:00Z"
+    },
+    {
+      "id": "dish-9",
+      "kitchenId": "seller-5",
+      "kitchenPartnerId": "seller-5",
+      "kitchenName": "Roma Cafe",
+      "name": "Vegetable Samp Bowl",
+      "description": "Samp cooked with mixed vegetables and tomato gravy.",
+      "price": 68,
+      "image": "https://images.pexels.com/photos/674483/pexels-photo-674483.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/674483/pexels-photo-674483.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Lunch",
+      "cuisine": "Traditional",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 349,
+        "protein": "35g",
+        "carbs": "31g",
+        "fat": "12g"
+      },
+      "preparationTime": 30,
+      "rating": 4.2,
+      "averageRating": 4.2,
+      "reviewCount": 31,
+      "ratingDistribution": {
+        "5": 22,
+        "4": 5,
+        "3": 2,
+        "2": 1,
+        "1": 1
+      },
+      "orderCount": 42,
+      "isVegetarian": true,
+      "isSpicy": false,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-10T00:00:00Z"
+    },
+    {
+      "id": "dish-10",
+      "kitchenId": "seller-5",
+      "kitchenPartnerId": "seller-5",
+      "kitchenName": "Roma Cafe",
+      "name": "Moroho Greens & Egg",
+      "description": "Stir-fried greens with boiled egg and chilli tomato sauce.",
+      "price": 48,
+      "image": "https://images.pexels.com/photos/1059905/pexels-photo-1059905.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/1059905/pexels-photo-1059905.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Breakfast",
+      "cuisine": "Sotho",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 661,
+        "protein": "29g",
+        "carbs": "77g",
+        "fat": "20g"
+      },
+      "preparationTime": 29,
+      "rating": 4.6,
+      "averageRating": 4.6,
+      "reviewCount": 50,
+      "ratingDistribution": {
+        "5": 28,
+        "4": 12,
+        "3": 4,
+        "2": 1,
+        "1": 5
+      },
+      "orderCount": 135,
+      "isVegetarian": true,
+      "isSpicy": false,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-11T00:00:00Z"
+    },
+    {
+      "id": "dish-11",
+      "kitchenId": "seller-6",
+      "kitchenPartnerId": "seller-6",
+      "kitchenName": "Thaba Eats",
+      "name": "Curry Chicken Platter",
+      "description": "Chicken curry with basmati rice, sambal and poppadoms.",
+      "price": 88,
+      "image": "https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Curry",
+      "cuisine": "Indian",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 379,
+        "protein": "33g",
+        "carbs": "83g",
+        "fat": "16g"
+      },
+      "preparationTime": 18,
+      "rating": 4.5,
+      "averageRating": 4.5,
+      "reviewCount": 48,
+      "ratingDistribution": {
+        "5": 32,
+        "4": 11,
+        "3": 2,
+        "2": 1,
+        "1": 2
+      },
+      "orderCount": 76,
+      "isVegetarian": false,
+      "isSpicy": true,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-12T00:00:00Z"
+    },
+    {
+      "id": "dish-12",
+      "kitchenId": "seller-6",
+      "kitchenPartnerId": "seller-6",
+      "kitchenName": "Thaba Eats",
+      "name": "Bean Bunny Chow",
+      "description": "Spicy bean curry served inside a hollowed loaf.",
+      "price": 58,
+      "image": "https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Lunch",
+      "cuisine": "Indian",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 528,
+        "protein": "21g",
+        "carbs": "53g",
+        "fat": "9g"
+      },
+      "preparationTime": 29,
+      "rating": 4.6,
+      "averageRating": 4.6,
+      "reviewCount": 21,
+      "ratingDistribution": {
+        "5": 14,
+        "4": 4,
+        "3": 1,
+        "2": 0,
+        "1": 2
+      },
+      "orderCount": 88,
+      "isVegetarian": true,
+      "isSpicy": true,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-13T00:00:00Z"
+    },
+    {
+      "id": "dish-13",
+      "kitchenId": "seller-7",
+      "kitchenPartnerId": "seller-7",
+      "kitchenName": "Leribe Flame Grill",
+      "name": "Sweet Potato Chips",
+      "description": "Crunchy sweet potato fries with garlic aioli.",
+      "price": 32,
+      "image": "https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Snack",
+      "cuisine": "Snack",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 476,
+        "protein": "30g",
+        "carbs": "65g",
+        "fat": "21g"
+      },
+      "preparationTime": 24,
+      "rating": 4.3,
+      "averageRating": 4.3,
+      "reviewCount": 48,
+      "ratingDistribution": {
+        "5": 33,
+        "4": 12,
+        "3": 3,
+        "2": 0,
+        "1": 0
+      },
+      "orderCount": 46,
+      "isVegetarian": true,
+      "isSpicy": false,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-14T00:00:00Z"
+    },
+    {
+      "id": "dish-14",
+      "kitchenId": "seller-7",
+      "kitchenPartnerId": "seller-7",
+      "kitchenName": "Leribe Flame Grill",
+      "name": "Feta & Roasted Veg Salad",
+      "description": "Roasted vegetables with quinoa, feta and vinaigrette.",
+      "price": 72,
+      "image": "https://images.pexels.com/photos/1211887/pexels-photo-1211887.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/1211887/pexels-photo-1211887.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Lunch",
+      "cuisine": "Salad",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 390,
+        "protein": "16g",
+        "carbs": "39g",
+        "fat": "24g"
+      },
+      "preparationTime": 18,
+      "rating": 4.4,
+      "averageRating": 4.4,
+      "reviewCount": 51,
+      "ratingDistribution": {
+        "5": 35,
+        "4": 9,
+        "3": 4,
+        "2": 1,
+        "1": 2
+      },
+      "orderCount": 110,
+      "isVegetarian": true,
+      "isSpicy": false,
+      "containsDairy": true,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-15T00:00:00Z"
+    },
+    {
+      "id": "dish-15",
+      "kitchenId": "seller-8",
+      "kitchenPartnerId": "seller-8",
+      "kitchenName": "Mokhotlong Bites",
+      "name": "Lemon Pepper Fish",
+      "description": "Grilled fish with lemon pepper butter and mash.",
+      "price": 110,
+      "image": "https://images.pexels.com/photos/11115801/pexels-photo-11115801.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/11115801/pexels-photo-11115801.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Dinner",
+      "cuisine": "Seafood",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 670,
+        "protein": "18g",
+        "carbs": "77g",
+        "fat": "19g"
+      },
+      "preparationTime": 20,
+      "rating": 4.3,
+      "averageRating": 4.3,
+      "reviewCount": 32,
+      "ratingDistribution": {
+        "5": 18,
+        "4": 6,
+        "3": 2,
+        "2": 1,
+        "1": 5
+      },
+      "orderCount": 107,
+      "isVegetarian": false,
+      "isSpicy": false,
+      "containsDairy": true,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-16T00:00:00Z"
+    },
+    {
+      "id": "dish-16",
+      "kitchenId": "seller-8",
+      "kitchenPartnerId": "seller-8",
+      "kitchenName": "Mokhotlong Bites",
+      "name": "Sotho Beef Sausages",
+      "description": "Grilled beef sausages with mustard and flatbread.",
+      "price": 72,
+      "image": "https://images.pexels.com/photos/12312210/pexels-photo-12312210.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/12312210/pexels-photo-12312210.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Snack",
+      "cuisine": "Traditional",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 629,
+        "protein": "29g",
+        "carbs": "75g",
+        "fat": "13g"
+      },
+      "preparationTime": 34,
+      "rating": 4.5,
+      "averageRating": 4.5,
+      "reviewCount": 42,
+      "ratingDistribution": {
+        "5": 28,
+        "4": 8,
+        "3": 4,
+        "2": 0,
+        "1": 2
+      },
+      "orderCount": 47,
+      "isVegetarian": false,
+      "isSpicy": true,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-17T00:00:00Z"
+    },
+    {
+      "id": "dish-17",
+      "kitchenId": "seller-9",
+      "kitchenPartnerId": "seller-9",
+      "kitchenName": "Maseru Grill",
+      "name": "Coconut Chicken Curry",
+      "description": "Creamy coconut curry with rice and fresh coriander.",
+      "price": 90,
+      "image": "https://images.pexels.com/photos/2474658/pexels-photo-2474658.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/2474658/pexels-photo-2474658.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Dinner",
+      "cuisine": "Curry",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 379,
+        "protein": "13g",
+        "carbs": "75g",
+        "fat": "9g"
+      },
+      "preparationTime": 29,
+      "rating": 4.8,
+      "averageRating": 4.8,
+      "reviewCount": 43,
+      "ratingDistribution": {
+        "5": 26,
+        "4": 8,
+        "3": 5,
+        "2": 1,
+        "1": 3
+      },
+      "orderCount": 48,
+      "isVegetarian": false,
+      "isSpicy": true,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-18T00:00:00Z"
+    },
+    {
+      "id": "dish-18",
+      "kitchenId": "seller-9",
+      "kitchenPartnerId": "seller-9",
+      "kitchenName": "Maseru Grill",
+      "name": "Spiced Pumpkin Soup",
+      "description": "Warm pumpkin soup with toasted seeds and toasted seeds.",
+      "price": 42,
+      "image": "https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/539451/pexels-photo-539451.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Lunch",
+      "cuisine": "Soup",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 361,
+        "protein": "20g",
+        "carbs": "42g",
+        "fat": "15g"
+      },
+      "preparationTime": 47,
+      "rating": 4.3,
+      "averageRating": 4.3,
+      "reviewCount": 32,
+      "ratingDistribution": {
+        "5": 23,
+        "4": 6,
+        "3": 3,
+        "2": 0,
+        "1": 0
+      },
+      "orderCount": 127,
+      "isVegetarian": true,
+      "isSpicy": false,
+      "containsDairy": true,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-19T00:00:00Z"
+    },
+    {
+      "id": "dish-19",
+      "kitchenId": "seller-10",
+      "kitchenPartnerId": "seller-10",
+      "kitchenName": "Senqu Street Kitchen",
+      "name": "Cheese & Chilli Toastie",
+      "description": "Melted cheese sandwich with grilled chilli butter.",
+      "price": 44,
+      "image": "https://images.pexels.com/photos/1603901/pexels-photo-1603901.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/1603901/pexels-photo-1603901.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Breakfast",
+      "cuisine": "Snack",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 429,
+        "protein": "17g",
+        "carbs": "52g",
+        "fat": "9g"
+      },
+      "preparationTime": 15,
+      "rating": 4.5,
+      "averageRating": 4.5,
+      "reviewCount": 48,
+      "ratingDistribution": {
+        "5": 29,
+        "4": 11,
+        "3": 4,
+        "2": 2,
+        "1": 2
+      },
+      "orderCount": 88,
+      "isVegetarian": true,
+      "isSpicy": false,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-20T00:00:00Z"
+    },
+    {
+      "id": "dish-20",
+      "kitchenId": "seller-10",
+      "kitchenPartnerId": "seller-10",
+      "kitchenName": "Senqu Street Kitchen",
+      "name": "Honey Roast Pork",
+      "description": "Oven-roasted pork belly with seasonal roasted veg.",
+      "price": 130,
+      "image": "https://images.pexels.com/photos/2233729/pexels-photo-2233729.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/2233729/pexels-photo-2233729.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Dinner",
+      "cuisine": "Western",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 652,
+        "protein": "26g",
+        "carbs": "41g",
+        "fat": "26g"
+      },
+      "preparationTime": 49,
+      "rating": 4.7,
+      "averageRating": 4.7,
+      "reviewCount": 22,
+      "ratingDistribution": {
+        "5": 13,
+        "4": 6,
+        "3": 2,
+        "2": 0,
+        "1": 1
+      },
+      "orderCount": 51,
+      "isVegetarian": false,
+      "isSpicy": false,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-21T00:00:00Z"
+    },
+    {
+      "id": "dish-21",
+      "kitchenId": "seller-11",
+      "kitchenPartnerId": "seller-11",
+      "kitchenName": "Butha-Buthe Bakery",
+      "name": "Garlic Prawn Rice",
+      "description": "Garlic prawns on fragrant coconut rice with greens.",
+      "price": 118,
+      "image": "https://images.pexels.com/photos/17692124/pexels-photo-17692124.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/17692124/pexels-photo-17692124.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Dinner",
+      "cuisine": "Seafood",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 680,
+        "protein": "18g",
+        "carbs": "67g",
+        "fat": "20g"
+      },
+      "preparationTime": 24,
+      "rating": 4.2,
+      "averageRating": 4.2,
+      "reviewCount": 50,
+      "ratingDistribution": {
+        "5": 33,
+        "4": 12,
+        "3": 4,
+        "2": 1,
+        "1": 0
+      },
+      "orderCount": 116,
+      "isVegetarian": false,
+      "isSpicy": false,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-22T00:00:00Z"
+    },
+    {
+      "id": "dish-22",
+      "kitchenId": "seller-11",
+      "kitchenPartnerId": "seller-11",
+      "kitchenName": "Butha-Buthe Bakery",
+      "name": "Mofifi & Vegetables",
+      "description": "Blue maize porridge with steamed vegetable medley.",
+      "price": 55,
+      "image": "https://images.pexels.com/photos/3026808/pexels-photo-3026808.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/3026808/pexels-photo-3026808.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Breakfast",
+      "cuisine": "Traditional",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 597,
+        "protein": "30g",
+        "carbs": "73g",
+        "fat": "28g"
+      },
+      "preparationTime": 45,
+      "rating": 4.8,
+      "averageRating": 4.8,
+      "reviewCount": 55,
+      "ratingDistribution": {
+        "5": 31,
+        "4": 12,
+        "3": 2,
+        "2": 0,
+        "1": 10
+      },
+      "orderCount": 48,
+      "isVegetarian": true,
+      "isSpicy": false,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-23T00:00:00Z"
+    },
+    {
+      "id": "dish-23",
+      "kitchenId": "seller-12",
+      "kitchenPartnerId": "seller-12",
+      "kitchenName": "Qacha's Peak Deli",
+      "name": "Spicy Lentil Curry",
+      "description": "Red lentil curry with coconut and toasted cumin.",
+      "price": 60,
+      "image": "https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Lunch",
+      "cuisine": "Indian",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 427,
+        "protein": "19g",
+        "carbs": "83g",
+        "fat": "8g"
+      },
+      "preparationTime": 33,
+      "rating": 4.2,
+      "averageRating": 4.2,
+      "reviewCount": 37,
+      "ratingDistribution": {
+        "5": 22,
+        "4": 7,
+        "3": 2,
+        "2": 1,
+        "1": 5
+      },
+      "orderCount": 99,
+      "isVegetarian": true,
+      "isSpicy": true,
+      "containsDairy": false,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-24T00:00:00Z"
+    },
+    {
+      "id": "dish-24",
+      "kitchenId": "seller-12",
+      "kitchenPartnerId": "seller-12",
+      "kitchenName": "Qacha's Peak Deli",
+      "name": "Chocolate Malva Pudding",
+      "description": "Warm pudding with caramel sauce and cream.",
+      "price": 45,
+      "image": "https://images.pexels.com/photos/45202/brownie-dessert-cake-sweet-45202.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "images": [
+        "https://images.pexels.com/photos/45202/brownie-dessert-cake-sweet-45202.jpeg?auto=compress&cs=tinysrgb&w=800"
+      ],
+      "category": "Dessert",
+      "cuisine": "Dessert",
+      "ingredients": [
+        "Ingredient 1",
+        "Ingredient 2",
+        "Ingredient 3"
+      ],
+      "nutrition": {
+        "calories": 454,
+        "protein": "13g",
+        "carbs": "79g",
+        "fat": "12g"
+      },
+      "preparationTime": 46,
+      "rating": 4.5,
+      "averageRating": 4.5,
+      "reviewCount": 53,
+      "ratingDistribution": {
+        "5": 31,
+        "4": 14,
+        "3": 2,
+        "2": 1,
+        "1": 5
+      },
+      "orderCount": 44,
+      "isVegetarian": true,
+      "isSpicy": false,
+      "containsDairy": true,
+      "containsNuts": false,
+      "isOpen": true,
+      "createdAt": "2026-05-25T00:00:00Z"
+    }
+  ],
+  "mealReviews": [
+    {
+      "id": "review-1",
+      "mealId": "dish-12",
+      "orderId": "order-3",
+      "userId": "customer-20",
+      "userName": "Setumo Molapo",
+      "userAvatar": "https://images.pexels.com/photos/100020/pexels-photo-100020.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 4,
+      "comment": "Great flavour and delivery was on time. I would order again soon.",
+      "photos": [],
+      "helpfulCount": 3,
+      "replies": [],
+      "createdAt": "2026-03-15T17:16:00Z"
+    },
+    {
+      "id": "review-2",
+      "mealId": "dish-16",
+      "orderId": "order-7",
+      "userId": "customer-15",
+      "userName": "Lesedi Mogotsi",
+      "userAvatar": "https://images.pexels.com/photos/100015/pexels-photo-100015.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 3,
+      "comment": "Food was okay but the spice level could have been adjusted a bit more to my taste.",
+      "photos": [],
+      "helpfulCount": 11,
+      "replies": [],
+      "createdAt": "2026-04-25T14:45:00Z"
+    },
+    {
+      "id": "review-3",
+      "mealId": "dish-12",
+      "orderId": "order-8",
+      "userId": "customer-20",
+      "userName": "Setumo Molapo",
+      "userAvatar": "https://images.pexels.com/photos/100020/pexels-photo-100020.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 4,
+      "comment": "Great flavour and delivery was on time. I would order again soon.",
+      "photos": [],
+      "helpfulCount": 1,
+      "replies": [],
+      "createdAt": "2026-03-22T20:02:00Z"
+    },
+    {
+      "id": "review-4",
+      "mealId": "dish-18",
+      "orderId": "order-8",
+      "userId": "customer-20",
+      "userName": "Setumo Molapo",
+      "userAvatar": "https://images.pexels.com/photos/100020/pexels-photo-100020.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "The meal arrived hot and the portion was generous. Everything tasted fresh and balanced.",
+      "photos": [],
+      "helpfulCount": 3,
+      "replies": [],
+      "createdAt": "2026-03-17T20:02:00Z"
+    },
+    {
+      "id": "review-5",
+      "mealId": "dish-2",
+      "orderId": "order-8",
+      "userId": "customer-20",
+      "userName": "Setumo Molapo",
+      "userAvatar": "https://images.pexels.com/photos/100020/pexels-photo-100020.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "The meal arrived hot and the portion was generous. Everything tasted fresh and balanced.",
+      "photos": [],
+      "helpfulCount": 4,
+      "replies": [],
+      "createdAt": "2026-03-24T20:02:00Z"
+    },
+    {
+      "id": "review-6",
+      "mealId": "dish-5",
+      "orderId": "order-14",
+      "userId": "customer-18",
+      "userName": "Pule Teboho",
+      "userAvatar": "https://images.pexels.com/photos/100018/pexels-photo-100018.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "The meal arrived hot and the portion was generous. Everything tasted fresh and balanced.",
+      "photos": [],
+      "helpfulCount": 6,
+      "replies": [],
+      "createdAt": "2026-03-24T09:19:00Z"
+    },
+    {
+      "id": "review-7",
+      "mealId": "dish-24",
+      "orderId": "order-15",
+      "userId": "customer-27",
+      "userName": "Mahlebelela Nteo",
+      "userAvatar": "https://images.pexels.com/photos/100027/pexels-photo-100027.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "The meal arrived hot and the portion was generous. Everything tasted fresh and balanced.",
+      "photos": [],
+      "helpfulCount": 5,
+      "replies": [],
+      "createdAt": "2026-03-09T10:35:00Z"
+    },
+    {
+      "id": "review-8",
+      "mealId": "dish-17",
+      "orderId": "order-15",
+      "userId": "customer-27",
+      "userName": "Mahlebelela Nteo",
+      "userAvatar": "https://images.pexels.com/photos/100027/pexels-photo-100027.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 3,
+      "comment": "Food was okay but the spice level could have been adjusted a bit more to my taste.",
+      "photos": [],
+      "helpfulCount": 6,
+      "replies": [],
+      "createdAt": "2026-03-13T10:35:00Z"
+    },
+    {
+      "id": "review-9",
+      "mealId": "dish-19",
+      "orderId": "order-17",
+      "userId": "customer-14",
+      "userName": "Kopano Tsela",
+      "userAvatar": "https://images.pexels.com/photos/100014/pexels-photo-100014.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 3,
+      "comment": "Food was okay but the spice level could have been adjusted a bit more to my taste.",
+      "photos": [],
+      "helpfulCount": 1,
+      "replies": [],
+      "createdAt": "2026-05-12T08:10:00Z"
+    },
+    {
+      "id": "review-10",
+      "mealId": "dish-10",
+      "orderId": "order-17",
+      "userId": "customer-14",
+      "userName": "Kopano Tsela",
+      "userAvatar": "https://images.pexels.com/photos/100014/pexels-photo-100014.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "The meal arrived hot and the portion was generous. Everything tasted fresh and balanced.",
+      "photos": [],
+      "helpfulCount": 3,
+      "replies": [],
+      "createdAt": "2026-05-07T08:10:00Z"
+    },
+    {
+      "id": "review-11",
+      "mealId": "dish-18",
+      "orderId": "order-20",
+      "userId": "customer-20",
+      "userName": "Setumo Molapo",
+      "userAvatar": "https://images.pexels.com/photos/100020/pexels-photo-100020.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "The meal arrived hot and the portion was generous. Everything tasted fresh and balanced.",
+      "photos": [],
+      "helpfulCount": 3,
+      "replies": [],
+      "createdAt": "2026-03-08T16:02:00Z"
+    },
+    {
+      "id": "review-12",
+      "mealId": "dish-19",
+      "orderId": "order-20",
+      "userId": "customer-20",
+      "userName": "Setumo Molapo",
+      "userAvatar": "https://images.pexels.com/photos/100020/pexels-photo-100020.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 4,
+      "comment": "Great flavour and delivery was on time. I would order again soon.",
+      "photos": [],
+      "helpfulCount": 11,
+      "replies": [],
+      "createdAt": "2026-03-13T16:02:00Z"
+    },
+    {
+      "id": "review-13",
+      "mealId": "dish-10",
+      "orderId": "order-17",
+      "userId": "customer-14",
+      "userName": "Kopano Tsela",
+      "userAvatar": "https://images.pexels.com/photos/100014/pexels-photo-100014.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 2,
+      "comment": "The meal arrived cool and lacked the punch I was hoping for.",
+      "photos": [],
+      "helpfulCount": 2,
+      "replies": [],
+      "createdAt": "2026-05-08T08:10:00Z"
+    },
+    {
+      "id": "review-14",
+      "mealId": "dish-8",
+      "orderId": "order-13",
+      "userId": "customer-24",
+      "userName": "Nokuthula Sechele",
+      "userAvatar": "https://images.pexels.com/photos/100024/pexels-photo-100024.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 4,
+      "replies": [],
+      "createdAt": "2026-03-21T20:02:00Z"
+    },
+    {
+      "id": "review-15",
+      "mealId": "dish-24",
+      "orderId": "order-6",
+      "userId": "customer-17",
+      "userName": "Tshepo Thopa",
+      "userAvatar": "https://images.pexels.com/photos/100017/pexels-photo-100017.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 7,
+      "replies": [],
+      "createdAt": "2026-04-25T14:07:00Z"
+    },
+    {
+      "id": "review-16",
+      "mealId": "dish-7",
+      "orderId": "order-4",
+      "userId": "customer-18",
+      "userName": "Pule Teboho",
+      "userAvatar": "https://images.pexels.com/photos/100018/pexels-photo-100018.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 3,
+      "comment": "Food was decent but not outstanding; I expected a little more spice.",
+      "photos": [],
+      "helpfulCount": 2,
+      "replies": [],
+      "createdAt": "2026-03-17T20:01:00Z"
+    },
+    {
+      "id": "review-17",
+      "mealId": "dish-4",
+      "orderId": "order-17",
+      "userId": "customer-14",
+      "userName": "Kopano Tsela",
+      "userAvatar": "https://images.pexels.com/photos/100014/pexels-photo-100014.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 3,
+      "comment": "Food was decent but not outstanding; I expected a little more spice.",
+      "photos": [],
+      "helpfulCount": 2,
+      "replies": [],
+      "createdAt": "2026-05-10T08:10:00Z"
+    },
+    {
+      "id": "review-18",
+      "mealId": "dish-4",
+      "orderId": "order-17",
+      "userId": "customer-14",
+      "userName": "Kopano Tsela",
+      "userAvatar": "https://images.pexels.com/photos/100014/pexels-photo-100014.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 2,
+      "replies": [],
+      "createdAt": "2026-05-14T08:10:00Z"
+    },
+    {
+      "id": "review-19",
+      "mealId": "dish-17",
+      "orderId": "order-23",
+      "userId": "customer-24",
+      "userName": "Nokuthula Sechele",
+      "userAvatar": "https://images.pexels.com/photos/100024/pexels-photo-100024.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 3,
+      "replies": [],
+      "createdAt": "2026-05-20T18:04:00Z"
+    },
+    {
+      "id": "review-20",
+      "mealId": "dish-15",
+      "orderId": "order-25",
+      "userId": "customer-21",
+      "userName": "Lerato Nthite",
+      "userAvatar": "https://images.pexels.com/photos/100021/pexels-photo-100021.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 10,
+      "replies": [],
+      "createdAt": "2026-04-22T11:29:00Z"
+    },
+    {
+      "id": "review-21",
+      "mealId": "dish-2",
+      "orderId": "order-8",
+      "userId": "customer-20",
+      "userName": "Setumo Molapo",
+      "userAvatar": "https://images.pexels.com/photos/100020/pexels-photo-100020.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 4,
+      "comment": "Very good meal with just a small issue on timing. I would order again.",
+      "photos": [],
+      "helpfulCount": 4,
+      "replies": [],
+      "createdAt": "2026-03-18T20:02:00Z"
+    },
+    {
+      "id": "review-22",
+      "mealId": "dish-16",
+      "orderId": "order-7",
+      "userId": "customer-15",
+      "userName": "Lesedi Mogotsi",
+      "userAvatar": "https://images.pexels.com/photos/100015/pexels-photo-100015.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 6,
+      "replies": [],
+      "createdAt": "2026-04-19T14:45:00Z"
+    },
+    {
+      "id": "review-23",
+      "mealId": "dish-18",
+      "orderId": "order-8",
+      "userId": "customer-20",
+      "userName": "Setumo Molapo",
+      "userAvatar": "https://images.pexels.com/photos/100020/pexels-photo-100020.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 1,
+      "replies": [],
+      "createdAt": "2026-03-26T20:02:00Z"
+    },
+    {
+      "id": "review-24",
+      "mealId": "dish-24",
+      "orderId": "order-6",
+      "userId": "customer-17",
+      "userName": "Tshepo Thopa",
+      "userAvatar": "https://images.pexels.com/photos/100017/pexels-photo-100017.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 9,
+      "replies": [],
+      "createdAt": "2026-04-18T14:07:00Z"
+    },
+    {
+      "id": "review-25",
+      "mealId": "dish-24",
+      "orderId": "order-15",
+      "userId": "customer-27",
+      "userName": "Mahlebelela Nteo",
+      "userAvatar": "https://images.pexels.com/photos/100027/pexels-photo-100027.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 4,
+      "replies": [],
+      "createdAt": "2026-03-09T10:35:00Z"
+    },
+    {
+      "id": "review-26",
+      "mealId": "dish-13",
+      "orderId": "order-1",
+      "userId": "customer-20",
+      "userName": "Setumo Molapo",
+      "userAvatar": "https://images.pexels.com/photos/100020/pexels-photo-100020.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 5,
+      "replies": [],
+      "createdAt": "2026-03-11T09:31:00Z"
+    },
+    {
+      "id": "review-27",
+      "mealId": "dish-17",
+      "orderId": "order-15",
+      "userId": "customer-27",
+      "userName": "Mahlebelela Nteo",
+      "userAvatar": "https://images.pexels.com/photos/100027/pexels-photo-100027.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 5,
+      "replies": [],
+      "createdAt": "2026-03-16T10:35:00Z"
+    },
+    {
+      "id": "review-28",
+      "mealId": "dish-14",
+      "orderId": "order-1",
+      "userId": "customer-20",
+      "userName": "Setumo Molapo",
+      "userAvatar": "https://images.pexels.com/photos/100020/pexels-photo-100020.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 1,
+      "replies": [],
+      "createdAt": "2026-03-16T09:31:00Z"
+    },
+    {
+      "id": "review-29",
+      "mealId": "dish-15",
+      "orderId": "order-25",
+      "userId": "customer-21",
+      "userName": "Lerato Nthite",
+      "userAvatar": "https://images.pexels.com/photos/100021/pexels-photo-100021.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 8,
+      "replies": [],
+      "createdAt": "2026-04-13T11:29:00Z"
+    },
+    {
+      "id": "review-30",
+      "mealId": "dish-3",
+      "orderId": "order-5",
+      "userId": "customer-16",
+      "userName": "Keletso Maama",
+      "userAvatar": "https://images.pexels.com/photos/100016/pexels-photo-100016.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 8,
+      "replies": [],
+      "createdAt": "2026-04-17T10:54:00Z"
+    },
+    {
+      "id": "review-31",
+      "mealId": "dish-5",
+      "orderId": "order-22",
+      "userId": "customer-30",
+      "userName": "Mabutho Letuka",
+      "userAvatar": "https://images.pexels.com/photos/100030/pexels-photo-100030.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 1,
+      "replies": [],
+      "createdAt": "2026-04-01T14:56:00Z"
+    },
+    {
+      "id": "review-32",
+      "mealId": "dish-3",
+      "orderId": "order-21",
+      "userId": "customer-14",
+      "userName": "Kopano Tsela",
+      "userAvatar": "https://images.pexels.com/photos/100014/pexels-photo-100014.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 4,
+      "comment": "Very good meal with just a small issue on timing. I would order again.",
+      "photos": [],
+      "helpfulCount": 6,
+      "replies": [],
+      "createdAt": "2026-03-22T07:36:00Z"
+    },
+    {
+      "id": "review-33",
+      "mealId": "dish-17",
+      "orderId": "order-23",
+      "userId": "customer-24",
+      "userName": "Nokuthula Sechele",
+      "userAvatar": "https://images.pexels.com/photos/100024/pexels-photo-100024.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 4,
+      "comment": "Very good meal with just a small issue on timing. I would order again.",
+      "photos": [],
+      "helpfulCount": 10,
+      "replies": [],
+      "createdAt": "2026-05-25T18:04:00Z"
+    },
+    {
+      "id": "review-34",
+      "mealId": "dish-8",
+      "orderId": "order-12",
+      "userId": "customer-25",
+      "userName": "Mapaseka Thamae",
+      "userAvatar": "https://images.pexels.com/photos/100025/pexels-photo-100025.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 0,
+      "replies": [],
+      "createdAt": "2026-05-12T18:23:00Z"
+    },
+    {
+      "id": "review-35",
+      "mealId": "dish-24",
+      "orderId": "order-11",
+      "userId": "customer-26",
+      "userName": "Lefu Motaung",
+      "userAvatar": "https://images.pexels.com/photos/100026/pexels-photo-100026.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 7,
+      "replies": [],
+      "createdAt": "2026-05-05T18:13:00Z"
+    },
+    {
+      "id": "review-36",
+      "mealId": "dish-15",
+      "orderId": "order-10",
+      "userId": "customer-21",
+      "userName": "Lerato Nthite",
+      "userAvatar": "https://images.pexels.com/photos/100021/pexels-photo-100021.jpeg?auto=compress&cs=tinysrgb&w=150",
+      "rating": 5,
+      "comment": "Perfectly balanced flavours and excellent portion size. This was delivered hot and tasted like a restaurant meal.",
+      "photos": [],
+      "helpfulCount": 6,
+      "replies": [],
+      "createdAt": "2026-04-25T14:47:00Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "order-1",
+      "orderId": "order-1",
+      "userId": "customer-20",
+      "customerName": "Setumo Molapo",
+      "vendorId": "seller-6",
+      "vendorName": "Thaba Eats",
+      "driverId": "driver-11",
+      "driverName": "Nono Nkhahle",
+      "items": [
+        {
+          "mealId": "dish-14",
+          "name": "Feta & Roasted Veg Salad",
+          "quantity": 1,
+          "price": 72
+        },
+        {
+          "mealId": "dish-13",
+          "name": "Sweet Potato Chips",
+          "quantity": 3,
+          "price": 32
+        }
+      ],
+      "subtotal": 168,
+      "discount": 8.4,
+      "deliveryFee": 12,
+      "originalTotal": 180,
+      "finalPrice": 171.6,
+      "status": "Out for Delivery",
+      "createdAt": "2026-03-05T09:31:00Z",
+      "pickupAddress": "48 Leribe Road",
+      "deliveryAddress": "30 Maseru CBD Drive, Maseru CBD",
+      "deliveryTime": "10:16",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-2",
+      "orderId": "order-2",
+      "userId": "customer-21",
+      "customerName": "Lerato Nthite",
+      "vendorId": "seller-1",
+      "vendorName": "Nomsa's Heritage Kitchen",
+      "driverId": "driver-4",
+      "driverName": "Lerato Ntoi",
+      "items": [
+        {
+          "mealId": "dish-1",
+          "name": "Maluti Trout Plate",
+          "quantity": 2,
+          "price": 120
+        }
+      ],
+      "subtotal": 240,
+      "discount": 0.0,
+      "deliveryFee": 12,
+      "originalTotal": 252,
+      "finalPrice": 252.0,
+      "status": "delivered",
+      "createdAt": "2026-05-08T08:38:00Z",
+      "pickupAddress": "8 Maseru West Road",
+      "deliveryAddress": "31 Maseru West Drive, Maseru West",
+      "deliveryTime": "09:23",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-3",
+      "orderId": "order-3",
+      "userId": "customer-20",
+      "customerName": "Setumo Molapo",
+      "vendorId": "seller-2",
+      "vendorName": "Ahmed's Curry Corner",
+      "driverId": "driver-1",
+      "driverName": "Kabelo Dlamini",
+      "items": [
+        {
+          "mealId": "dish-12",
+          "name": "Bean Bunny Chow",
+          "quantity": 3,
+          "price": 58
+        }
+      ],
+      "subtotal": 174,
+      "discount": 26.1,
+      "deliveryFee": 12,
+      "originalTotal": 186,
+      "finalPrice": 159.9,
+      "status": "delivered",
+      "createdAt": "2026-03-04T17:16:00Z",
+      "pickupAddress": "16 Thetsane Road",
+      "deliveryAddress": "30 Maseru CBD Drive, Maseru CBD",
+      "deliveryTime": "18:01",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-4",
+      "orderId": "order-4",
+      "userId": "customer-18",
+      "customerName": "Pule Teboho",
+      "vendorId": "seller-7",
+      "vendorName": "Leribe Flame Grill",
+      "driverId": "driver-3",
+      "driverName": "Mokete Kholo",
+      "items": [
+        {
+          "mealId": "dish-7",
+          "name": "Creamy Chicken Pasta",
+          "quantity": 3,
+          "price": 82
+        },
+        {
+          "mealId": "dish-5",
+          "name": "Spicy Wings Basket",
+          "quantity": 2,
+          "price": 74
+        }
+      ],
+      "subtotal": 394,
+      "discount": 78.8,
+      "deliveryFee": 12,
+      "originalTotal": 406,
+      "finalPrice": 327.2,
+      "status": "Delivered",
+      "createdAt": "2026-03-16T20:01:00Z",
+      "pickupAddress": "56 Butha-Buthe Road",
+      "deliveryAddress": "28 Maputsoe Drive, Maputsoe",
+      "deliveryTime": "20:46",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-5",
+      "orderId": "order-5",
+      "userId": "customer-16",
+      "customerName": "Keletso Maama",
+      "vendorId": "seller-9",
+      "vendorName": "Maseru Grill",
+      "driverId": "driver-6",
+      "driverName": "Pule Motseki",
+      "items": [
+        {
+          "mealId": "dish-21",
+          "name": "Garlic Prawn Rice",
+          "quantity": 3,
+          "price": 118
+        },
+        {
+          "mealId": "dish-3",
+          "name": "Beef Stew with Papa",
+          "quantity": 3,
+          "price": 92
+        }
+      ],
+      "subtotal": 630,
+      "discount": 31.5,
+      "deliveryFee": 12,
+      "originalTotal": 642,
+      "finalPrice": 610.5,
+      "status": "delivered",
+      "createdAt": "2026-04-13T10:54:00Z",
+      "pickupAddress": "72 Maputsoe Road",
+      "deliveryAddress": "26 Butha-Buthe Drive, Butha-Buthe",
+      "deliveryTime": "11:39",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-6",
+      "orderId": "order-6",
+      "userId": "customer-17",
+      "customerName": "Tshepo Thopa",
+      "vendorId": "seller-4",
+      "vendorName": "Maluti Kitchen",
+      "driverId": "driver-6",
+      "driverName": "Pule Motseki",
+      "items": [
+        {
+          "mealId": "dish-24",
+          "name": "Chocolate Malva Pudding",
+          "quantity": 3,
+          "price": 45
+        }
+      ],
+      "subtotal": 135,
+      "discount": 0.0,
+      "deliveryFee": 15,
+      "originalTotal": 150,
+      "finalPrice": 150.0,
+      "status": "Out for Delivery",
+      "createdAt": "2026-04-13T14:07:00Z",
+      "pickupAddress": "32 Berea Road",
+      "deliveryAddress": "27 Mafeteng Drive, Mafeteng",
+      "deliveryTime": "14:52",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-7",
+      "orderId": "order-7",
+      "userId": "customer-15",
+      "customerName": "Lesedi Mogotsi",
+      "vendorId": "seller-10",
+      "vendorName": "Senqu Street Kitchen",
+      "driverId": "driver-11",
+      "driverName": "Nono Nkhahle",
+      "items": [
+        {
+          "mealId": "dish-16",
+          "name": "Sotho Beef Sausages",
+          "quantity": 1,
+          "price": 72
+        }
+      ],
+      "subtotal": 72,
+      "discount": 3.6,
+      "deliveryFee": 15,
+      "originalTotal": 87,
+      "finalPrice": 83.4,
+      "status": "delivered",
+      "createdAt": "2026-04-15T14:45:00Z",
+      "pickupAddress": "80 Mafeteng Road",
+      "deliveryAddress": "25 Semonkong Drive, Semonkong",
+      "deliveryTime": "15:30",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-8",
+      "orderId": "order-8",
+      "userId": "customer-20",
+      "customerName": "Setumo Molapo",
+      "vendorId": "seller-4",
+      "vendorName": "Maluti Kitchen",
+      "driverId": "driver-10",
+      "driverName": "Mahlasela Monyake",
+      "items": [
+        {
+          "mealId": "dish-12",
+          "name": "Bean Bunny Chow",
+          "quantity": 1,
+          "price": 58
+        },
+        {
+          "mealId": "dish-18",
+          "name": "Spiced Pumpkin Soup",
+          "quantity": 2,
+          "price": 42
+        },
+        {
+          "mealId": "dish-2",
+          "name": "Grilled Chicken Combo",
+          "quantity": 3,
+          "price": 98
+        }
+      ],
+      "subtotal": 436,
+      "discount": 0.0,
+      "deliveryFee": 12,
+      "originalTotal": 448,
+      "finalPrice": 448.0,
+      "status": "delivered",
+      "createdAt": "2026-03-14T20:02:00Z",
+      "pickupAddress": "32 Berea Road",
+      "deliveryAddress": "30 Maseru CBD Drive, Maseru CBD",
+      "deliveryTime": "20:47",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-9",
+      "orderId": "order-9",
+      "userId": "customer-9",
+      "customerName": "Nthabiseng Makhetha",
+      "vendorId": "seller-2",
+      "vendorName": "Ahmed's Curry Corner",
+      "driverId": "driver-1",
+      "driverName": "Kabelo Dlamini",
+      "items": [
+        {
+          "mealId": "dish-17",
+          "name": "Coconut Chicken Curry",
+          "quantity": 1,
+          "price": 90
+        }
+      ],
+      "subtotal": 90,
+      "discount": 0.0,
+      "deliveryFee": 15,
+      "originalTotal": 105,
+      "finalPrice": 105.0,
+      "status": "delivered",
+      "createdAt": "2026-03-24T09:46:00Z",
+      "pickupAddress": "16 Thetsane Road",
+      "deliveryAddress": "19 Leribe Drive, Leribe",
+      "deliveryTime": "10:31",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-10",
+      "orderId": "order-10",
+      "userId": "customer-21",
+      "customerName": "Lerato Nthite",
+      "vendorId": "seller-5",
+      "vendorName": "Roma Cafe",
+      "driverId": "driver-12",
+      "driverName": "Mosito Mofoka",
+      "items": [
+        {
+          "mealId": "dish-1",
+          "name": "Maluti Trout Plate",
+          "quantity": 1,
+          "price": 120
+        },
+        {
+          "mealId": "dish-15",
+          "name": "Lemon Pepper Fish",
+          "quantity": 3,
+          "price": 110
+        },
+        {
+          "mealId": "dish-18",
+          "name": "Spiced Pumpkin Soup",
+          "quantity": 1,
+          "price": 42
+        }
+      ],
+      "subtotal": 492,
+      "discount": 24.6,
+      "deliveryFee": 12,
+      "originalTotal": 504,
+      "finalPrice": 479.4,
+      "status": "Preparing",
+      "createdAt": "2026-04-23T14:47:00Z",
+      "pickupAddress": "40 Maseru CBD Road",
+      "deliveryAddress": "31 Maseru West Drive, Maseru West",
+      "deliveryTime": "15:32",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-11",
+      "orderId": "order-11",
+      "userId": "customer-26",
+      "customerName": "Lefu Motaung",
+      "vendorId": "seller-9",
+      "vendorName": "Maseru Grill",
+      "driverId": "driver-11",
+      "driverName": "Nono Nkhahle",
+      "items": [
+        {
+          "mealId": "dish-1",
+          "name": "Maluti Trout Plate",
+          "quantity": 2,
+          "price": 120
+        },
+        {
+          "mealId": "dish-24",
+          "name": "Chocolate Malva Pudding",
+          "quantity": 3,
+          "price": 45
+        },
+        {
+          "mealId": "dish-15",
+          "name": "Lemon Pepper Fish",
+          "quantity": 2,
+          "price": 110
+        }
+      ],
+      "subtotal": 595,
+      "discount": 89.25,
+      "deliveryFee": 12,
+      "originalTotal": 607,
+      "finalPrice": 517.75,
+      "status": "Delivered",
+      "createdAt": "2026-04-28T18:13:00Z",
+      "pickupAddress": "72 Maputsoe Road",
+      "deliveryAddress": "36 Semonkong Drive, Semonkong",
+      "deliveryTime": "18:58",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-12",
+      "orderId": "order-12",
+      "userId": "customer-25",
+      "customerName": "Mapaseka Thamae",
+      "vendorId": "seller-5",
+      "vendorName": "Roma Cafe",
+      "driverId": "driver-10",
+      "driverName": "Mahlasela Monyake",
+      "items": [
+        {
+          "mealId": "dish-8",
+          "name": "Braai Combo Feast",
+          "quantity": 2,
+          "price": 210
+        }
+      ],
+      "subtotal": 420,
+      "discount": 63.0,
+      "deliveryFee": 12,
+      "originalTotal": 432,
+      "finalPrice": 369.0,
+      "status": "Cancelled",
+      "createdAt": "2026-05-07T18:23:00Z",
+      "pickupAddress": "40 Maseru CBD Road",
+      "deliveryAddress": "35 Thetsane Drive, Thetsane",
+      "deliveryTime": "19:08",
+      "paymentStatus": "refunded"
+    },
+    {
+      "id": "order-13",
+      "orderId": "order-13",
+      "userId": "customer-24",
+      "customerName": "Nokuthula Sechele",
+      "vendorId": "seller-9",
+      "vendorName": "Maseru Grill",
+      "driverId": "driver-4",
+      "driverName": "Lerato Ntoi",
+      "items": [
+        {
+          "mealId": "dish-14",
+          "name": "Feta & Roasted Veg Salad",
+          "quantity": 1,
+          "price": 72
+        },
+        {
+          "mealId": "dish-23",
+          "name": "Spicy Lentil Curry",
+          "quantity": 2,
+          "price": 60
+        },
+        {
+          "mealId": "dish-8",
+          "name": "Braai Combo Feast",
+          "quantity": 3,
+          "price": 210
+        }
+      ],
+      "subtotal": 822,
+      "discount": 0.0,
+      "deliveryFee": 12,
+      "originalTotal": 834,
+      "finalPrice": 834.0,
+      "status": "Out for Delivery",
+      "createdAt": "2026-03-07T20:02:00Z",
+      "pickupAddress": "72 Maputsoe Road",
+      "deliveryAddress": "34 Maseru West Drive, Maseru West",
+      "deliveryTime": "20:47",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-14",
+      "orderId": "order-14",
+      "userId": "customer-18",
+      "customerName": "Pule Teboho",
+      "vendorId": "seller-5",
+      "vendorName": "Roma Cafe",
+      "driverId": "driver-2",
+      "driverName": "Neo Khumalo",
+      "items": [
+        {
+          "mealId": "dish-5",
+          "name": "Spicy Wings Basket",
+          "quantity": 1,
+          "price": 74
+        },
+        {
+          "mealId": "dish-3",
+          "name": "Beef Stew with Papa",
+          "quantity": 1,
+          "price": 92
+        }
+      ],
+      "subtotal": 166,
+      "discount": 0.0,
+      "deliveryFee": 12,
+      "originalTotal": 178,
+      "finalPrice": 178.0,
+      "status": "delivered",
+      "createdAt": "2026-03-11T09:19:00Z",
+      "pickupAddress": "40 Maseru CBD Road",
+      "deliveryAddress": "28 Maputsoe Drive, Maputsoe",
+      "deliveryTime": "10:04",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-15",
+      "orderId": "order-15",
+      "userId": "customer-27",
+      "customerName": "Mahlebelela Nteo",
+      "vendorId": "seller-1",
+      "vendorName": "Nomsa's Heritage Kitchen",
+      "driverId": "driver-7",
+      "driverName": "Boitumelo Maleka",
+      "items": [
+        {
+          "mealId": "dish-11",
+          "name": "Curry Chicken Platter",
+          "quantity": 1,
+          "price": 88
+        },
+        {
+          "mealId": "dish-24",
+          "name": "Chocolate Malva Pudding",
+          "quantity": 3,
+          "price": 45
+        },
+        {
+          "mealId": "dish-17",
+          "name": "Coconut Chicken Curry",
+          "quantity": 2,
+          "price": 90
+        }
+      ],
+      "subtotal": 403,
+      "discount": 40.3,
+      "deliveryFee": 12,
+      "originalTotal": 415,
+      "finalPrice": 374.7,
+      "status": "delivered",
+      "createdAt": "2026-03-07T10:35:00Z",
+      "pickupAddress": "8 Maseru West Road",
+      "deliveryAddress": "37 Maseru CBD Drive, Maseru CBD",
+      "deliveryTime": "11:20",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-16",
+      "orderId": "order-16",
+      "userId": "customer-24",
+      "customerName": "Nokuthula Sechele",
+      "vendorId": "seller-11",
+      "vendorName": "Butha-Buthe Bakery",
+      "driverId": "driver-3",
+      "driverName": "Mokete Kholo",
+      "items": [
+        {
+          "mealId": "dish-20",
+          "name": "Honey Roast Pork",
+          "quantity": 2,
+          "price": 130
+        },
+        {
+          "mealId": "dish-9",
+          "name": "Vegetable Samp Bowl",
+          "quantity": 2,
+          "price": 68
+        }
+      ],
+      "subtotal": 396,
+      "discount": 0.0,
+      "deliveryFee": 12,
+      "originalTotal": 408,
+      "finalPrice": 408.0,
+      "status": "Out for Delivery",
+      "createdAt": "2026-03-09T11:15:00Z",
+      "pickupAddress": "88 Qacha's Nek Road",
+      "deliveryAddress": "34 Maseru West Drive, Maseru West",
+      "deliveryTime": "12:00",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-17",
+      "orderId": "order-17",
+      "userId": "customer-14",
+      "customerName": "Kopano Tsela",
+      "vendorId": "seller-2",
+      "vendorName": "Ahmed's Curry Corner",
+      "driverId": "driver-9",
+      "driverName": "Tumelo Semenya",
+      "items": [
+        {
+          "mealId": "dish-19",
+          "name": "Cheese & Chilli Toastie",
+          "quantity": 2,
+          "price": 44
+        },
+        {
+          "mealId": "dish-4",
+          "name": "Kota Special",
+          "quantity": 1,
+          "price": 58
+        },
+        {
+          "mealId": "dish-10",
+          "name": "Moroho Greens & Egg",
+          "quantity": 3,
+          "price": 48
+        }
+      ],
+      "subtotal": 290,
+      "discount": 0.0,
+      "deliveryFee": 12,
+      "originalTotal": 302,
+      "finalPrice": 302.0,
+      "status": "Delivered",
+      "createdAt": "2026-05-05T08:10:00Z",
+      "pickupAddress": "16 Thetsane Road",
+      "deliveryAddress": "24 Berea Drive, Berea",
+      "deliveryTime": "08:55",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-18",
+      "orderId": "order-18",
+      "userId": "customer-2",
+      "customerName": "Mpho Ralebese",
+      "vendorId": "seller-9",
+      "vendorName": "Maseru Grill",
+      "driverId": "driver-11",
+      "driverName": "Nono Nkhahle",
+      "items": [
+        {
+          "mealId": "dish-5",
+          "name": "Spicy Wings Basket",
+          "quantity": 1,
+          "price": 74
+        }
+      ],
+      "subtotal": 74,
+      "discount": 0.0,
+      "deliveryFee": 15,
+      "originalTotal": 89,
+      "finalPrice": 89.0,
+      "status": "delivered",
+      "createdAt": "2026-04-02T14:51:00Z",
+      "pickupAddress": "72 Maputsoe Road",
+      "deliveryAddress": "12 Thetsane Drive, Thetsane",
+      "deliveryTime": "15:36",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-19",
+      "orderId": "order-19",
+      "userId": "customer-4",
+      "customerName": "Lebohang Moletsane",
+      "vendorId": "seller-3",
+      "vendorName": "Lerato's Roma Table",
+      "driverId": "driver-7",
+      "driverName": "Boitumelo Maleka",
+      "items": [
+        {
+          "mealId": "dish-18",
+          "name": "Spiced Pumpkin Soup",
+          "quantity": 2,
+          "price": 42
+        },
+        {
+          "mealId": "dish-4",
+          "name": "Kota Special",
+          "quantity": 1,
+          "price": 58
+        },
+        {
+          "mealId": "dish-20",
+          "name": "Honey Roast Pork",
+          "quantity": 1,
+          "price": 130
+        }
+      ],
+      "subtotal": 272,
+      "discount": 27.2,
+      "deliveryFee": 12,
+      "originalTotal": 284,
+      "finalPrice": 256.8,
+      "status": "Preparing",
+      "createdAt": "2026-04-14T19:27:00Z",
+      "pickupAddress": "24 Roma Road",
+      "deliveryAddress": "14 Butha-Buthe Drive, Butha-Buthe",
+      "deliveryTime": "20:12",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-20",
+      "orderId": "order-20",
+      "userId": "customer-20",
+      "customerName": "Setumo Molapo",
+      "vendorId": "seller-6",
+      "vendorName": "Thaba Eats",
+      "driverId": "driver-8",
+      "driverName": "Thabo Lehlohonolo",
+      "items": [
+        {
+          "mealId": "dish-18",
+          "name": "Spiced Pumpkin Soup",
+          "quantity": 2,
+          "price": 42
+        },
+        {
+          "mealId": "dish-19",
+          "name": "Cheese & Chilli Toastie",
+          "quantity": 1,
+          "price": 44
+        }
+      ],
+      "subtotal": 128,
+      "discount": 25.6,
+      "deliveryFee": 15,
+      "originalTotal": 143,
+      "finalPrice": 117.4,
+      "status": "delivered",
+      "createdAt": "2026-03-03T16:02:00Z",
+      "pickupAddress": "48 Leribe Road",
+      "deliveryAddress": "30 Maseru CBD Drive, Maseru CBD",
+      "deliveryTime": "16:47",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-21",
+      "orderId": "order-21",
+      "userId": "customer-14",
+      "customerName": "Kopano Tsela",
+      "vendorId": "seller-5",
+      "vendorName": "Roma Cafe",
+      "driverId": "driver-8",
+      "driverName": "Thabo Lehlohonolo",
+      "items": [
+        {
+          "mealId": "dish-3",
+          "name": "Beef Stew with Papa",
+          "quantity": 3,
+          "price": 92
+        }
+      ],
+      "subtotal": 276,
+      "discount": 55.2,
+      "deliveryFee": 12,
+      "originalTotal": 288,
+      "finalPrice": 232.8,
+      "status": "delivered",
+      "createdAt": "2026-03-10T07:36:00Z",
+      "pickupAddress": "40 Maseru CBD Road",
+      "deliveryAddress": "24 Berea Drive, Berea",
+      "deliveryTime": "08:21",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-22",
+      "orderId": "order-22",
+      "userId": "customer-30",
+      "customerName": "Mabutho Letuka",
+      "vendorId": "seller-5",
+      "vendorName": "Roma Cafe",
+      "driverId": "driver-6",
+      "driverName": "Pule Motseki",
+      "items": [
+        {
+          "mealId": "dish-13",
+          "name": "Sweet Potato Chips",
+          "quantity": 1,
+          "price": 32
+        },
+        {
+          "mealId": "dish-5",
+          "name": "Spicy Wings Basket",
+          "quantity": 1,
+          "price": 74
+        }
+      ],
+      "subtotal": 106,
+      "discount": 21.2,
+      "deliveryFee": 15,
+      "originalTotal": 121,
+      "finalPrice": 99.8,
+      "status": "delivered",
+      "createdAt": "2026-03-21T14:56:00Z",
+      "pickupAddress": "40 Maseru CBD Road",
+      "deliveryAddress": "40 Semonkong Drive, Semonkong",
+      "deliveryTime": "15:41",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-23",
+      "orderId": "order-23",
+      "userId": "customer-24",
+      "customerName": "Nokuthula Sechele",
+      "vendorId": "seller-8",
+      "vendorName": "Mokhotlong Bites",
+      "driverId": "driver-1",
+      "driverName": "Kabelo Dlamini",
+      "items": [
+        {
+          "mealId": "dish-17",
+          "name": "Coconut Chicken Curry",
+          "quantity": 2,
+          "price": 90
+        },
+        {
+          "mealId": "dish-15",
+          "name": "Lemon Pepper Fish",
+          "quantity": 2,
+          "price": 110
+        }
+      ],
+      "subtotal": 400,
+      "discount": 0.0,
+      "deliveryFee": 12,
+      "originalTotal": 412,
+      "finalPrice": 412.0,
+      "status": "Preparing",
+      "createdAt": "2026-05-12T18:04:00Z",
+      "pickupAddress": "64 Mokhotlong Road",
+      "deliveryAddress": "34 Maseru West Drive, Maseru West",
+      "deliveryTime": "18:49",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-24",
+      "orderId": "order-24",
+      "userId": "customer-14",
+      "customerName": "Kopano Tsela",
+      "vendorId": "seller-8",
+      "vendorName": "Mokhotlong Bites",
+      "driverId": "driver-8",
+      "driverName": "Thabo Lehlohonolo",
+      "items": [
+        {
+          "mealId": "dish-3",
+          "name": "Beef Stew with Papa",
+          "quantity": 2,
+          "price": 92
+        },
+        {
+          "mealId": "dish-17",
+          "name": "Coconut Chicken Curry",
+          "quantity": 1,
+          "price": 90
+        }
+      ],
+      "subtotal": 274,
+      "discount": 54.8,
+      "deliveryFee": 12,
+      "originalTotal": 286,
+      "finalPrice": 231.2,
+      "status": "Pending",
+      "createdAt": "2026-05-30T08:09:00Z",
+      "pickupAddress": "64 Mokhotlong Road",
+      "deliveryAddress": "24 Berea Drive, Berea",
+      "deliveryTime": "08:54",
+      "paymentStatus": "paid"
+    },
+    {
+      "id": "order-25",
+      "orderId": "order-25",
+      "userId": "customer-21",
+      "customerName": "Lerato Nthite",
+      "vendorId": "seller-12",
+      "vendorName": "Qacha's Peak Deli",
+      "driverId": "driver-3",
+      "driverName": "Mokete Kholo",
+      "items": [
+        {
+          "mealId": "dish-15",
+          "name": "Lemon Pepper Fish",
+          "quantity": 2,
+          "price": 110
+        },
+        {
+          "mealId": "dish-7",
+          "name": "Creamy Chicken Pasta",
+          "quantity": 2,
+          "price": 82
+        }
+      ],
+      "subtotal": 384,
+      "discount": 38.4,
+      "deliveryFee": 12,
+      "originalTotal": 396,
+      "finalPrice": 357.6,
+      "status": "Out for Delivery",
+      "createdAt": "2026-04-08T11:29:00Z",
+      "pickupAddress": "96 Semonkong Road",
+      "deliveryAddress": "31 Maseru West Drive, Maseru West",
+      "deliveryTime": "12:14",
+      "paymentStatus": "paid"
+    }
+  ],
+  "dailySpecials": [
+    {
+      "id": "special-1",
+      "title": "Monday Moroho Start",
+      "description": "Basotho breakfast made brighter with 20% off the Basotho Breakfast Plate.",
+      "meal": "dish-6",
+      "mealId": "dish-6",
+      "kitchenId": "seller-3",
+      "kitchenName": "Lerato's Roma Table",
+      "discount": 20,
+      "activeDays": [
+        "Monday"
+      ],
+      "startDate": "2026-06-01T07:00:00Z",
+      "endDate": "2026-12-31T11:00:00Z",
+      "startTime": "07:00",
+      "endTime": "11:00",
+      "image": "https://images.pexels.com/photos/101533/pexels-photo-101533.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "rating": 4.7,
+      "specialScore": 94,
+      "createdAt": "2026-06-01T07:00:00Z"
+    },
+    {
+      "id": "special-2",
+      "title": "Friday Feast",
+      "description": "15% off the Braai Combo Feast every Friday night.",
+      "meal": "dish-8",
+      "mealId": "dish-8",
+      "kitchenId": "seller-1",
+      "kitchenName": "Nomsa's Heritage Kitchen",
+      "discount": 15,
+      "activeDays": [
+        "Friday"
+      ],
+      "startDate": "2026-06-01T17:00:00Z",
+      "endDate": "2026-12-31T21:00:00Z",
+      "startTime": "17:00",
+      "endTime": "21:00",
+      "image": "https://images.pexels.com/photos/533325/pexels-photo-533325.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "rating": 4.8,
+      "specialScore": 97,
+      "createdAt": "2026-06-01T17:00:00Z"
+    },
+    {
+      "id": "special-3",
+      "title": "Weekend Breakfast",
+      "description": "25% off the Basotho Breakfast Plate on Saturday and Sunday.",
+      "meal": "dish-6",
+      "mealId": "dish-6",
+      "kitchenId": "seller-3",
+      "kitchenName": "Lerato's Roma Table",
+      "discount": 25,
+      "activeDays": [
+        "Saturday",
+        "Sunday"
+      ],
+      "startDate": "2026-06-01T07:00:00Z",
+      "endDate": "2026-12-31T11:00:00Z",
+      "startTime": "07:00",
+      "endTime": "12:00",
+      "image": "https://images.pexels.com/photos/101533/pexels-photo-101533.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "rating": 4.7,
+      "specialScore": 92,
+      "createdAt": "2026-06-01T07:00:00Z"
+    },
+    {
+      "id": "special-4",
+      "title": "Midweek Curry Deal",
+      "description": "10% off Curry Chicken Platter every Wednesday.",
+      "meal": "dish-11",
+      "mealId": "dish-11",
+      "kitchenId": "seller-2",
+      "kitchenName": "Ahmed's Curry Corner",
+      "discount": 10,
+      "activeDays": [
+        "Wednesday"
+      ],
+      "startDate": "2026-06-01T10:00:00Z",
+      "endDate": "2026-12-31T21:00:00Z",
+      "startTime": "10:00",
+      "endTime": "21:00",
+      "image": "https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "rating": 4.6,
+      "specialScore": 88,
+      "createdAt": "2026-06-01T10:00:00Z"
+    },
+    {
+      "id": "special-5",
+      "title": "Saturday Seafood Saver",
+      "description": "12% off Lemon Pepper Fish at Maseru Grill on weekends.",
+      "meal": "dish-15",
+      "mealId": "dish-15",
+      "kitchenId": "seller-9",
+      "kitchenName": "Maseru Grill",
+      "discount": 12,
+      "activeDays": [
+        "Saturday",
+        "Sunday"
+      ],
+      "startDate": "2026-06-01T12:00:00Z",
+      "endDate": "2026-12-31T21:00:00Z",
+      "startTime": "12:00",
+      "endTime": "21:00",
+      "image": "https://images.pexels.com/photos/11115801/pexels-photo-11115801.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "rating": 4.7,
+      "specialScore": 90,
+      "createdAt": "2026-06-01T12:00:00Z"
+    },
+    {
+      "id": "special-6",
+      "title": "Thursday Kota Celebration",
+      "description": "20% off Kota Special for Thursday lunch.",
+      "meal": "dish-4",
+      "mealId": "dish-4",
+      "kitchenId": "seller-6",
+      "kitchenName": "Thaba Eats",
+      "discount": 20,
+      "activeDays": [
+        "Thursday"
+      ],
+      "startDate": "2026-06-01T11:00:00Z",
+      "endDate": "2026-12-31T14:00:00Z",
+      "startTime": "11:00",
+      "endTime": "14:00",
+      "image": "https://images.pexels.com/photos/1633578/pexels-photo-1633578.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "rating": 4.4,
+      "specialScore": 84,
+      "createdAt": "2026-06-01T11:00:00Z"
+    },
+    {
+      "id": "special-7",
+      "title": "Wednesday Wellness Salad",
+      "description": "15% off Feta & Roasted Veg Salad midweek.",
+      "meal": "dish-14",
+      "mealId": "dish-14",
+      "kitchenId": "seller-12",
+      "kitchenName": "Qacha's Peak Deli",
+      "discount": 15,
+      "activeDays": [
+        "Wednesday"
+      ],
+      "startDate": "2026-06-01T10:00:00Z",
+      "endDate": "2026-12-31T18:00:00Z",
+      "startTime": "10:00",
+      "endTime": "18:00",
+      "image": "https://images.pexels.com/photos/1211887/pexels-photo-1211887.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "rating": 4.6,
+      "specialScore": 85,
+      "createdAt": "2026-06-01T10:00:00Z"
+    },
+    {
+      "id": "special-8",
+      "title": "Saturday Rooster Roast",
+      "description": "18% off Grilled Chicken Combo on Saturday dinners.",
+      "meal": "dish-2",
+      "mealId": "dish-2",
+      "kitchenId": "seller-7",
+      "kitchenName": "Leribe Flame Grill",
+      "discount": 18,
+      "activeDays": [
+        "Saturday"
+      ],
+      "startDate": "2026-06-01T17:00:00Z",
+      "endDate": "2026-12-31T21:00:00Z",
+      "startTime": "17:00",
+      "endTime": "21:00",
+      "image": "https://images.pexels.com/photos/2673353/pexels-photo-2673353.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "rating": 4.7,
+      "specialScore": 93,
+      "createdAt": "2026-06-01T17:00:00Z"
+    },
+    {
+      "id": "special-9",
+      "title": "Sunday Roast Value",
+      "description": "10% off Honey Roast Pork on Sunday evenings.",
+      "meal": "dish-20",
+      "mealId": "dish-20",
+      "kitchenId": "seller-10",
+      "kitchenName": "Senqu Street Kitchen",
+      "discount": 10,
+      "activeDays": [
+        "Sunday"
+      ],
+      "startDate": "2026-06-01T16:00:00Z",
+      "endDate": "2026-12-31T21:00:00Z",
+      "startTime": "16:00",
+      "endTime": "21:00",
+      "image": "https://images.pexels.com/photos/2233729/pexels-photo-2233729.jpeg?auto=compress&cs=tinysrgb&w=800",
+      "rating": 4.5,
+      "specialScore": 86,
+      "createdAt": "2026-06-01T16:00:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notification-25",
+      "userId": "customer-21",
+      "title": "Order update",
+      "message": "Your order order-25 is now in transit.",
+      "type": "delivery",
+      "read": false,
+      "createdAt": "2026-04-08T11:49:00Z"
+    }
+  ],
+  "ratings": [
+    {
+      "id": "rating-1",
+      "mealId": "dish-12",
+      "kitchenId": "seller-2",
+      "userId": "customer-20",
+      "rating": 4,
+      "createdAt": "2026-03-09T17:16:00Z"
+    },
+    {
+      "id": "rating-2",
+      "mealId": "dish-16",
+      "kitchenId": "seller-10",
+      "userId": "customer-15",
+      "rating": 3,
+      "createdAt": "2026-04-18T14:45:00Z"
+    },
+    {
+      "id": "rating-3",
+      "mealId": "dish-12",
+      "kitchenId": "seller-4",
+      "userId": "customer-20",
+      "rating": 4,
+      "createdAt": "2026-03-24T20:02:00Z"
+    },
+    {
+      "id": "rating-4",
+      "mealId": "dish-18",
+      "kitchenId": "seller-4",
+      "userId": "customer-20",
+      "rating": 5,
+      "createdAt": "2026-03-28T20:02:00Z"
+    },
+    {
+      "id": "rating-5",
+      "mealId": "dish-2",
+      "kitchenId": "seller-4",
+      "userId": "customer-20",
+      "rating": 5,
+      "createdAt": "2026-03-16T20:02:00Z"
+    },
+    {
+      "id": "rating-6",
+      "mealId": "dish-5",
+      "kitchenId": "seller-5",
+      "userId": "customer-18",
+      "rating": 5,
+      "createdAt": "2026-03-22T09:19:00Z"
+    },
+    {
+      "id": "rating-7",
+      "mealId": "dish-24",
+      "kitchenId": "seller-1",
+      "userId": "customer-27",
+      "rating": 5,
+      "createdAt": "2026-03-14T10:35:00Z"
+    },
+    {
+      "id": "rating-8",
+      "mealId": "dish-17",
+      "kitchenId": "seller-1",
+      "userId": "customer-27",
+      "rating": 3,
+      "createdAt": "2026-03-16T10:35:00Z"
+    },
+    {
+      "id": "rating-9",
+      "mealId": "dish-19",
+      "kitchenId": "seller-2",
+      "userId": "customer-14",
+      "rating": 3,
+      "createdAt": "2026-05-13T08:10:00Z"
+    },
+    {
+      "id": "rating-10",
+      "mealId": "dish-10",
+      "kitchenId": "seller-2",
+      "userId": "customer-14",
+      "rating": 5,
+      "createdAt": "2026-05-06T08:10:00Z"
+    },
+    {
+      "id": "rating-11",
+      "mealId": "dish-18",
+      "kitchenId": "seller-6",
+      "userId": "customer-20",
+      "rating": 5,
+      "createdAt": "2026-03-06T16:02:00Z"
+    },
+    {
+      "id": "rating-12",
+      "mealId": "dish-19",
+      "kitchenId": "seller-6",
+      "userId": "customer-20",
+      "rating": 4,
+      "createdAt": "2026-03-04T16:02:00Z"
+    },
+    {
+      "id": "rating-extra-13",
+      "mealId": "dish-10",
+      "kitchenId": "seller-5",
+      "userId": "customer-14",
+      "rating": 2,
+      "createdAt": "2026-05-17T08:10:00Z"
+    },
+    {
+      "id": "rating-extra-14",
+      "mealId": "dish-8",
+      "kitchenId": "seller-4",
+      "userId": "customer-24",
+      "rating": 5,
+      "createdAt": "2026-03-11T20:02:00Z"
+    },
+    {
+      "id": "rating-extra-15",
+      "mealId": "dish-24",
+      "kitchenId": "seller-12",
+      "userId": "customer-17",
+      "rating": 5,
+      "createdAt": "2026-04-16T14:07:00Z"
+    },
+    {
+      "id": "rating-extra-16",
+      "mealId": "dish-7",
+      "kitchenId": "seller-4",
+      "userId": "customer-18",
+      "rating": 3,
+      "createdAt": "2026-03-19T20:01:00Z"
+    },
+    {
+      "id": "rating-extra-17",
+      "mealId": "dish-4",
+      "kitchenId": "seller-2",
+      "userId": "customer-14",
+      "rating": 3,
+      "createdAt": "2026-05-09T08:10:00Z"
+    },
+    {
+      "id": "rating-extra-18",
+      "mealId": "dish-4",
+      "kitchenId": "seller-2",
+      "userId": "customer-14",
+      "rating": 5,
+      "createdAt": "2026-05-07T08:10:00Z"
+    },
+    {
+      "id": "rating-extra-19",
+      "mealId": "dish-17",
+      "kitchenId": "seller-9",
+      "userId": "customer-24",
+      "rating": 5,
+      "createdAt": "2026-05-19T18:04:00Z"
+    },
+    {
+      "id": "rating-extra-20",
+      "mealId": "dish-15",
+      "kitchenId": "seller-8",
+      "userId": "customer-21",
+      "rating": 5,
+      "createdAt": "2026-04-09T11:29:00Z"
+    },
+    {
+      "id": "rating-extra-21",
+      "mealId": "dish-2",
+      "kitchenId": "seller-1",
+      "userId": "customer-20",
+      "rating": 4,
+      "createdAt": "2026-03-22T20:02:00Z"
+    },
+    {
+      "id": "rating-extra-22",
+      "mealId": "dish-16",
+      "kitchenId": "seller-8",
+      "userId": "customer-15",
+      "rating": 5,
+      "createdAt": "2026-04-18T14:45:00Z"
+    },
+    {
+      "id": "rating-extra-23",
+      "mealId": "dish-18",
+      "kitchenId": "seller-9",
+      "userId": "customer-20",
+      "rating": 5,
+      "createdAt": "2026-03-25T20:02:00Z"
+    },
+    {
+      "id": "rating-extra-24",
+      "mealId": "dish-24",
+      "kitchenId": "seller-12",
+      "userId": "customer-17",
+      "rating": 5,
+      "createdAt": "2026-04-27T14:07:00Z"
+    },
+    {
+      "id": "rating-extra-25",
+      "mealId": "dish-24",
+      "kitchenId": "seller-12",
+      "userId": "customer-27",
+      "rating": 5,
+      "createdAt": "2026-03-18T10:35:00Z"
+    },
+    {
+      "id": "rating-extra-26",
+      "mealId": "dish-13",
+      "kitchenId": "seller-7",
+      "userId": "customer-20",
+      "rating": 5,
+      "createdAt": "2026-03-10T09:31:00Z"
+    },
+    {
+      "id": "rating-extra-27",
+      "mealId": "dish-17",
+      "kitchenId": "seller-9",
+      "userId": "customer-27",
+      "rating": 5,
+      "createdAt": "2026-03-21T10:35:00Z"
+    },
+    {
+      "id": "rating-extra-28",
+      "mealId": "dish-14",
+      "kitchenId": "seller-7",
+      "userId": "customer-20",
+      "rating": 5,
+      "createdAt": "2026-03-06T09:31:00Z"
+    },
+    {
+      "id": "rating-extra-29",
+      "mealId": "dish-15",
+      "kitchenId": "seller-8",
+      "userId": "customer-21",
+      "rating": 5,
+      "createdAt": "2026-04-18T11:29:00Z"
+    },
+    {
+      "id": "rating-extra-30",
+      "mealId": "dish-3",
+      "kitchenId": "seller-2",
+      "userId": "customer-16",
+      "rating": 5,
+      "createdAt": "2026-04-18T10:54:00Z"
+    },
+    {
+      "id": "rating-extra-31",
+      "mealId": "dish-5",
+      "kitchenId": "seller-3",
+      "userId": "customer-30",
+      "rating": 5,
+      "createdAt": "2026-03-26T14:56:00Z"
+    },
+    {
+      "id": "rating-extra-32",
+      "mealId": "dish-3",
+      "kitchenId": "seller-2",
+      "userId": "customer-14",
+      "rating": 4,
+      "createdAt": "2026-03-16T07:36:00Z"
+    },
+    {
+      "id": "rating-extra-33",
+      "mealId": "dish-17",
+      "kitchenId": "seller-9",
+      "userId": "customer-24",
+      "rating": 4,
+      "createdAt": "2026-05-25T18:04:00Z"
+    },
+    {
+      "id": "rating-extra-34",
+      "mealId": "dish-8",
+      "kitchenId": "seller-4",
+      "userId": "customer-25",
+      "rating": 5,
+      "createdAt": "2026-05-16T18:23:00Z"
+    },
+    {
+      "id": "rating-extra-35",
+      "mealId": "dish-24",
+      "kitchenId": "seller-12",
+      "userId": "customer-26",
+      "rating": 5,
+      "createdAt": "2026-04-29T18:13:00Z"
+    },
+    {
+      "id": "rating-extra-36",
+      "mealId": "dish-15",
+      "kitchenId": "seller-8",
+      "userId": "customer-21",
+      "rating": 5,
+      "createdAt": "2026-04-29T14:47:00Z"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "customer-1",
+      "userId": "customer-1",
+      "plates": 153,
+      "tier": "gold",
+      "updatedAt": "2026-05-20T00:00:00Z"
+    },
+    {
+      "id": "customer-2",
+      "userId": "customer-2",
+      "plates": 41,
+      "tier": "silver",
+      "updatedAt": "2026-05-28T00:00:00Z"
+    },
+    {
+      "id": "customer-3",
+      "userId": "customer-3",
+      "plates": 194,
+      "tier": "silver",
+      "updatedAt": "2026-05-28T00:00:00Z"
+    },
+    {
+      "id": "customer-4",
+      "userId": "customer-4",
+      "plates": 81,
+      "tier": "silver",
+      "updatedAt": "2026-05-23T00:00:00Z"
+    },
+    {
+      "id": "customer-5",
+      "userId": "customer-5",
+      "plates": 166,
+      "tier": "starter",
+      "updatedAt": "2026-06-01T00:00:00Z"
+    },
+    {
+      "id": "customer-6",
+      "userId": "customer-6",
+      "plates": 186,
+      "tier": "silver",
+      "updatedAt": "2026-05-22T00:00:00Z"
+    },
+    {
+      "id": "customer-7",
+      "userId": "customer-7",
+      "plates": 84,
+      "tier": "gold",
+      "updatedAt": "2026-05-25T00:00:00Z"
+    },
+    {
+      "id": "customer-8",
+      "userId": "customer-8",
+      "plates": 139,
+      "tier": "starter",
+      "updatedAt": "2026-05-28T00:00:00Z"
+    },
+    {
+      "id": "customer-9",
+      "userId": "customer-9",
+      "plates": 129,
+      "tier": "starter",
+      "updatedAt": "2026-05-25T00:00:00Z"
+    },
+    {
+      "id": "customer-10",
+      "userId": "customer-10",
+      "plates": 182,
+      "tier": "silver",
+      "updatedAt": "2026-05-20T00:00:00Z"
+    },
+    {
+      "id": "customer-11",
+      "userId": "customer-11",
+      "plates": 85,
+      "tier": "gold",
+      "updatedAt": "2026-05-23T00:00:00Z"
+    },
+    {
+      "id": "customer-12",
+      "userId": "customer-12",
+      "plates": 92,
+      "tier": "silver",
+      "updatedAt": "2026-05-31T00:00:00Z"
+    },
+    {
+      "id": "customer-13",
+      "userId": "customer-13",
+      "plates": 61,
+      "tier": "gold",
+      "updatedAt": "2026-05-30T00:00:00Z"
+    },
+    {
+      "id": "customer-14",
+      "userId": "customer-14",
+      "plates": 17,
+      "tier": "silver",
+      "updatedAt": "2026-05-21T00:00:00Z"
+    },
+    {
+      "id": "customer-15",
+      "userId": "customer-15",
+      "plates": 74,
+      "tier": "silver",
+      "updatedAt": "2026-05-18T00:00:00Z"
+    },
+    {
+      "id": "customer-16",
+      "userId": "customer-16",
+      "plates": 194,
+      "tier": "starter",
+      "updatedAt": "2026-05-24T00:00:00Z"
+    },
+    {
+      "id": "customer-17",
+      "userId": "customer-17",
+      "plates": 62,
+      "tier": "gold",
+      "updatedAt": "2026-05-25T00:00:00Z"
+    },
+    {
+      "id": "customer-18",
+      "userId": "customer-18",
+      "plates": 163,
+      "tier": "silver",
+      "updatedAt": "2026-05-26T00:00:00Z"
+    },
+    {
+      "id": "customer-19",
+      "userId": "customer-19",
+      "plates": 165,
+      "tier": "gold",
+      "updatedAt": "2026-05-27T00:00:00Z"
+    },
+    {
+      "id": "customer-20",
+      "userId": "customer-20",
+      "plates": 119,
+      "tier": "starter",
+      "updatedAt": "2026-05-23T00:00:00Z"
+    }
+  ],
+  "favorites": [
+    {
+      "id": "customer-20_dish-13",
+      "userId": "customer-20",
+      "mealId": "dish-14",
+      "createdAt": "2026-02-17T09:31:00Z"
+    },
+    {
+      "id": "customer-21_dish-1",
+      "userId": "customer-21",
+      "mealId": "dish-1",
+      "createdAt": "2026-04-24T08:38:00Z"
+    },
+    {
+      "id": "customer-16_dish-3",
+      "userId": "customer-16",
+      "mealId": "dish-21",
+      "createdAt": "2026-03-14T10:54:00Z"
+    },
+    {
+      "id": "customer-17_dish-24",
+      "userId": "customer-17",
+      "mealId": "dish-24",
+      "createdAt": "2026-03-30T14:07:00Z"
+    },
+    {
+      "id": "customer-15_dish-16",
+      "userId": "customer-15",
+      "mealId": "dish-16",
+      "createdAt": "2026-03-26T14:45:00Z"
+    },
+    {
+      "id": "customer-20_dish-18",
+      "userId": "customer-20",
+      "mealId": "dish-18",
+      "createdAt": "2026-02-19T20:02:00Z"
+    },
+    {
+      "id": "customer-21_dish-15",
+      "userId": "customer-21",
+      "mealId": "dish-15",
+      "createdAt": "2026-04-04T14:47:00Z"
+    },
+    {
+      "id": "customer-24_dish-8",
+      "userId": "customer-24",
+      "mealId": "dish-8",
+      "createdAt": "2026-03-01T20:02:00Z"
+    },
+    {
+      "id": "customer-18_dish-5",
+      "userId": "customer-18",
+      "mealId": "dish-3",
+      "createdAt": "2026-02-19T09:19:00Z"
+    },
+    {
+      "id": "customer-2_dish-5",
+      "userId": "customer-2",
+      "mealId": "dish-5",
+      "createdAt": "2026-03-03T14:51:00Z"
+    },
+    {
+      "id": "customer-14_dish-3",
+      "userId": "customer-14",
+      "mealId": "dish-3",
+      "createdAt": "2026-02-14T07:36:00Z"
+    },
+    {
+      "id": "customer-14_dish-3",
+      "userId": "customer-14",
+      "mealId": "dish-3",
+      "createdAt": "2026-05-04T08:09:00Z"
+    }
+  ],
+  "deliveryTracking": [
+    {
+      "id": "order-1",
+      "orderId": "order-1",
+      "userId": "customer-20",
+      "driverId": "driver-11",
+      "status": "in_transit",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-03-05T09:31:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-03-05T09:41:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-03-05T09:56:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-03-05T10:11:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-03-05T10:26:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-03-05T10:41:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": false,
+          "timestamp": null
+        }
+      ],
+      "updatedAt": "2026-03-05T11:01:00Z"
+    },
+    {
+      "id": "order-2",
+      "orderId": "order-2",
+      "userId": "customer-21",
+      "driverId": "driver-4",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-05-08T08:38:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-05-08T08:48:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-05-08T09:03:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-05-08T09:18:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-05-08T09:33:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-05-08T09:48:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-05-08T10:03:00Z"
+        }
+      ],
+      "updatedAt": "2026-05-08T10:08:00Z"
+    },
+    {
+      "id": "order-3",
+      "orderId": "order-3",
+      "userId": "customer-20",
+      "driverId": "driver-1",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-03-04T17:16:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-03-04T17:26:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-03-04T17:41:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-03-04T17:56:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-03-04T18:11:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-03-04T18:26:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-03-04T18:41:00Z"
+        }
+      ],
+      "updatedAt": "2026-03-04T18:46:00Z"
+    },
+    {
+      "id": "order-4",
+      "orderId": "order-4",
+      "userId": "customer-18",
+      "driverId": "driver-3",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-03-16T20:01:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-03-16T20:11:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-03-16T20:26:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-03-16T20:41:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-03-16T20:56:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-03-16T21:11:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-03-16T21:26:00Z"
+        }
+      ],
+      "updatedAt": "2026-03-16T21:31:00Z"
+    },
+    {
+      "id": "order-5",
+      "orderId": "order-5",
+      "userId": "customer-16",
+      "driverId": "driver-6",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-04-13T10:54:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-04-13T11:04:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-04-13T11:19:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-04-13T11:34:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-04-13T11:49:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-04-13T12:04:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-04-13T12:19:00Z"
+        }
+      ],
+      "updatedAt": "2026-04-13T12:24:00Z"
+    },
+    {
+      "id": "order-6",
+      "orderId": "order-6",
+      "userId": "customer-17",
+      "driverId": "driver-6",
+      "status": "in_transit",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-04-13T14:07:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-04-13T14:17:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-04-13T14:32:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-04-13T14:47:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-04-13T15:02:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-04-13T15:17:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": false,
+          "timestamp": null
+        }
+      ],
+      "updatedAt": "2026-04-13T15:37:00Z"
+    },
+    {
+      "id": "order-7",
+      "orderId": "order-7",
+      "userId": "customer-15",
+      "driverId": "driver-11",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-04-15T14:45:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-04-15T14:55:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-04-15T15:10:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-04-15T15:25:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-04-15T15:40:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-04-15T15:55:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-04-15T16:10:00Z"
+        }
+      ],
+      "updatedAt": "2026-04-15T16:15:00Z"
+    },
+    {
+      "id": "order-8",
+      "orderId": "order-8",
+      "userId": "customer-20",
+      "driverId": "driver-10",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-03-14T20:02:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-03-14T20:12:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-03-14T20:27:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-03-14T20:42:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-03-14T20:57:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-03-14T21:12:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-03-14T21:27:00Z"
+        }
+      ],
+      "updatedAt": "2026-03-14T21:32:00Z"
+    },
+    {
+      "id": "order-9",
+      "orderId": "order-9",
+      "userId": "customer-9",
+      "driverId": "driver-1",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-03-24T09:46:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-03-24T09:56:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-03-24T10:11:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-03-24T10:26:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-03-24T10:41:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-03-24T10:56:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-03-24T11:11:00Z"
+        }
+      ],
+      "updatedAt": "2026-03-24T11:16:00Z"
+    },
+    {
+      "id": "order-10",
+      "orderId": "order-10",
+      "userId": "customer-21",
+      "driverId": "driver-12",
+      "status": "preparing",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-04-23T14:47:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-04-23T14:57:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-04-23T15:12:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Picked Up",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "On The Way",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Delivered",
+          "completed": false,
+          "timestamp": null
+        }
+      ],
+      "updatedAt": "2026-04-23T16:17:00Z"
+    },
+    {
+      "id": "order-11",
+      "orderId": "order-11",
+      "userId": "customer-26",
+      "driverId": "driver-11",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-04-28T18:13:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-04-28T18:23:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-04-28T18:38:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-04-28T18:53:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-04-28T19:08:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-04-28T19:23:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-04-28T19:38:00Z"
+        }
+      ],
+      "updatedAt": "2026-04-28T19:43:00Z"
+    },
+    {
+      "id": "order-12",
+      "orderId": "order-12",
+      "userId": "customer-25",
+      "driverId": "driver-10",
+      "status": "cancelled",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-05-07T18:23:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Preparing",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Picked Up",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "On The Way",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Delivered",
+          "completed": false,
+          "timestamp": null
+        }
+      ],
+      "updatedAt": "2026-05-07T19:53:00Z"
+    },
+    {
+      "id": "order-13",
+      "orderId": "order-13",
+      "userId": "customer-24",
+      "driverId": "driver-4",
+      "status": "in_transit",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-03-07T20:02:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-03-07T20:12:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-03-07T20:27:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-03-07T20:42:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-03-07T20:57:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-03-07T21:12:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": false,
+          "timestamp": null
+        }
+      ],
+      "updatedAt": "2026-03-07T21:32:00Z"
+    },
+    {
+      "id": "order-14",
+      "orderId": "order-14",
+      "userId": "customer-18",
+      "driverId": "driver-2",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-03-11T09:19:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-03-11T09:29:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-03-11T09:44:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-03-11T09:59:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-03-11T10:14:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-03-11T10:29:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-03-11T10:44:00Z"
+        }
+      ],
+      "updatedAt": "2026-03-11T10:49:00Z"
+    },
+    {
+      "id": "order-15",
+      "orderId": "order-15",
+      "userId": "customer-27",
+      "driverId": "driver-7",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-03-07T10:35:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-03-07T10:45:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-03-07T11:00:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-03-07T11:15:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-03-07T11:30:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-03-07T11:45:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-03-07T12:00:00Z"
+        }
+      ],
+      "updatedAt": "2026-03-07T12:05:00Z"
+    },
+    {
+      "id": "order-16",
+      "orderId": "order-16",
+      "userId": "customer-24",
+      "driverId": "driver-3",
+      "status": "in_transit",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-03-09T11:15:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-03-09T11:25:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-03-09T11:40:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-03-09T11:55:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-03-09T12:10:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-03-09T12:25:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": false,
+          "timestamp": null
+        }
+      ],
+      "updatedAt": "2026-03-09T12:45:00Z"
+    },
+    {
+      "id": "order-17",
+      "orderId": "order-17",
+      "userId": "customer-14",
+      "driverId": "driver-9",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-05-05T08:10:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-05-05T08:20:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-05-05T08:35:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-05-05T08:50:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-05-05T09:05:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-05-05T09:20:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-05-05T09:35:00Z"
+        }
+      ],
+      "updatedAt": "2026-05-05T09:40:00Z"
+    },
+    {
+      "id": "order-18",
+      "orderId": "order-18",
+      "userId": "customer-2",
+      "driverId": "driver-11",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-04-02T14:51:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-04-02T15:01:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-04-02T15:16:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-04-02T15:31:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-04-02T15:46:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-04-02T16:01:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-04-02T16:16:00Z"
+        }
+      ],
+      "updatedAt": "2026-04-02T16:21:00Z"
+    },
+    {
+      "id": "order-19",
+      "orderId": "order-19",
+      "userId": "customer-4",
+      "driverId": "driver-7",
+      "status": "preparing",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-04-14T19:27:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-04-14T19:37:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-04-14T19:52:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Picked Up",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "On The Way",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Delivered",
+          "completed": false,
+          "timestamp": null
+        }
+      ],
+      "updatedAt": "2026-04-14T20:57:00Z"
+    },
+    {
+      "id": "order-20",
+      "orderId": "order-20",
+      "userId": "customer-20",
+      "driverId": "driver-8",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-03-03T16:02:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-03-03T16:12:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-03-03T16:27:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-03-03T16:42:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-03-03T16:57:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-03-03T17:12:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-03-03T17:27:00Z"
+        }
+      ],
+      "updatedAt": "2026-03-03T17:32:00Z"
+    },
+    {
+      "id": "order-21",
+      "orderId": "order-21",
+      "userId": "customer-14",
+      "driverId": "driver-8",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-03-10T07:36:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-03-10T07:46:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-03-10T08:01:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-03-10T08:16:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-03-10T08:31:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-03-10T08:46:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-03-10T09:01:00Z"
+        }
+      ],
+      "updatedAt": "2026-03-10T09:06:00Z"
+    },
+    {
+      "id": "order-22",
+      "orderId": "order-22",
+      "userId": "customer-30",
+      "driverId": "driver-6",
+      "status": "delivered",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-03-21T14:56:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-03-21T15:06:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-03-21T15:21:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-03-21T15:36:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-03-21T15:51:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-03-21T16:06:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": true,
+          "timestamp": "2026-03-21T16:21:00Z"
+        }
+      ],
+      "updatedAt": "2026-03-21T16:26:00Z"
+    },
+    {
+      "id": "order-23",
+      "orderId": "order-23",
+      "userId": "customer-24",
+      "driverId": "driver-1",
+      "status": "preparing",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-05-12T18:04:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-05-12T18:14:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-05-12T18:29:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Picked Up",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "On The Way",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Delivered",
+          "completed": false,
+          "timestamp": null
+        }
+      ],
+      "updatedAt": "2026-05-12T19:34:00Z"
+    },
+    {
+      "id": "order-24",
+      "orderId": "order-24",
+      "userId": "customer-14",
+      "driverId": "driver-8",
+      "status": "pending",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-05-30T08:09:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Preparing",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Picked Up",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "On The Way",
+          "completed": false,
+          "timestamp": null
+        },
+        {
+          "label": "Delivered",
+          "completed": false,
+          "timestamp": null
+        }
+      ],
+      "updatedAt": "2026-05-30T09:39:00Z"
+    },
+    {
+      "id": "order-25",
+      "orderId": "order-25",
+      "userId": "customer-21",
+      "driverId": "driver-3",
+      "status": "in_transit",
+      "steps": [
+        {
+          "label": "Order Received",
+          "completed": true,
+          "timestamp": "2026-04-08T11:29:00Z"
+        },
+        {
+          "label": "Accepted",
+          "completed": true,
+          "timestamp": "2026-04-08T11:39:00Z"
+        },
+        {
+          "label": "Preparing",
+          "completed": true,
+          "timestamp": "2026-04-08T11:54:00Z"
+        },
+        {
+          "label": "Ready For Pickup",
+          "completed": true,
+          "timestamp": "2026-04-08T12:09:00Z"
+        },
+        {
+          "label": "Picked Up",
+          "completed": true,
+          "timestamp": "2026-04-08T12:24:00Z"
+        },
+        {
+          "label": "On The Way",
+          "completed": true,
+          "timestamp": "2026-04-08T12:39:00Z"
+        },
+        {
+          "label": "Delivered",
+          "completed": false,
+          "timestamp": null
+        }
+      ],
+      "updatedAt": "2026-04-08T12:59:00Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "transaction-1",
+      "orderId": "order-1",
+      "userId": "customer-20",
+      "amount": 171.6,
+      "fee": 5.15,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-03-05T09:33:00Z"
+    },
+    {
+      "id": "transaction-2",
+      "orderId": "order-2",
+      "userId": "customer-21",
+      "amount": 252.0,
+      "fee": 7.56,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-05-08T08:40:00Z"
+    },
+    {
+      "id": "transaction-3",
+      "orderId": "order-3",
+      "userId": "customer-20",
+      "amount": 159.9,
+      "fee": 4.8,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-03-04T17:18:00Z"
+    },
+    {
+      "id": "transaction-4",
+      "orderId": "order-4",
+      "userId": "customer-18",
+      "amount": 327.2,
+      "fee": 9.82,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-03-16T20:03:00Z"
+    },
+    {
+      "id": "transaction-5",
+      "orderId": "order-5",
+      "userId": "customer-16",
+      "amount": 610.5,
+      "fee": 18.31,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-04-13T10:56:00Z"
+    },
+    {
+      "id": "transaction-6",
+      "orderId": "order-6",
+      "userId": "customer-17",
+      "amount": 150.0,
+      "fee": 4.5,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-04-13T14:09:00Z"
+    },
+    {
+      "id": "transaction-7",
+      "orderId": "order-7",
+      "userId": "customer-15",
+      "amount": 83.4,
+      "fee": 2.5,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-04-15T14:47:00Z"
+    },
+    {
+      "id": "transaction-8",
+      "orderId": "order-8",
+      "userId": "customer-20",
+      "amount": 448.0,
+      "fee": 13.44,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-03-14T20:04:00Z"
+    },
+    {
+      "id": "transaction-9",
+      "orderId": "order-9",
+      "userId": "customer-9",
+      "amount": 105.0,
+      "fee": 3.15,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-03-24T09:48:00Z"
+    },
+    {
+      "id": "transaction-10",
+      "orderId": "order-10",
+      "userId": "customer-21",
+      "amount": 479.4,
+      "fee": 14.38,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-04-23T14:49:00Z"
+    },
+    {
+      "id": "transaction-11",
+      "orderId": "order-11",
+      "userId": "customer-26",
+      "amount": 517.75,
+      "fee": 15.53,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-04-28T18:15:00Z"
+    },
+    {
+      "id": "transaction-12",
+      "orderId": "order-12",
+      "userId": "customer-25",
+      "amount": 369.0,
+      "fee": 11.07,
+      "status": "refunded",
+      "type": "refund",
+      "createdAt": "2026-05-07T18:25:00Z"
+    },
+    {
+      "id": "transaction-13",
+      "orderId": "order-13",
+      "userId": "customer-24",
+      "amount": 834.0,
+      "fee": 25.02,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-03-07T20:04:00Z"
+    },
+    {
+      "id": "transaction-14",
+      "orderId": "order-14",
+      "userId": "customer-18",
+      "amount": 178.0,
+      "fee": 5.34,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-03-11T09:21:00Z"
+    },
+    {
+      "id": "transaction-15",
+      "orderId": "order-15",
+      "userId": "customer-27",
+      "amount": 374.7,
+      "fee": 11.24,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-03-07T10:37:00Z"
+    },
+    {
+      "id": "transaction-16",
+      "orderId": "order-16",
+      "userId": "customer-24",
+      "amount": 408.0,
+      "fee": 12.24,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-03-09T11:17:00Z"
+    },
+    {
+      "id": "transaction-17",
+      "orderId": "order-17",
+      "userId": "customer-14",
+      "amount": 302.0,
+      "fee": 9.06,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-05-05T08:12:00Z"
+    },
+    {
+      "id": "transaction-18",
+      "orderId": "order-18",
+      "userId": "customer-2",
+      "amount": 89.0,
+      "fee": 2.67,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-04-02T14:53:00Z"
+    },
+    {
+      "id": "transaction-19",
+      "orderId": "order-19",
+      "userId": "customer-4",
+      "amount": 256.8,
+      "fee": 7.7,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-04-14T19:29:00Z"
+    },
+    {
+      "id": "transaction-20",
+      "orderId": "order-20",
+      "userId": "customer-20",
+      "amount": 117.4,
+      "fee": 3.52,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-03-03T16:04:00Z"
+    },
+    {
+      "id": "transaction-21",
+      "orderId": "order-21",
+      "userId": "customer-14",
+      "amount": 232.8,
+      "fee": 6.98,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-03-10T07:38:00Z"
+    },
+    {
+      "id": "transaction-22",
+      "orderId": "order-22",
+      "userId": "customer-30",
+      "amount": 99.8,
+      "fee": 2.99,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-03-21T14:58:00Z"
+    },
+    {
+      "id": "transaction-23",
+      "orderId": "order-23",
+      "userId": "customer-24",
+      "amount": 412.0,
+      "fee": 12.36,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-05-12T18:06:00Z"
+    },
+    {
+      "id": "transaction-24",
+      "orderId": "order-24",
+      "userId": "customer-14",
+      "amount": 231.2,
+      "fee": 6.94,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-05-30T08:11:00Z"
+    },
+    {
+      "id": "transaction-25",
+      "orderId": "order-25",
+      "userId": "customer-21",
+      "amount": 357.6,
+      "fee": 10.73,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-04-08T11:31:00Z"
+    },
+    {
+      "id": "transaction-26",
+      "orderId": "order-12",
+      "userId": "customer-25",
+      "amount": 230.27,
+      "fee": 11.07,
+      "status": "settled",
+      "type": "refund",
+      "createdAt": "2026-05-07T18:41:00Z"
+    },
+    {
+      "id": "transaction-27",
+      "orderId": "order-22",
+      "userId": "customer-30",
+      "amount": 77.85,
+      "fee": 2.99,
+      "status": "refunded",
+      "type": "fee",
+      "createdAt": "2026-03-21T15:20:00Z"
+    },
+    {
+      "id": "transaction-28",
+      "orderId": "order-5",
+      "userId": "customer-16",
+      "amount": 554.6,
+      "fee": 18.31,
+      "status": "settled",
+      "type": "refund",
+      "createdAt": "2026-04-13T11:13:00Z"
+    },
+    {
+      "id": "transaction-29",
+      "orderId": "order-25",
+      "userId": "customer-21",
+      "amount": 217.7,
+      "fee": 10.73,
+      "status": "settled",
+      "type": "refund",
+      "createdAt": "2026-04-08T12:05:00Z"
+    },
+    {
+      "id": "transaction-30",
+      "orderId": "order-17",
+      "userId": "customer-14",
+      "amount": 285.18,
+      "fee": 9.06,
+      "status": "pending",
+      "type": "refund",
+      "createdAt": "2026-05-05T08:19:00Z"
+    },
+    {
+      "id": "transaction-31",
+      "orderId": "order-20",
+      "userId": "customer-20",
+      "amount": 116.89,
+      "fee": 3.52,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-03-03T16:39:00Z"
+    },
+    {
+      "id": "transaction-32",
+      "orderId": "order-13",
+      "userId": "customer-24",
+      "amount": 700.87,
+      "fee": 25.02,
+      "status": "refunded",
+      "type": "refund",
+      "createdAt": "2026-03-07T20:10:00Z"
+    },
+    {
+      "id": "transaction-33",
+      "orderId": "order-2",
+      "userId": "customer-21",
+      "amount": 143.72,
+      "fee": 7.56,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-05-08T09:02:00Z"
+    },
+    {
+      "id": "transaction-34",
+      "orderId": "order-17",
+      "userId": "customer-14",
+      "amount": 248.41,
+      "fee": 9.06,
+      "status": "settled",
+      "type": "payment",
+      "createdAt": "2026-05-05T08:42:00Z"
+    },
+    {
+      "id": "transaction-35",
+      "orderId": "order-3",
+      "userId": "customer-20",
+      "amount": 95.44,
+      "fee": 4.8,
+      "status": "settled",
+      "type": "fee",
+      "createdAt": "2026-03-04T17:51:00Z"
+    },
+    {
+      "id": "transaction-36",
+      "orderId": "order-23",
+      "userId": "customer-24",
+      "amount": 258.97,
+      "fee": 12.36,
+      "status": "settled",
+      "type": "refund",
+      "createdAt": "2026-05-12T18:35:00Z"
+    },
+    {
+      "id": "transaction-37",
+      "orderId": "order-12",
+      "userId": "customer-25",
+      "amount": 361.6,
+      "fee": 11.07,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-05-07T18:30:00Z"
+    },
+    {
+      "id": "transaction-38",
+      "orderId": "order-8",
+      "userId": "customer-20",
+      "amount": 295.95,
+      "fee": 13.44,
+      "status": "pending",
+      "type": "fee",
+      "createdAt": "2026-03-14T20:29:00Z"
+    },
+    {
+      "id": "transaction-39",
+      "orderId": "order-9",
+      "userId": "customer-9",
+      "amount": 79.3,
+      "fee": 3.15,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-03-24T10:23:00Z"
+    },
+    {
+      "id": "transaction-40",
+      "orderId": "order-18",
+      "userId": "customer-2",
+      "amount": 57.69,
+      "fee": 2.67,
+      "status": "refunded",
+      "type": "fee",
+      "createdAt": "2026-04-02T15:22:00Z"
+    },
+    {
+      "id": "transaction-41",
+      "orderId": "order-14",
+      "userId": "customer-18",
+      "amount": 146.16,
+      "fee": 5.34,
+      "status": "settled",
+      "type": "fee",
+      "createdAt": "2026-03-11T09:56:00Z"
+    },
+    {
+      "id": "transaction-42",
+      "orderId": "order-5",
+      "userId": "customer-16",
+      "amount": 567.9,
+      "fee": 18.31,
+      "status": "pending",
+      "type": "fee",
+      "createdAt": "2026-04-13T11:28:00Z"
+    },
+    {
+      "id": "transaction-43",
+      "orderId": "order-17",
+      "userId": "customer-14",
+      "amount": 207.31,
+      "fee": 9.06,
+      "status": "settled",
+      "type": "fee",
+      "createdAt": "2026-05-05T08:36:00Z"
+    },
+    {
+      "id": "transaction-44",
+      "orderId": "order-11",
+      "userId": "customer-26",
+      "amount": 287.87,
+      "fee": 15.53,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-04-28T18:19:00Z"
+    },
+    {
+      "id": "transaction-45",
+      "orderId": "order-10",
+      "userId": "customer-21",
+      "amount": 337.5,
+      "fee": 14.38,
+      "status": "pending",
+      "type": "payment",
+      "createdAt": "2026-04-23T14:54:00Z"
+    },
+    {
+      "id": "transaction-46",
+      "orderId": "order-14",
+      "userId": "customer-18",
+      "amount": 145.43,
+      "fee": 5.34,
+      "status": "pending",
+      "type": "fee",
+      "createdAt": "2026-03-11T09:42:00Z"
+    },
+    {
+      "id": "transaction-47",
+      "orderId": "order-25",
+      "userId": "customer-21",
+      "amount": 202.82,
+      "fee": 10.73,
+      "status": "refunded",
+      "type": "fee",
+      "createdAt": "2026-04-08T12:02:00Z"
+    },
+    {
+      "id": "transaction-48",
+      "orderId": "order-9",
+      "userId": "customer-9",
+      "amount": 101.66,
+      "fee": 3.15,
+      "status": "pending",
+      "type": "refund",
+      "createdAt": "2026-03-24T10:02:00Z"
+    },
+    {
+      "id": "transaction-49",
+      "orderId": "order-1",
+      "userId": "customer-20",
+      "amount": 95.74,
+      "fee": 5.15,
+      "status": "pending",
+      "type": "fee",
+      "createdAt": "2026-03-05T10:00:00Z"
+    },
+    {
+      "id": "transaction-50",
+      "orderId": "order-3",
+      "userId": "customer-20",
+      "amount": 152.94,
+      "fee": 4.8,
+      "status": "settled",
+      "type": "refund",
+      "createdAt": "2026-03-04T17:55:00Z"
+    },
+    {
+      "id": "transaction-51",
+      "orderId": "order-8",
+      "userId": "customer-20",
+      "amount": 441.17,
+      "fee": 13.44,
+      "status": "pending",
+      "type": "refund",
+      "createdAt": "2026-03-14T20:36:00Z"
+    },
+    {
+      "id": "transaction-52",
+      "orderId": "order-25",
+      "userId": "customer-21",
+      "amount": 261.34,
+      "fee": 10.73,
+      "status": "refunded",
+      "type": "fee",
+      "createdAt": "2026-04-08T11:48:00Z"
+    },
+    {
+      "id": "transaction-53",
+      "orderId": "order-15",
+      "userId": "customer-27",
+      "amount": 308.19,
+      "fee": 11.24,
+      "status": "refunded",
+      "type": "refund",
+      "createdAt": "2026-03-07T11:03:00Z"
+    },
+    {
+      "id": "transaction-54",
+      "orderId": "order-9",
+      "userId": "customer-9",
+      "amount": 93.74,
+      "fee": 3.15,
+      "status": "pending",
+      "type": "refund",
+      "createdAt": "2026-03-24T10:03:00Z"
+    },
+    {
+      "id": "transaction-55",
+      "orderId": "order-22",
+      "userId": "customer-30",
+      "amount": 56.02,
+      "fee": 2.99,
+      "status": "settled",
+      "type": "refund",
+      "createdAt": "2026-03-21T15:33:00Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "generic-review-1",
+      "subjectId": "driver-8",
+      "subjectType": "driver",
+      "userId": "customer-27",
+      "userName": "Mahlebelela Nteo",
+      "rating": 3,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-31T00:00:00Z"
+    },
+    {
+      "id": "generic-review-2",
+      "subjectId": "driver-6",
+      "subjectType": "driver",
+      "userId": "customer-1",
+      "userName": "Thabo Matlala",
+      "rating": 4,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-18T00:00:00Z"
+    },
+    {
+      "id": "generic-review-3",
+      "subjectId": "driver-9",
+      "subjectType": "driver",
+      "userId": "customer-30",
+      "userName": "Mabutho Letuka",
+      "rating": 5,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-22T00:00:00Z"
+    },
+    {
+      "id": "generic-review-4",
+      "subjectId": "driver-7",
+      "subjectType": "driver",
+      "userId": "customer-6",
+      "userName": "Marelise Khomo",
+      "rating": 4,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-18T00:00:00Z"
+    },
+    {
+      "id": "generic-review-5",
+      "subjectId": "driver-2",
+      "subjectType": "driver",
+      "userId": "customer-24",
+      "userName": "Nokuthula Sechele",
+      "rating": 3,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-25T00:00:00Z"
+    },
+    {
+      "id": "generic-review-6",
+      "subjectId": "driver-8",
+      "subjectType": "driver",
+      "userId": "customer-17",
+      "userName": "Tshepo Thopa",
+      "rating": 4,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-29T00:00:00Z"
+    },
+    {
+      "id": "generic-review-7",
+      "subjectId": "driver-4",
+      "subjectType": "driver",
+      "userId": "customer-20",
+      "userName": "Setumo Molapo",
+      "rating": 3,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-20T00:00:00Z"
+    },
+    {
+      "id": "generic-review-8",
+      "subjectId": "driver-1",
+      "subjectType": "driver",
+      "userId": "customer-15",
+      "userName": "Lesedi Mogotsi",
+      "rating": 5,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-19T00:00:00Z"
+    },
+    {
+      "id": "generic-review-9",
+      "subjectId": "driver-8",
+      "subjectType": "driver",
+      "userId": "customer-29",
+      "userName": "Mashilo Tsolo",
+      "rating": 3,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-16T00:00:00Z"
+    },
+    {
+      "id": "generic-review-10",
+      "subjectId": "driver-10",
+      "subjectType": "driver",
+      "userId": "customer-7",
+      "userName": "Keneuoe Khumalo",
+      "rating": 5,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-28T00:00:00Z"
+    },
+    {
+      "id": "generic-review-11",
+      "subjectId": "driver-12",
+      "subjectType": "driver",
+      "userId": "customer-29",
+      "userName": "Mashilo Tsolo",
+      "rating": 5,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-25T00:00:00Z"
+    },
+    {
+      "id": "generic-review-12",
+      "subjectId": "driver-9",
+      "subjectType": "driver",
+      "userId": "customer-14",
+      "userName": "Kopano Tsela",
+      "rating": 4,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-24T00:00:00Z"
+    },
+    {
+      "id": "generic-review-13",
+      "subjectId": "driver-10",
+      "subjectType": "driver",
+      "userId": "customer-2",
+      "userName": "Mpho Ralebese",
+      "rating": 5,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-30T00:00:00Z"
+    },
+    {
+      "id": "generic-review-14",
+      "subjectId": "driver-1",
+      "subjectType": "driver",
+      "userId": "customer-22",
+      "userName": "Reabetswe Tlali",
+      "rating": 4,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-14T00:00:00Z"
+    },
+    {
+      "id": "generic-review-15",
+      "subjectId": "driver-9",
+      "subjectType": "driver",
+      "userId": "customer-29",
+      "userName": "Mashilo Tsolo",
+      "rating": 5,
+      "comment": "Driver arrived on time and handled the delivery carefully. The communication was helpful throughout.",
+      "createdAt": "2026-05-31T00:00:00Z"
+    }
+  ]
+}

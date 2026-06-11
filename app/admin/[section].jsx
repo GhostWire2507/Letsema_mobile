@@ -1,13 +1,16 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { FlashList } from '@shopify/flash-list';
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { FlashList } from '@shopify/flash-list';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import AnimatedPressable from '../../components/AnimatedPressable';
+import { money } from '../../constants/theme';
+import { useAuth } from '../../contexts/AuthContext';
+import { useThemeColors } from '../../contexts/ThemeContext';
 import { assignDriver, subscribeMeals, subscribeOrders, subscribeUsers, updateUserStatus } from '../../firestoreService';
 import { OrderStatus, TRANSACTION_FEE_RATE, UserRole, UserStatus } from '../../types';
-import { colors, money } from '../../constants/theme';
 
 const sectionMeta = {
   users: { title: 'All Users', description: 'Review account details, status, role, and operational action.' },
@@ -30,12 +33,16 @@ function isActiveOrder(status) {
 }
 
 export default function AdminSectionScreen() {
+  const { user } = useAuth();
   const { section = 'users' } = useLocalSearchParams();
   const router = useRouter();
   const [users, setUsers] = useState([]);
   const [orders, setOrders] = useState([]);
   const [meals, setMeals] = useState([]);
   const [search, setSearch] = useState('');
+  const colors = useThemeColors();
+  const insets = useSafeAreaInsets();
+  const styles = createStyles(colors, insets);
 
   useEffect(() => subscribeUsers(setUsers), []);
   useEffect(() => subscribeOrders(setOrders, 150), []);
@@ -46,7 +53,7 @@ export default function AdminSectionScreen() {
   const partners = useMemo(() => users.filter((item) => item.role === UserRole.KITCHEN_PARTNER), [users]);
 
   const rows = useMemo(() => {
-    const query = search.trim().toLowerCase();
+    const query = (search || '').trim().toLowerCase();
     const byQuery = (item) => [item.name, item.email, item.customerName, item.vendorName, item.driverName, item.orderId, item.id]
       .filter(Boolean)
       .join(' ')
@@ -91,7 +98,7 @@ export default function AdminSectionScreen() {
       return;
     }
     try {
-      await assignDriver(orderId, drivers[0]);
+      await assignDriver(orderId, drivers[0], user);
     } catch (error) {
       Alert.alert('Could not assign driver', error.message || 'Please try again.');
     }
@@ -225,6 +232,7 @@ export default function AdminSectionScreen() {
                 value={search}
                 onChangeText={setSearch}
                 placeholder="Search"
+                placeholderTextColor={colors.subtle}
                 style={styles.search}
               />
             )}
@@ -237,24 +245,25 @@ export default function AdminSectionScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  content: { padding: 16, paddingTop: 18, paddingBottom: 32, backgroundColor: colors.background, flexGrow: 1 },
+function createStyles(colors, insets) {
+  return StyleSheet.create({
+  content: { padding: 16, paddingTop: 18, paddingBottom: (insets.bottom || 24) + 16, backgroundColor: colors.background, flexGrow: 1 },
   backButton: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 14 },
   backText: { color: colors.primary, fontWeight: '900' },
-  title: { fontSize: 28, fontWeight: '900', color: colors.charcoal },
+  title: { fontSize: 28, fontWeight: '900', color: colors.text },
   description: { color: colors.muted, marginTop: 6, marginBottom: 14, lineHeight: 20 },
   metrics: { flexDirection: 'row', gap: 8, marginBottom: 12 },
   metricCard: { flex: 1, backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 12 },
   metricValue: { fontSize: 17, fontWeight: '900', color: colors.primary },
   metricLabel: { color: colors.muted, fontSize: 12, marginTop: 4 },
-  search: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 8, padding: 13, marginBottom: 12 },
+  search: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, color: colors.text, borderRadius: 8, padding: 13, marginBottom: 12 },
   card: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginBottom: 12 },
   cardTop: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   avatar: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' },
   avatarText: { color: colors.primaryDark, fontWeight: '900' },
-  name: { fontSize: 17, fontWeight: '900', color: colors.charcoal },
+  name: { fontSize: 17, fontWeight: '900', color: colors.text },
   meta: { color: colors.muted, marginTop: 5, lineHeight: 20 },
-  price: { fontWeight: '900', color: colors.charcoal },
+  price: { fontWeight: '900', color: colors.text },
   badge: { overflow: 'hidden', backgroundColor: colors.accentSoft, color: '#7A5B00', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 5, textTransform: 'capitalize', fontWeight: '800', fontSize: 12 },
   badgeSuccess: { backgroundColor: colors.primarySoft, color: colors.primaryDark },
   inlineStats: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 12 },
@@ -269,3 +278,4 @@ const styles = StyleSheet.create({
   healthValue: { fontSize: 32, fontWeight: '900', color: colors.primary, marginTop: 8 },
   emptyText: { color: colors.muted, padding: 24, textAlign: 'center' },
 });
+}

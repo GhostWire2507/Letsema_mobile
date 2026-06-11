@@ -1,16 +1,23 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FlashList } from '@shopify/flash-list';
-import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image } from 'expo-image';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { rankWhatsGoodToday, subscribeKitchens, subscribeMeals, subscribeSpecials } from '../../firestoreService';
 import { useCartStore } from '../../cartStore';
-import { colors, money } from '../../constants/theme';
+import { radii } from '../../constants/theme';
 import { useAuth } from '../../contexts/AuthContext';
+import { useThemeColors } from '../../contexts/ThemeContext';
+import FoodCard from '../../components/FoodCard';
+import SkeletonCard from '../../components/SkeletonCard';
+import EmptyState from '../../components/EmptyState';
 
 export default function HomeScreen() {
   const router = useRouter();
   const { user } = useAuth();
+  const colors = useThemeColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const [kitchens, setKitchens] = useState([]);
   const [meals, setMeals] = useState([]);
   const [specials, setSpecials] = useState([]);
@@ -29,11 +36,13 @@ export default function HomeScreen() {
   useEffect(() => subscribeSpecials(setSpecials, meals, kitchens), [meals, kitchens]);
 
   const rankedMeals = useMemo(() => rankWhatsGoodToday(meals, specials).slice(0, 12), [meals, specials]);
+  const listData = isLoading ? Array.from({ length: 6 }, (_, index) => ({ id: `home-skeleton-${index}`, skeleton: true })) : rankedMeals;
   const featuredKitchens = useMemo(() => kitchens.filter((kitchen) => kitchen.status === 'active').slice(0, 4), [kitchens]);
 
   return (
     <FlashList
-      data={rankedMeals}
+      data={listData}
+      numColumns={2}
       keyExtractor={(item) => item.id}
       contentContainerStyle={styles.content}
       ListHeaderComponent={
@@ -62,8 +71,6 @@ export default function HomeScreen() {
           <View style={styles.featureRow}>
             {[
               ['Authentic', 'Family recipes and local cooks'],
-              ['Made with love', 'Fresh food prepared with care'],
-              ['Support local', 'Grow community food businesses'],
             ].map(([title, copy]) => (
               <View key={title} style={styles.featureCard}>
                 <Text style={styles.featureTitle}>{title}</Text>
@@ -91,77 +98,54 @@ export default function HomeScreen() {
             </View>
           ) : null}
           <View style={styles.header}>
-            <Text style={styles.eyebrow}>What is good today</Text>
+            <Text style={styles.eyebrow}>What&apos;s good today</Text>
             <Text style={styles.title}>Fresh meals near you</Text>
             <Text style={styles.subtitle}>Ranked by specials, ratings, orders, and price.</Text>
           </View>
         </View>
       }
       ListEmptyComponent={
-        <View style={styles.empty}>
-          {isLoading ? <ActivityIndicator color="#3A7D44" /> : <Text style={styles.emptyText}>No meals found yet.</Text>}
-        </View>
+        <EmptyState title="No meals yet" message="Fresh local meals will appear here as kitchens publish their menus." />
       }
-      renderItem={({ item }) => (
-        <Pressable style={styles.card} onPress={() => router.push(`/meal/${item.id}`)}>
-          <Image source={{ uri: item.image }} style={styles.image} />
-          <View style={styles.cardBody}>
-            <Text style={styles.mealName}>{item.name}</Text>
-            <Text style={styles.meta}>{item.kitchenName || 'Kitchen'} • {item.category}</Text>
-            <Text style={styles.description} numberOfLines={2}>{item.description || 'Homemade meal from a Letsema kitchen.'}</Text>
-            <View style={styles.row}>
-              <Text style={styles.price}>{money(item.price)}</Text>
-              <Pressable style={styles.button} onPress={() => addItem(item)}>
-                <Text style={styles.buttonText}>Add</Text>
-              </Pressable>
-            </View>
-          </View>
-        </Pressable>
+      renderItem={({ item }) => item.skeleton ? (
+        <SkeletonCard />
+      ) : (
+        <FoodCard meal={item} onOpen={() => router.push(`/meal/${item.id}`)} onAdd={() => addItem(item)} />
       )}
     />
   );
 }
 
-const styles = StyleSheet.create({
-  content: { padding: 16, paddingBottom: 32, backgroundColor: colors.background },
-  welcome: { marginTop: 48, marginBottom: 10, backgroundColor: colors.primarySoft, borderRadius: 8, padding: 12 },
+function createStyles(colors) {
+  return StyleSheet.create({
+  content: { padding: 10, paddingBottom: 32, backgroundColor: colors.background },
+  welcome: { marginHorizontal: 6, marginTop: 48, marginBottom: 10, backgroundColor: colors.primarySoft, borderRadius: radii.lg, padding: 12 },
   welcomeText: { color: colors.primaryDark, fontWeight: '900' },
   welcomeMeta: { color: colors.primary, marginTop: 3, textTransform: 'capitalize' },
-  hero: { marginTop: 48, backgroundColor: colors.primarySoft, borderRadius: 8, padding: 18, borderWidth: 1, borderColor: '#BCE5C6' },
+  hero: { marginHorizontal: 6, marginTop: 48, backgroundColor: colors.primarySoft, borderRadius: radii.xl, padding: 18, borderWidth: 1, borderColor: colors.border },
   brand: { color: colors.primary, fontWeight: '900', marginBottom: 8 },
-  heroTitle: { fontSize: 32, lineHeight: 38, fontWeight: '900', color: colors.charcoal },
-  heroCopy: { color: '#404040', lineHeight: 22, marginTop: 10 },
+  heroTitle: { fontSize: 32, lineHeight: 38, fontWeight: '900', color: colors.text },
+  heroCopy: { color: colors.muted, lineHeight: 22, marginTop: 10 },
   heroActions: { gap: 10, marginTop: 16 },
-  heroPrimary: { backgroundColor: colors.primary, borderRadius: 8, paddingVertical: 13, alignItems: 'center' },
+  heroPrimary: { backgroundColor: colors.primary, borderRadius: radii.md, paddingVertical: 13, alignItems: 'center' },
   heroPrimaryText: { color: '#fff', fontWeight: '900' },
-  heroSecondary: { borderWidth: 1, borderColor: colors.secondary, borderRadius: 8, paddingVertical: 13, alignItems: 'center', backgroundColor: colors.surface },
+  heroSecondary: { borderWidth: 1, borderColor: colors.secondary, borderRadius: radii.md, paddingVertical: 13, alignItems: 'center', backgroundColor: colors.surface },
   heroSecondaryText: { color: colors.secondary, fontWeight: '900' },
-  featureRow: { gap: 10, marginTop: 14 },
-  featureCard: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14 },
-  featureTitle: { color: colors.charcoal, fontSize: 16, fontWeight: '900' },
+  featureRow: { gap: 10, marginTop: 14, marginHorizontal: 6 },
+  featureCard: { backgroundColor: colors.surface, borderRadius: radii.lg, borderWidth: 1, borderColor: colors.border, padding: 14 },
+  featureTitle: { color: colors.text, fontSize: 16, fontWeight: '900' },
   featureCopy: { color: colors.muted, marginTop: 5, lineHeight: 20 },
-  kitchenStrip: { marginTop: 22 },
+  kitchenStrip: { marginTop: 22, marginHorizontal: 6 },
   sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
-  sectionTitle: { fontSize: 20, fontWeight: '900', color: colors.charcoal },
+  sectionTitle: { fontSize: 20, fontWeight: '900', color: colors.text },
   sectionLink: { color: colors.secondary, fontWeight: '900' },
-  kitchenCard: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 12, marginBottom: 10 },
+  kitchenCard: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: colors.surface, borderRadius: radii.lg, borderWidth: 1, borderColor: colors.border, padding: 12, marginBottom: 10 },
   kitchenAvatar: { width: 52, height: 52, borderRadius: 26, backgroundColor: colors.border },
-  kitchenName: { color: colors.charcoal, fontWeight: '900' },
+  kitchenName: { color: colors.text, fontWeight: '900' },
   kitchenMeta: { color: colors.muted, marginTop: 4 },
-  header: { paddingTop: 56, paddingBottom: 18 },
+  header: { paddingTop: 56, paddingBottom: 18, paddingHorizontal: 6 },
   eyebrow: { color: colors.primary, fontSize: 13, fontWeight: '700', marginBottom: 6 },
-  title: { fontSize: 30, fontWeight: '800', color: colors.charcoal },
-  subtitle: { fontSize: 15, color: '#666', marginTop: 8 },
-  empty: { padding: 24, alignItems: 'center' },
-  emptyText: { color: '#666' },
-  card: { backgroundColor: colors.surface, borderRadius: 8, marginBottom: 14, overflow: 'hidden', borderWidth: 1, borderColor: colors.border },
-  image: { width: '100%', height: 170, backgroundColor: '#eee' },
-  cardBody: { padding: 14 },
-  mealName: { fontSize: 18, fontWeight: '800', color: colors.charcoal },
-  meta: { color: '#777', marginTop: 4 },
-  description: { color: '#444', marginTop: 8, lineHeight: 20 },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 14 },
-  price: { fontSize: 18, fontWeight: '800', color: '#111' },
-  button: { backgroundColor: colors.primary, borderRadius: 8, paddingHorizontal: 18, paddingVertical: 10 },
-  buttonText: { color: '#fff', fontWeight: '800' },
-});
+  title: { fontSize: 30, fontWeight: '900', color: colors.text },
+  subtitle: { fontSize: 15, color: colors.muted, marginTop: 8 },
+  });
+}

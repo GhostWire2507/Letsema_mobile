@@ -4,9 +4,10 @@ import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 
 import AnimatedPressable from '../../../components/AnimatedPressable';
+import { useThemeColors } from '../../../contexts/ThemeContext';
 import { getDocument, subscribeOrders, subscribeKitchenMeals, updateUserStatus, collectionNames } from '../../../firestoreService';
 import { UserStatus } from '../../../types';
-import { colors, money } from '../../../constants/theme';
+import { money } from '../../../constants/theme';
 
 function statusLabel(value) {
   return String(value || 'unknown').replaceAll('_', ' ');
@@ -18,6 +19,8 @@ export default function AdminUserDetailScreen() {
   const [profile, setProfile] = useState(null);
   const [orders, setOrders] = useState([]);
   const [meals, setMeals] = useState([]);
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
 
   useEffect(() => {
     let mounted = true;
@@ -110,7 +113,8 @@ export default function AdminUserDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors) {
+  return StyleSheet.create({
   loading: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 32, backgroundColor: colors.background, flexGrow: 1 },
   backButton: { marginBottom: 14 },
@@ -118,7 +122,7 @@ const styles = StyleSheet.create({
   profileCard: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 16, marginBottom: 18 },
   avatar: { width: 60, height: 60, borderRadius: 30, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   avatarText: { color: colors.primaryDark, fontWeight: '900', fontSize: 22 },
-  title: { fontSize: 26, fontWeight: '900', color: colors.charcoal },
+  title: { fontSize: 26, fontWeight: '900', color: colors.text },
   meta: { color: colors.muted, marginTop: 5 },
   badge: { alignSelf: 'flex-start', overflow: 'hidden', backgroundColor: colors.accentSoft, color: '#7A5B00', borderRadius: 8, paddingHorizontal: 9, paddingVertical: 6, marginTop: 10, fontWeight: '800', textTransform: 'capitalize' },
   metrics: { flexDirection: 'row', gap: 8, marginTop: 14 },
@@ -129,9 +133,10 @@ const styles = StyleSheet.create({
   actionButton: { flex: 1, backgroundColor: colors.primary, borderRadius: 8, paddingVertical: 11, alignItems: 'center' },
   dangerButton: { backgroundColor: colors.error },
   actionText: { color: '#fff', fontWeight: '900' },
-  sectionTitle: { fontSize: 18, fontWeight: '900', color: colors.charcoal, marginBottom: 10 },
+  sectionTitle: { fontSize: 18, fontWeight: '900', color: colors.text, marginBottom: 10 },
   orderCard: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginBottom: 10 },
-  orderTitle: { fontWeight: '900', color: colors.charcoal },
+  orderTitle: { fontWeight: '900', color: colors.text },
   price: { color: colors.primary, fontWeight: '900', marginTop: 8 },
   emptyText: { color: colors.muted, padding: 24, textAlign: 'center' },
 });
+}

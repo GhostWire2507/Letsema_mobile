@@ -1,4 +1,3 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -8,15 +7,29 @@ import {
   signOut,
   updateProfile,
 } from 'firebase/auth';
-import { doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs, limit, query, serverTimestamp, setDoc, updateDoc, where } from 'firebase/firestore';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-import { auth, db } from '../firebase';
 import { clearCachedAuthUser, loadCachedAuthUser, saveCachedAuthUser } from '../authSessionStore';
+import { auth, db } from '../firebase';
 import { mapBackendUserToUser, UserRole } from '../types';
 import { firebaseConfigMissingKeys } from '../utils/firebaseConfig';
-import { registerForPushNotificationsAsync } from '../notifications';
 
 const AuthContext = createContext(undefined);
+
+const authErrorMessages = {
+  'auth/email-already-in-use': 'That email is already registered. Try signing in instead.',
+  'auth/invalid-email': 'That email address is not valid.',
+  'auth/invalid-credential': 'Incorrect email or password. If you are a seeded user, please register first to set your password.',
+  'auth/user-not-found': 'No account exists with that email.',
+  'auth/wrong-password': 'Incorrect email or password.',
+  'auth/weak-password': 'Password is too weak. Use at least 6 characters.',
+  'auth/network-request-failed': 'Could not reach Firebase Auth. Check your connection, then confirm this Firebase project has Email/Password sign-in enabled and that the API key is valid for this app.',
+};
+
+function getAuthErrorMessage(error, fallback) {
+  return authErrorMessages[error?.code] || error?.message || fallback;
+}
 
 function isFirebaseConfigured() {
   return firebaseConfigMissingKeys.length === 0;
@@ -25,6 +38,7 @@ function isFirebaseConfigured() {
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [activeCartOwnerId, setActiveCartOwnerId] = useState(null);
 
   useEffect(() => {
     if (!auth || !db || !isFirebaseConfigured()) {
@@ -37,6 +51,7 @@ export function AuthProvider({ children }) {
       try {
         if (!firebaseUser) {
           setUser(null);
+          setActiveCartOwnerId(null);
           await clearCachedAuthUser();
           return;
         }
@@ -45,25 +60,39 @@ export function AuthProvider({ children }) {
         const cachedUser = await loadCachedAuthUser(firebaseUser.uid);
         try {
           const profileRef = doc(db, 'users', firebaseUser.uid);
-          const profileSnapshot = await getDoc(profileRef);
+          let profileSnapshot = await getDoc(profileRef);
+          
           if (profileSnapshot.exists()) {
-            profile = profileSnapshot.data();
-          } else {
-            const newProfile = {
-              name: firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Letsema user',
-              email: firebaseUser.email,
-              avatar: firebaseUser.photoURL || '',
-              role: UserRole.CUSTOMER,
-              status: 'active',
-              createdAt: serverTimestamp(),
-              updatedAt: serverTimestamp(),
-            };
-            try {
+            profile = { id: profileSnapshot.id, ...profileSnapshot.data() };
+          } else if (firebaseUser.email) {
+            // Fallback: Check if a document exists with this email (common in seeded data)
+            const emailProfileQuery = query(
+              collection(db, 'users'), 
+              where('email', '==', firebaseUser.email.toLowerCase()), 
+              limit(1)
+            );
+            const emailProfileSnapshot = await getDocs(emailProfileQuery);
+            
+            if (!emailProfileSnapshot.empty) {
+              const emailProfile = emailProfileSnapshot.docs[0];
+              profile = { id: emailProfile.id, ...emailProfile.data() };
+              // Optional: Link the existing profile to the new UID for future efficiency
+              await setDoc(profileRef, { ...profile, updatedAt: serverTimestamp() }, { merge: true });
+            } else {
+              // New user registration flow
+              const newProfile = {
+                name: firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Letsema user',
+                email: firebaseUser.email.toLowerCase(),
+                avatar: firebaseUser.photoURL || '',
+                phone: '', // Support for TODO2.md contact details requirement
+                role: UserRole.CUSTOMER,
+                status: 'active',
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp(),
+              };
               await setDoc(profileRef, newProfile, { merge: true });
-            } catch (writeError) {
-              console.warn('Could not create user profile in Firestore:', writeError);
+              profile = { id: firebaseUser.uid, ...newProfile };
             }
-            profile = newProfile;
           }
         } catch (profileError) {
           console.warn('Could not load user profile from Firestore:', profileError);
@@ -79,10 +108,9 @@ export function AuthProvider({ children }) {
             ...profile,
           });
         setUser(mappedUser);
+        // Implementation of Phase 3 cart isolation requirement
+        setActiveCartOwnerId(mappedUser.id || firebaseUser.uid);
         await saveCachedAuthUser(mappedUser);
-        registerForPushNotificationsAsync(mappedUser.id).catch((notificationError) => {
-          console.warn('Could not register push notifications:', notificationError);
-        });
       } catch (error) {
         console.error('Auth state error:', error);
         setUser(null);
@@ -101,15 +129,24 @@ export function AuthProvider({ children }) {
         );
       }
 
-      await signInWithEmailAndPassword(auth, email, password);
+      if (!email?.trim() || !password) {
+        return {
+          success: false,
+          message: 'Please enter both email and password.',
+        };
+      }
+
+      const normEmail = email.trim().toLowerCase();
+      await signInWithEmailAndPassword(auth, normEmail, password);
       return { success: true };
     } catch (error) {
-      console.error('Login error:', error);
+      console.warn('Login failed:', error?.code || error?.message || error);
+
       return {
         success: false,
         error,
         code: error?.code,
-        message: error?.message || 'Login failed',
+        message: getAuthErrorMessage(error, 'Login failed'),
       };
     } finally {
       setIsLoading(false);
@@ -125,8 +162,22 @@ export function AuthProvider({ children }) {
         );
       }
 
-      const credential = await createUserWithEmailAndPassword(auth, email, password);
+      const normalizedEmail = email.trim().toLowerCase();
+      const credential = await createUserWithEmailAndPassword(auth, normalizedEmail, password);
+      
       await updateProfile(credential.user, { displayName: name });
+
+      // Check if a profile already exists for this email (e.g. from seed data)
+      let existingProfile = null;
+      try {
+        const q = query(collection(db, 'users'), where('email', '==', normalizedEmail), limit(1));
+        const snap = await getDocs(q);
+        if (!snap.empty) {
+          existingProfile = snap.docs[0].data();
+        }
+      } catch (e) {
+        console.warn('Could not check for existing profile during registration:', e);
+      }
 
       try {
         await sendEmailVerification(credential.user);
@@ -134,14 +185,19 @@ export function AuthProvider({ children }) {
         console.warn('Could not send verification email:', verifyError);
       }
 
+      // If we found an existing profile (seed data), preserve its role and status
       try {
+        const finalRole = existingProfile?.role || role;
+        const finalStatus = existingProfile?.status || (role === 'kitchen_partner' ? 'pending' : 'active');
+
         await setDoc(
           doc(db, 'users', credential.user.uid),
           {
-            name,
-            email,
-            role,
-            status: role === 'kitchen_partner' ? 'pending' : 'active',
+            ...existingProfile,
+            name: name || existingProfile?.name,
+            email: normalizedEmail,
+            role: finalRole,
+            status: finalStatus,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp(),
           },
@@ -158,7 +214,7 @@ export function AuthProvider({ children }) {
         success: false,
         error,
         code: error?.code,
-        message: error?.message || 'Registration failed',
+        message: getAuthErrorMessage(error, 'Registration failed'),
       };
     } finally {
       setIsLoading(false);
@@ -210,17 +266,17 @@ export function AuthProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, isLoading, login, register, loginWithGoogle, resetPassword, logout, updateUser }),
-    [user, isLoading, login, register, loginWithGoogle, resetPassword, logout, updateUser]
+    () => ({ user, activeCartOwnerId, isLoading, login, register, loginWithGoogle, resetPassword, logout, updateUser }),
+    [user, activeCartOwnerId, isLoading, login, register, loginWithGoogle, resetPassword, logout, updateUser]
   );
-
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) throw new Error('useAuth must be used within AuthProvider');
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
   return context;
 }
-

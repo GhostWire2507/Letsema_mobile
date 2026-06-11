@@ -1,25 +1,32 @@
-import React, { useState } from 'react';
-import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 
-import { useAuth } from '../../contexts/AuthContext';
-import { createMeal } from '../../firestoreService';
 import { uploadMealImage } from '../../cloudinary';
+import { useAuth } from '../../contexts/AuthContext';
+import { useThemeColors } from '../../contexts/ThemeContext';
+import { createMeal, subscribeOwnedKitchen } from '../../firestoreService';
 
 export default function AddMealScreen() {
   const { user } = useAuth();
   const router = useRouter();
+  const [kitchen, setKitchen] = useState(null);
   const [name, setName] = useState('');
   const [price, setPrice] = useState('');
   const [category, setCategory] = useState('Traditional');
   const [description, setDescription] = useState('');
   const [asset, setAsset] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
+
+  useEffect(() => subscribeOwnedKitchen(user, setKitchen), [user]);
 
   const pickImage = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      // expo-image-picker v17+: MediaTypeOptions is deprecated.
+      mediaTypes: ['images'],
       allowsEditing: true,
       aspect: [4, 3],
       quality: 0.82,
@@ -42,6 +49,10 @@ export default function AddMealScreen() {
         image = uploaded.url;
       }
 
+      const kitchenOwnerId = kitchen?.ownerId || user?.id;
+      const kitchenId = kitchen?.id || kitchenOwnerId;
+      if (!kitchenOwnerId) throw new Error('No kitchen owner was found for this account.');
+
       await createMeal({
         name,
         price: Number(price),
@@ -49,9 +60,9 @@ export default function AddMealScreen() {
         description,
         image,
         images: image ? [image] : [],
-        kitchenId: user?.id,
-        kitchenPartnerId: user?.id,
-        kitchenName: user?.name || 'Kitchen',
+        kitchenId,
+        kitchenPartnerId: kitchenOwnerId,
+        kitchenName: kitchen?.name || user?.name || 'Kitchen',
         preparationTime: 30,
         isOpen: true,
       });
@@ -71,14 +82,15 @@ export default function AddMealScreen() {
       <Pressable style={styles.imagePicker} onPress={pickImage}>
         {asset ? <Image source={{ uri: asset.uri }} style={styles.preview} /> : <Text style={styles.imageText}>Choose image</Text>}
       </Pressable>
-      <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Meal name" />
-      <TextInput style={styles.input} value={price} onChangeText={setPrice} placeholder="Price" keyboardType="decimal-pad" />
-      <TextInput style={styles.input} value={category} onChangeText={setCategory} placeholder="Category" />
+      <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Meal name" placeholderTextColor={colors.subtle} />
+      <TextInput style={styles.input} value={price} onChangeText={setPrice} placeholder="Price" placeholderTextColor={colors.subtle} keyboardType="decimal-pad" />
+      <TextInput style={styles.input} value={category} onChangeText={setCategory} placeholder="Category" placeholderTextColor={colors.subtle} />
       <TextInput
         style={[styles.input, styles.textArea]}
         value={description}
         onChangeText={setDescription}
         placeholder="Description"
+        placeholderTextColor={colors.subtle}
         multiline
       />
       <Pressable style={[styles.saveButton, isSaving && styles.disabled]} onPress={saveMeal} disabled={isSaving}>
@@ -88,15 +100,17 @@ export default function AddMealScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: '#F8F8F7', flexGrow: 1 },
-  title: { fontSize: 28, fontWeight: '900', color: '#161616', marginBottom: 16 },
-  imagePicker: { height: 190, backgroundColor: '#fff', borderRadius: 8, borderWidth: 1, borderColor: '#ddd', alignItems: 'center', justifyContent: 'center', marginBottom: 14, overflow: 'hidden' },
+function createStyles(colors) {
+  return StyleSheet.create({
+  content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: colors.background, flexGrow: 1 },
+  title: { fontSize: 28, fontWeight: '900', color: colors.text, marginBottom: 16 },
+  imagePicker: { height: 190, backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center', marginBottom: 14, overflow: 'hidden' },
   preview: { width: '100%', height: '100%' },
-  imageText: { color: '#3A7D44', fontWeight: '900' },
-  input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#ddd', borderRadius: 8, padding: 14, fontSize: 16, marginBottom: 12 },
+  imageText: { color: colors.primaryDark, fontWeight: '900' },
+  input: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, color: colors.text, borderRadius: 8, padding: 14, fontSize: 16, marginBottom: 12 },
   textArea: { minHeight: 110, textAlignVertical: 'top' },
-  saveButton: { backgroundColor: '#3A7D44', borderRadius: 8, paddingVertical: 14, alignItems: 'center' },
+  saveButton: { backgroundColor: colors.primary, borderRadius: 8, paddingVertical: 14, alignItems: 'center' },
   disabled: { opacity: 0.5 },
   saveText: { color: '#fff', fontWeight: '900', fontSize: 16 },
 });
+}

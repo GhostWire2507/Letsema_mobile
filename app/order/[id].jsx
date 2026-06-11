@@ -1,36 +1,69 @@
-import React, { useEffect, useMemo, useState } from 'react';
 import { FlashList } from '@shopify/flash-list';
-import { StyleSheet, Text, View } from 'react-native';
 import { Stack, useLocalSearchParams } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import { Alert, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { collectionNames, getDocument, subscribeOrderTracking } from '../../firestoreService';
-import { colors, money } from '../../constants/theme';
+import { money } from '../../constants/theme';
+import { useAuth } from '../../contexts/AuthContext';
+import { useThemeColors } from '../../contexts/ThemeContext';
+import { getAuthorizedOrder, subscribeOrderTracking } from '../../firestoreService';
 
 export default function OrderDetailScreen() {
   const { id } = useLocalSearchParams();
+  const { user } = useAuth();
   const [order, setOrder] = useState(null);
   const [tracking, setTracking] = useState(null);
+  const insets = useSafeAreaInsets();
+  const colors = useThemeColors();
+  const styles = createStyles(colors, insets);
 
   useEffect(() => {
     let mounted = true;
-    getDocument(collectionNames.orders, id).then((value) => {
-      if (mounted) setOrder(value);
-    });
+    getAuthorizedOrder(id, user)
+      .then((value) => {
+        if (mounted) setOrder(value);
+      })
+      .catch((error) => {
+        if (mounted) {
+          setOrder(null);
+          Alert.alert('Order unavailable', error.message || 'You cannot view this order.');
+        }
+      });
     return () => {
       mounted = false;
     };
-  }, [id]);
+  }, [id, user]);
 
   useEffect(() => subscribeOrderTracking(id, setTracking), [id]);
 
   const steps = useMemo(
     () =>
       tracking?.steps || [
-        { label: 'Order Received', completed: true },
-        { label: 'Preparing', completed: ['preparing', 'ready_for_pickup', 'picked_up', 'in_transit', 'delivered', 'completed'].includes(order?.status) },
-        { label: 'Ready For Pickup', completed: ['ready_for_pickup', 'picked_up', 'in_transit', 'delivered', 'completed'].includes(order?.status) },
-        { label: 'On The Way', completed: ['in_transit', 'delivered', 'completed'].includes(order?.status) },
-        { label: 'Delivered', completed: ['delivered', 'completed'].includes(order?.status) },
+        { 
+          label: 'Pending', 
+          completed: true 
+        },
+        { 
+          label: 'Accepted', 
+          completed: ['accepted', 'preparing', 'ready_for_pickup', 'picked_up', 'in_transit', 'delivered', 'completed'].includes(order?.status?.toLowerCase()) 
+        },
+        { 
+          label: 'Preparing', 
+          completed: ['preparing', 'ready_for_pickup', 'picked_up', 'in_transit', 'delivered', 'completed'].includes(order?.status?.toLowerCase()) 
+        },
+        { 
+          label: 'Ready for Pickup', 
+          completed: ['ready_for_pickup', 'picked_up', 'in_transit', 'delivered', 'completed'].includes(order?.status?.toLowerCase()) 
+        },
+        { 
+          label: 'Out for Delivery', 
+          completed: ['picked_up', 'in_transit', 'out for delivery', 'delivered', 'completed'].includes(order?.status?.toLowerCase()) 
+        },
+        { 
+          label: 'Delivered', 
+          completed: ['delivered', 'completed'].includes(order?.status?.toLowerCase()) 
+        },
       ],
     [tracking?.steps, order?.status]
   );
@@ -84,25 +117,27 @@ export default function OrderDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: colors.background, flexGrow: 1 },
-  title: { fontSize: 28, fontWeight: '900', color: colors.charcoal },
-  meta: { color: colors.muted, marginTop: 5, textTransform: 'capitalize' },
+function createStyles(colors, insets) {
+  return StyleSheet.create({
+  content: { padding: 16, paddingTop: 24, paddingBottom: (insets.bottom || 24) + 16, backgroundColor: colors.background, flexGrow: 1 },
+  title: { fontSize: 28, fontWeight: '900', color: colors.text },
+  meta: { color: colors.muted, marginTop: 5, textTransform: 'capitalize', fontWeight: '600' },
   card: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginTop: 16, marginBottom: 16 },
-  sectionTitle: { fontSize: 18, fontWeight: '900', color: colors.charcoal, marginBottom: 10 },
+  sectionTitle: { fontSize: 18, fontWeight: '900', color: colors.text, marginBottom: 10 },
   stepRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
   dot: { width: 14, height: 14, borderRadius: 7, backgroundColor: colors.border },
   dotDone: { backgroundColor: colors.primary },
   line: { position: 'absolute', left: 6, top: 18, bottom: -8, width: 2, backgroundColor: colors.border },
   stepText: { color: colors.muted, fontWeight: '800' },
-  stepTextDone: { color: colors.charcoal },
+  stepTextDone: { color: colors.text },
   timestamp: { color: colors.muted, fontSize: 12, marginTop: 2 },
   empty: { color: colors.muted, textAlign: 'center', padding: 20 },
   itemRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginBottom: 10 },
-  itemName: { color: colors.charcoal, fontWeight: '900' },
+  itemName: { color: colors.text, fontWeight: '900' },
   itemPrice: { color: colors.primary, fontWeight: '900' },
   totalCard: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginTop: 8 },
   totalRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
-  totalValue: { fontWeight: '800', color: colors.charcoal },
-  grand: { fontSize: 18, fontWeight: '900', color: colors.charcoal },
+  totalValue: { fontWeight: '800', color: colors.text },
+  grand: { fontSize: 18, fontWeight: '900', color: colors.text },
 });
+}

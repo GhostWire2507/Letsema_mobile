@@ -3,10 +3,12 @@ import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-nativ
 import * as Location from 'expo-location';
 
 import { useAuth } from '../../contexts/AuthContext';
-import { colors } from '../../constants/theme';
+import { useThemeColors } from '../../contexts/ThemeContext';
 
 export default function AddressesScreen() {
   const { user, updateUser } = useAuth();
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
   const [address, setAddress] = useState(user?.address || '');
   const [isLocating, setIsLocating] = useState(false);
 
@@ -53,6 +55,7 @@ export default function AddressesScreen() {
           value={address}
           onChangeText={setAddress}
           placeholder="Street, area, city"
+          placeholderTextColor={colors.subtle}
           style={styles.input}
           multiline
         />
@@ -71,16 +74,18 @@ export default function AddressesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors) {
+  return StyleSheet.create({
   container: { flex: 1, padding: 16, paddingTop: 56, backgroundColor: colors.background },
-  title: { fontSize: 28, fontWeight: '900', color: colors.charcoal },
+  title: { fontSize: 28, fontWeight: '900', color: colors.text },
   subtitle: { color: colors.muted, marginTop: 8, marginBottom: 16, lineHeight: 21 },
   card: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginBottom: 12 },
-  label: { fontWeight: '900', color: colors.charcoal, marginBottom: 8 },
-  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 8, padding: 12, minHeight: 90, textAlignVertical: 'top', marginBottom: 12 },
+  label: { fontWeight: '900', color: colors.text, marginBottom: 8 },
+  input: { borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surfaceAlt, color: colors.text, borderRadius: 8, padding: 12, minHeight: 90, textAlignVertical: 'top', marginBottom: 12 },
   primaryButton: { backgroundColor: colors.primary, borderRadius: 8, paddingVertical: 13, alignItems: 'center' },
   primaryText: { color: '#fff', fontWeight: '900' },
   copy: { color: colors.muted, lineHeight: 20, marginBottom: 12 },
   secondaryButton: { borderWidth: 1, borderColor: colors.secondary, borderRadius: 8, paddingVertical: 13, alignItems: 'center' },
   secondaryText: { color: colors.secondary, fontWeight: '900' },
 });
+}

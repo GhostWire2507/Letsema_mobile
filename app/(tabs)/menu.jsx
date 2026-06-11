@@ -3,20 +3,28 @@ import { FlashList } from '@shopify/flash-list';
 import { Alert, Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { useAuth } from '../../contexts/AuthContext';
-import { deleteMeal, subscribeKitchenMeals, updateMeal } from '../../firestoreService';
-import { colors, money } from '../../constants/theme';
+import { useThemeColors } from '../../contexts/ThemeContext';
+import { deleteMeal, subscribeOwnedKitchen, subscribeKitchenMeals, updateMeal } from '../../firestoreService';
+import { money } from '../../constants/theme';
 
 export default function MenuScreen() {
   const { user } = useAuth();
+  const [kitchen, setKitchen] = useState(null);
   const [meals, setMeals] = useState([]);
   const [editingMeal, setEditingMeal] = useState(null);
   const [editForm, setEditForm] = useState({ name: '', price: '', category: '', description: '' });
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
 
-  useEffect(() => subscribeKitchenMeals(user?.id, setMeals), [user?.id]);
+  useEffect(() => subscribeOwnedKitchen(user, setKitchen), [user]);
+
+  const kitchenOwnerId = kitchen?.ownerId || user?.id;
+
+  useEffect(() => subscribeKitchenMeals(kitchenOwnerId, setMeals, kitchen ? [kitchen] : []), [kitchenOwnerId, kitchen]);
 
   const handleDelete = async (mealId) => {
     try {
-      await deleteMeal(mealId);
+      await deleteMeal(mealId, kitchenOwnerId);
     } catch (error) {
       Alert.alert('Could not delete meal', error.message || 'Please try again.');
     }
@@ -37,6 +45,7 @@ export default function MenuScreen() {
 
     try {
       await updateMeal(editingMeal.id, {
+        ownerId: kitchenOwnerId,
         name: editForm.name,
         price: Number(editForm.price || 0),
         category: editForm.category,
@@ -60,14 +69,15 @@ export default function MenuScreen() {
           {editingMeal ? (
             <View style={styles.editPanel}>
               <Text style={styles.editTitle}>Editing {editingMeal.name}</Text>
-              <TextInput style={styles.input} value={editForm.name} onChangeText={(name) => setEditForm((form) => ({ ...form, name }))} placeholder="Meal name" />
-              <TextInput style={styles.input} value={editForm.price} onChangeText={(price) => setEditForm((form) => ({ ...form, price }))} placeholder="Price" keyboardType="decimal-pad" />
-              <TextInput style={styles.input} value={editForm.category} onChangeText={(category) => setEditForm((form) => ({ ...form, category }))} placeholder="Category" />
+              <TextInput style={styles.input} value={editForm.name} onChangeText={(name) => setEditForm((form) => ({ ...form, name }))} placeholder="Meal name" placeholderTextColor={colors.subtle} />
+              <TextInput style={styles.input} value={editForm.price} onChangeText={(price) => setEditForm((form) => ({ ...form, price }))} placeholder="Price" placeholderTextColor={colors.subtle} keyboardType="decimal-pad" />
+              <TextInput style={styles.input} value={editForm.category} onChangeText={(category) => setEditForm((form) => ({ ...form, category }))} placeholder="Category" placeholderTextColor={colors.subtle} />
               <TextInput
                 style={[styles.input, styles.textArea]}
                 value={editForm.description}
                 onChangeText={(description) => setEditForm((form) => ({ ...form, description }))}
                 placeholder="Description"
+                placeholderTextColor={colors.subtle}
                 multiline
               />
               <View style={styles.editActions}>
@@ -107,31 +117,33 @@ export default function MenuScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors) {
+  return StyleSheet.create({
   content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: colors.background, flexGrow: 1 },
   header: { marginBottom: 14 },
-  title: { fontSize: 28, fontWeight: '900', color: colors.charcoal },
-  subtitle: { color: '#666', marginTop: 8 },
+  title: { fontSize: 28, fontWeight: '900', color: colors.text },
+  subtitle: { color: colors.muted, marginTop: 8 },
   editPanel: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 8, padding: 14, marginTop: 14 },
-  editTitle: { color: colors.charcoal, fontWeight: '900', marginBottom: 10 },
-  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 8, padding: 12, marginBottom: 10, backgroundColor: '#fff' },
+  editTitle: { color: colors.text, fontWeight: '900', marginBottom: 10 },
+  input: { borderWidth: 1, borderColor: colors.border, color: colors.text, borderRadius: 8, padding: 12, marginBottom: 10, backgroundColor: colors.surfaceAlt },
   textArea: { minHeight: 82, textAlignVertical: 'top' },
   editActions: { flexDirection: 'row', gap: 10 },
   cancelButton: { flex: 1, borderWidth: 1, borderColor: colors.muted, borderRadius: 8, paddingVertical: 11, alignItems: 'center' },
   cancelText: { color: colors.muted, fontWeight: '900' },
   saveButton: { flex: 1, backgroundColor: colors.primary, borderRadius: 8, paddingVertical: 11, alignItems: 'center' },
   saveText: { color: '#fff', fontWeight: '900' },
-  emptyText: { color: '#666', padding: 24, textAlign: 'center' },
+  emptyText: { color: colors.muted, padding: 24, textAlign: 'center' },
   card: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, marginBottom: 12, overflow: 'hidden' },
-  image: { width: 104, minHeight: 118, backgroundColor: '#eee' },
+  image: { width: 104, minHeight: 118, backgroundColor: colors.surfaceAlt },
   body: { flex: 1, padding: 12 },
-  name: { fontSize: 17, fontWeight: '900', color: colors.charcoal },
-  meta: { color: '#666', marginTop: 6 },
+  name: { fontSize: 17, fontWeight: '900', color: colors.text },
+  meta: { color: colors.muted, marginTop: 6 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 },
   rowActions: { flexDirection: 'row', gap: 8 },
-  price: { fontWeight: '900', color: colors.charcoal },
+  price: { fontWeight: '900', color: colors.text },
   editButton: { borderWidth: 1, borderColor: colors.primary, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
   editText: { color: colors.primary, fontWeight: '900' },
   deleteButton: { borderWidth: 1, borderColor: colors.error, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
   deleteText: { color: colors.error, fontWeight: '900' },
 });
+}

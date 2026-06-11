@@ -1,12 +1,20 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getApp, getApps, initializeApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
-import { getAuth } from 'firebase/auth';
+import { getReactNativePersistence, initializeAuth } from 'firebase/auth';
+import { initializeFirestore } from 'firebase/firestore';
 
 import { firebaseConfig } from './firebaseConfig';
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
-const auth = getAuth(app);
+const persistence = getReactNativePersistence(AsyncStorage);
 
-export const db = getFirestore(app);
-export { auth };
+// React Native: use initializeAuth + persistence (required in RN)
+export const auth = initializeAuth(app, {
+  persistence,
+});
+
+export const db = initializeFirestore(app, {
+  experimentalAutoDetectLongPolling: true,
+});
+

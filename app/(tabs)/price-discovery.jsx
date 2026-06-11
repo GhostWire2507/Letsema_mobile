@@ -4,10 +4,14 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { subscribeKitchens, subscribeMeals } from '../../firestoreService';
-import { colors, money } from '../../constants/theme';
+import { money, radii } from '../../constants/theme';
+import { useThemeColors } from '../../contexts/ThemeContext';
+import EmptyState from '../../components/EmptyState';
 
 export default function PriceDiscoveryScreen() {
   const router = useRouter();
+  const colors = useThemeColors();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const [kitchens, setKitchens] = useState([]);
   const [meals, setMeals] = useState([]);
 
@@ -37,9 +41,12 @@ export default function PriceDiscoveryScreen() {
         <View style={styles.header}>
           <Text style={styles.title}>Price discovery</Text>
           <Text style={styles.subtitle}>Compare similar meals across kitchens and spot value.</Text>
+          <View style={styles.comparePill}>
+            <Text style={styles.compareText}>Compare prices</Text>
+          </View>
         </View>
       }
-      ListEmptyComponent={<Text style={styles.empty}>No meals available to compare yet.</Text>}
+      ListEmptyComponent={<EmptyState title="No prices yet" message="Meals will be grouped here once kitchens publish menus." icon="pricetags-outline" />}
       renderItem={({ item }) => (
         <View style={styles.card}>
           <View style={styles.row}>
@@ -61,18 +68,21 @@ export default function PriceDiscoveryScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function createStyles(colors) {
+  return StyleSheet.create({
   content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: colors.background, flexGrow: 1 },
   header: { marginBottom: 14 },
-  title: { fontSize: 28, fontWeight: '900', color: colors.charcoal },
+  title: { fontSize: 28, fontWeight: '900', color: colors.text },
   subtitle: { color: colors.muted, marginTop: 8 },
-  empty: { color: colors.muted, padding: 24, textAlign: 'center' },
-  card: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginBottom: 12 },
+  comparePill: { alignSelf: 'flex-start', backgroundColor: colors.compareBackground, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9, marginTop: 14 },
+  compareText: { color: colors.compareText, fontWeight: '900' },
+  card: { backgroundColor: colors.surface, borderRadius: radii.xl, borderWidth: 1, borderColor: colors.border, padding: 14, marginBottom: 12 },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginBottom: 8 },
-  category: { textTransform: 'capitalize', fontSize: 18, fontWeight: '900', color: colors.charcoal },
+  category: { textTransform: 'capitalize', fontSize: 18, fontWeight: '900', color: colors.text },
   average: { color: colors.secondary, fontWeight: '900' },
   mealRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 10, borderTopWidth: 1, borderTopColor: colors.border },
-  mealName: { fontWeight: '800', color: colors.charcoal },
+  mealName: { fontWeight: '800', color: colors.text },
   meta: { color: colors.muted, marginTop: 3 },
   price: { fontWeight: '900', color: colors.primary },
-});
+  });
+}

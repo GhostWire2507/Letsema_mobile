@@ -3,6 +3,7 @@ import { FlashList } from '@shopify/flash-list';
 import { Alert, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useAuth } from '../../contexts/AuthContext';
+import { useThemeColors } from '../../contexts/ThemeContext';
 import { useCartStore } from '../../cartStore';
 
 export default function CartScreen() {
@@ -12,6 +13,8 @@ export default function CartScreen() {
   const checkout = useCartStore((state) => state.checkout);
   const isCheckingOut = useCartStore((state) => state.isCheckingOut);
   const [lastOrderId, setLastOrderId] = useState(null);
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
 
   const totals = useMemo(() => {
     const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -80,30 +83,32 @@ export default function CartScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: '#F8F8F7', flexGrow: 1 },
+function createStyles(colors) {
+  return StyleSheet.create({
+  content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: colors.background, flexGrow: 1 },
   header: { marginBottom: 14 },
-  title: { fontSize: 28, fontWeight: '800', color: '#161616' },
-  success: { marginTop: 8, color: '#117A37', fontWeight: '700' },
-  emptyText: { color: '#666', padding: 24, textAlign: 'center' },
-  card: { flexDirection: 'row', backgroundColor: '#fff', borderRadius: 8, borderWidth: 1, borderColor: '#eee', marginBottom: 12, overflow: 'hidden' },
-  image: { width: 96, minHeight: 118, backgroundColor: '#eee' },
+  title: { fontSize: 28, fontWeight: '800', color: colors.text },
+  success: { marginTop: 8, color: colors.success, fontWeight: '700' },
+  emptyText: { color: colors.muted, padding: 24, textAlign: 'center' },
+  card: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, marginBottom: 12, overflow: 'hidden' },
+  image: { width: 96, minHeight: 118, backgroundColor: colors.surfaceAlt },
   body: { flex: 1, padding: 12 },
-  name: { fontSize: 17, fontWeight: '800', color: '#161616' },
-  meta: { color: '#777', marginTop: 4 },
-  price: { fontWeight: '800', marginTop: 8 },
+  name: { fontSize: 17, fontWeight: '800', color: colors.text },
+  meta: { color: colors.muted, marginTop: 4 },
+  price: { color: colors.text, fontWeight: '800', marginTop: 8 },
   quantityRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 10 },
-  quantityButton: { width: 34, height: 34, borderRadius: 8, backgroundColor: '#111', alignItems: 'center', justifyContent: 'center' },
+  quantityButton: { width: 34, height: 34, borderRadius: 8, backgroundColor: colors.mode === 'dark' ? colors.elevated : '#111', alignItems: 'center', justifyContent: 'center', borderWidth: colors.mode === 'dark' ? 1 : 0, borderColor: colors.border },
   quantityButtonText: { color: '#fff', fontSize: 18, fontWeight: '900' },
-  quantity: { minWidth: 24, textAlign: 'center', fontWeight: '800' },
-  footer: { backgroundColor: '#fff', borderRadius: 8, borderWidth: 1, borderColor: '#eee', padding: 14, marginTop: 8 },
+  quantity: { minWidth: 24, color: colors.text, textAlign: 'center', fontWeight: '800' },
+  footer: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginTop: 8 },
   totalRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
-  totalLabel: { color: '#666' },
-  totalValue: { fontWeight: '700' },
-  grandRow: { flexDirection: 'row', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: '#eee', paddingTop: 12, marginTop: 4 },
-  grandLabel: { fontSize: 18, fontWeight: '900' },
-  grandValue: { fontSize: 18, fontWeight: '900' },
-  checkoutButton: { backgroundColor: '#3A7D44', borderRadius: 8, paddingVertical: 14, alignItems: 'center', marginTop: 14 },
+  totalLabel: { color: colors.muted },
+  totalValue: { color: colors.text, fontWeight: '700' },
+  grandRow: { flexDirection: 'row', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12, marginTop: 4 },
+  grandLabel: { color: colors.text, fontSize: 18, fontWeight: '900' },
+  grandValue: { color: colors.text, fontSize: 18, fontWeight: '900' },
+  checkoutButton: { backgroundColor: colors.primary, borderRadius: 8, paddingVertical: 14, alignItems: 'center', marginTop: 14 },
   checkoutButtonDisabled: { opacity: 0.45 },
   checkoutText: { color: '#fff', fontWeight: '900', fontSize: 16 },
 });
+}

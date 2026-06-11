@@ -1,13 +1,27 @@
 import React, { useEffect } from 'react';
 import { Stack, useRouter, useSegments } from 'expo-router';
-import { View, ActivityIndicator } from 'react-native';
+import * as SplashScreen from 'expo-splash-screen';
 import { AuthProvider, useAuth } from '../contexts/AuthContext';
-import { colors } from '../constants/theme';
+import { ThemeProvider, useThemeColors } from '../contexts/ThemeContext';
+import { useCartStore } from '../cartStore';
+import LaunchAnimation from '../components/LaunchAnimation';
+
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootLayoutNav() {
   const { user, isLoading } = useAuth();
+  const colors = useThemeColors();
   const segments = useSegments();
   const router = useRouter();
+  const setActiveCartOwner = useCartStore((state) => state.setActiveOwner);
+
+  useEffect(() => {
+    SplashScreen.hideAsync().catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    setActiveCartOwner(user?.id || user?.uid || 'guest');
+  }, [setActiveCartOwner, user?.id, user?.uid]);
 
   useEffect(() => {
     if (isLoading) return;
@@ -28,40 +42,29 @@ function RootLayoutNav() {
     if (!user && requiresAuth) {
       router.replace('/(auth)/login');
     } else if (user && inAuthGroup) {
-      if (user.role === 'kitchen_partner') {
-        router.replace('/(tabs)/seller');
-      } else if (user.role === 'delivery_driver') {
-        router.replace('/(tabs)/driver');
-      } else if (user.role === 'admin') {
-        router.replace('/(tabs)/admin');
-      } else {
-        router.replace('/(tabs)');
-      }
+      router.replace('/(tabs)/dashboard');
     } else if (user && roleRoutes[route] && user.role !== roleRoutes[route]) {
       router.replace('/(tabs)');
     }
   }, [user, isLoading, segments, router]);
 
-  if (isLoading) {
-    return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <ActivityIndicator size="large" color={colors.primary} />
-      </View>
-    );
-  }
-
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-    </Stack>
+    <>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+      </Stack>
+      <LaunchAnimation />
+    </>
   );
 }
 
 export default function RootLayout() {
   return (
-    <AuthProvider>
-      <RootLayoutNav />
-    </AuthProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <RootLayoutNav />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

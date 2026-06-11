@@ -4,6 +4,7 @@ import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { useAuth } from '../../contexts/AuthContext';
+import { useThemeColors } from '../../contexts/ThemeContext';
 import { subscribeDriverOrders, updateOrder } from '../../firestoreService';
 import { OrderStatus } from '../../types';
 
@@ -11,6 +12,8 @@ export default function DriverScreen() {
   const { user } = useAuth();
   const router = useRouter();
   const [orders, setOrders] = useState([]);
+  const colors = useThemeColors();
+  const styles = createStyles(colors);
 
   useEffect(() => subscribeDriverOrders(user?.id, setOrders), [user?.id]);
 
@@ -21,7 +24,7 @@ export default function DriverScreen() {
 
   const setStatus = async (orderId, status) => {
     try {
-      await updateOrder(orderId, { status });
+      await updateOrder(orderId, { status }, user);
     } catch (error) {
       Alert.alert('Could not update delivery', error.message || 'Please try again.');
     }
@@ -61,17 +64,19 @@ export default function DriverScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: '#F8F8F7', flexGrow: 1 },
+function createStyles(colors) {
+  return StyleSheet.create({
+  content: { padding: 16, paddingTop: 56, paddingBottom: 32, backgroundColor: colors.background, flexGrow: 1 },
   header: { marginBottom: 14 },
-  title: { fontSize: 28, fontWeight: '900', color: '#161616' },
-  subtitle: { color: '#666', marginTop: 8 },
-  emptyText: { color: '#666', padding: 24, textAlign: 'center' },
-  card: { backgroundColor: '#fff', borderRadius: 8, borderWidth: 1, borderColor: '#eee', padding: 14, marginBottom: 12 },
-  name: { fontSize: 17, fontWeight: '900', color: '#161616' },
-  meta: { color: '#666', marginTop: 6 },
-  status: { color: '#3A7D44', fontWeight: '800', textTransform: 'capitalize', marginTop: 8 },
+  title: { fontSize: 28, fontWeight: '900', color: colors.text },
+  subtitle: { color: colors.muted, marginTop: 8 },
+  emptyText: { color: colors.muted, padding: 24, textAlign: 'center' },
+  card: { backgroundColor: colors.surface, borderRadius: 8, borderWidth: 1, borderColor: colors.border, padding: 14, marginBottom: 12 },
+  name: { fontSize: 17, fontWeight: '900', color: colors.text },
+  meta: { color: colors.muted, marginTop: 6 },
+  status: { color: colors.primaryDark, fontWeight: '800', textTransform: 'capitalize', marginTop: 8 },
   actions: { flexDirection: 'row', gap: 8, marginTop: 12 },
-  actionButton: { flex: 1, backgroundColor: '#111', borderRadius: 8, paddingVertical: 10, alignItems: 'center' },
+  actionButton: { flex: 1, backgroundColor: colors.mode === 'dark' ? colors.elevated : '#111', borderRadius: 8, paddingVertical: 10, alignItems: 'center', borderWidth: colors.mode === 'dark' ? 1 : 0, borderColor: colors.border },
   actionText: { color: '#fff', fontWeight: '800', fontSize: 12 },
 });
+}

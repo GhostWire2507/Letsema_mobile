@@ -17,7 +17,7 @@ import {
 } from 'firebase/firestore';
 
 import { db } from './firebase';
-import { OrderStatus } from './types';
+import { OrderStatus, UserRole } from './types';
 
 export const collectionNames = {
   users: 'users',
@@ -67,12 +67,41 @@ export function todayName(date = new Date()) {
   return date.toLocaleDateString(undefined, { weekday: 'long' });
 }
 
+const trackingStepLabels = ['Order Received', 'Preparing', 'Ready For Pickup', 'Picked Up', 'On The Way', 'Delivered'];
+
+const trackingStepByStatus = {
+  [OrderStatus.PENDING]: 0,
+  [OrderStatus.ACCEPTED]: 0,
+  [OrderStatus.PREPARING]: 1,
+  [OrderStatus.READY_FOR_PICKUP]: 2,
+  [OrderStatus.PICKED_UP]: 3,
+  [OrderStatus.IN_TRANSIT]: 4,
+  [OrderStatus.DELIVERED]: 5,
+  [OrderStatus.COMPLETED]: 5,
+};
+
+function buildTrackingSteps(status, existingSteps = []) {
+  const completedThrough = trackingStepByStatus[status] ?? 0;
+  const now = new Date().toISOString();
+
+  return trackingStepLabels.map((label, index) => {
+    const existing = existingSteps.find((step) => step.label === label) || {};
+    const completed = index <= completedThrough;
+    return {
+      label,
+      completed,
+      timestamp: completed ? existing.timestamp || now : null,
+    };
+  });
+}
+
 export function normalizeKitchen(docId, data = {}) {
   const latitude = Number(data.latitude ?? data.location?.latitude ?? data.coordinates?.latitude);
   const longitude = Number(data.longitude ?? data.location?.longitude ?? data.coordinates?.longitude);
 
   return {
     id: docId || data.id,
+    ownerId: data.ownerId || data.kitchenPartnerId || data.vendorId || docId || data.id,
     name: data.name || data.kitchenName || 'Kitchen',
     logo: data.logo || data.avatar || fallbackImage,
     avatar: data.avatar || data.logo || fallbackImage,
@@ -93,6 +122,29 @@ export function normalizeKitchen(docId, data = {}) {
     isOpen: data.isOpen ?? data.status === 'active',
     createdAt: toIsoDate(data.createdAt),
   };
+}
+
+function kitchenOwnerIds(kitchenIdOrUser) {
+  const id = typeof kitchenIdOrUser === 'string' ? kitchenIdOrUser : kitchenIdOrUser?.id || kitchenIdOrUser?.uid;
+  const kitchenId = typeof kitchenIdOrUser === 'string' ? kitchenIdOrUser : kitchenIdOrUser?.kitchenId;
+  return [...new Set([id, kitchenId].filter(Boolean))];
+}
+
+function ownsKitchenRecord(record, ownerIds = []) {
+  const ids = new Set(ownerIds);
+  return ids.has(record?.id) || ids.has(record?.ownerId) || ids.has(record?.kitchenId) || ids.has(record?.kitchenPartnerId) || ids.has(record?.vendorId);
+}
+
+function canAccessOrder(order, user) {
+  if (!order || !user?.id) return false;
+  if (user.role === UserRole.ADMIN || user.role === 'admin') return true;
+  return order.userId === user.id || order.vendorId === user.id || order.driverId === user.id;
+}
+
+function canUpdateOrder(order, user) {
+  if (!order || !user?.id) return false;
+  if (user.role === UserRole.ADMIN || user.role === 'admin') return true;
+  return order.vendorId === user.id || order.driverId === user.id;
 }
 
 export function normalizeMeal(docId, data = {}, kitchens = [], userLocation = null) {
@@ -141,6 +193,7 @@ export function normalizeSpecial(docId, data = {}, meals = [], kitchens = []) {
     mealId,
     meal,
     kitchenId,
+    kitchenPartnerId: data.kitchenPartnerId || kitchenId,
     kitchenName: data.kitchenName || kitchen?.name || meal?.kitchenName || '',
     discount: Number(data.discount || 0),
     dayOfWeek: data.dayOfWeek || todayName(),
@@ -193,6 +246,19 @@ export function subscribeKitchens(callback) {
   });
 }
 
+export function subscribeOwnedKitchen(user, callback) {
+  const ownerIds = kitchenOwnerIds(user);
+  if (!ownerIds.length) {
+    callback(null);
+    return emptyUnsubscribe;
+  }
+
+  return subscribeCollection(collectionNames.kitchens, (kitchens) => {
+    const owned = kitchens.map((item) => normalizeKitchen(item.id, item)).find((item) => ownsKitchenRecord(item, ownerIds));
+    callback(owned || null);
+  });
+}
+
 export function subscribeMeals(callback, kitchens = [], userLocation = null) {
   return subscribeCollection(
     collectionNames.meals,
@@ -209,13 +275,21 @@ export function subscribeKitchenMeals(kitchenId, callback, kitchens = []) {
 
   return subscribeCollection(
     collectionNames.meals,
-    (meals) =>
-      callback(
-        meals
-          .filter((item) => item.kitchenId === kitchenId || item.kitchenPartnerId === kitchenId || item.vendorId === kitchenId)
-          .map((item) => normalizeMeal(item.id, item, kitchens))
-      ),
-    { constraints: [orderBy('createdAt', 'desc'), limit(100)] }
+    (meals) => callback(meals.map((item) => normalizeMeal(item.id, item, kitchens))),
+    { constraints: [where('kitchenPartnerId', '==', kitchenId), orderBy('createdAt', 'desc'), limit(100)] }
+  );
+}
+
+export function subscribeKitchenSpecials(kitchenId, callback, meals = [], kitchens = []) {
+  if (!kitchenId) {
+    callback([]);
+    return emptyUnsubscribe;
+  }
+
+  return subscribeCollection(
+    collectionNames.dailySpecials,
+    (specials) => callback(specials.map((item) => normalizeSpecial(item.id, item, meals, kitchens))),
+    { constraints: [where('kitchenPartnerId', '==', kitchenId), orderBy('createdAt', 'desc'), limit(100)] }
   );
 }
 
@@ -298,6 +372,7 @@ export function subscribeOrders(callback, max = 100) {
 
 export async function createMeal(mealData) {
   if (!db) throw new Error('Firebase is not configured. Menu management requires Firestore.');
+  if (!mealData.kitchenPartnerId && !mealData.kitchenId) throw new Error('Meal must be attached to a kitchen owner.');
 
   const mealRef = await addDoc(collection(db, collectionNames.meals), {
     ...mealData,
@@ -316,19 +391,29 @@ export async function createMeal(mealData) {
 
 export async function updateMeal(mealId, updates) {
   if (!db || !mealId) throw new Error('Firebase is not configured. Menu management requires Firestore.');
+  if (updates?.ownerId) {
+    const meal = await getDocument(collectionNames.meals, mealId);
+    if (!ownsKitchenRecord(meal, kitchenOwnerIds(updates.ownerId))) throw new Error('You can only update meals owned by your kitchen.');
+    delete updates.ownerId;
+  }
   await updateDoc(doc(db, collectionNames.meals, mealId), {
     ...updates,
     updatedAt: serverTimestamp(),
   });
 }
 
-export async function deleteMeal(mealId) {
+export async function deleteMeal(mealId, ownerId = null) {
   if (!db || !mealId) throw new Error('Firebase is not configured. Menu management requires Firestore.');
+  if (ownerId) {
+    const meal = await getDocument(collectionNames.meals, mealId);
+    if (!ownsKitchenRecord(meal, kitchenOwnerIds(ownerId))) throw new Error('You can only delete meals owned by your kitchen.');
+  }
   await deleteDoc(doc(db, collectionNames.meals, mealId));
 }
 
 export async function createSpecial(specialData) {
   if (!db) throw new Error('Firebase is not configured. Special creation requires Firestore.');
+  if (!specialData.kitchenPartnerId && !specialData.kitchenId) throw new Error('Special must be attached to a kitchen owner.');
 
   const specialRef = await addDoc(collection(db, collectionNames.dailySpecials), {
     ...specialData,
@@ -344,14 +429,23 @@ export async function createSpecial(specialData) {
 
 export async function updateSpecial(specialId, updates) {
   if (!db || !specialId) throw new Error('Firebase is not configured. Special management requires Firestore.');
+  if (updates?.ownerId) {
+    const special = await getDocument(collectionNames.dailySpecials, specialId);
+    if (!ownsKitchenRecord(special, kitchenOwnerIds(updates.ownerId))) throw new Error('You can only update specials owned by your kitchen.');
+    delete updates.ownerId;
+  }
   await updateDoc(doc(db, collectionNames.dailySpecials, specialId), {
     ...updates,
     updatedAt: serverTimestamp(),
   });
 }
 
-export async function deleteSpecial(specialId) {
+export async function deleteSpecial(specialId, ownerId = null) {
   if (!db || !specialId) throw new Error('Firebase is not configured. Special management requires Firestore.');
+  if (ownerId) {
+    const special = await getDocument(collectionNames.dailySpecials, specialId);
+    if (!ownsKitchenRecord(special, kitchenOwnerIds(ownerId))) throw new Error('You can only delete specials owned by your kitchen.');
+  }
   await deleteDoc(doc(db, collectionNames.dailySpecials, specialId));
 }
 
@@ -476,14 +570,10 @@ export async function createOrder(orderData) {
   await setDoc(doc(db, collectionNames.deliveryTracking, orderRef.id), {
     orderId: orderRef.id,
     userId: orderData.userId,
+    vendorId: orderData.vendorId || '',
+    driverId: orderData.driverId || '',
     status: OrderStatus.PENDING,
-    steps: ['Order Received', 'Preparing', 'Ready For Pickup', 'Picked Up', 'On The Way', 'Delivered'].map(
-      (label, index) => ({
-        label,
-        completed: index === 0,
-        timestamp: index === 0 ? new Date().toISOString() : null,
-      })
-    ),
+    steps: buildTrackingSteps(OrderStatus.PENDING),
     updatedAt: serverTimestamp(),
   });
 
@@ -502,20 +592,58 @@ export async function createOrder(orderData) {
   };
 }
 
-export async function updateOrder(orderId, updates) {
+export async function updateOrder(orderId, updates, actor = null) {
   if (!db || !orderId) throw new Error('Firebase is not configured. Order management requires Firestore.');
-  await updateDoc(doc(db, collectionNames.orders, orderId), {
+  const orderRef = doc(db, collectionNames.orders, orderId);
+  const orderSnapshot = await getDoc(orderRef);
+  if (!orderSnapshot.exists()) throw new Error(`Order ${orderId} does not exist in Firestore.`);
+  const order = { id: orderSnapshot.id, ...orderSnapshot.data() };
+  if (actor && !canUpdateOrder(order, actor)) throw new Error('You are not allowed to update this order.');
+
+  await updateDoc(orderRef, {
     ...updates,
     updatedAt: serverTimestamp(),
   });
+
+  if (updates?.status || updates?.driverId) {
+    const trackingRef = doc(db, collectionNames.deliveryTracking, orderId);
+    const trackingSnapshot = await getDoc(trackingRef);
+    const existingTracking = trackingSnapshot.exists() ? trackingSnapshot.data() : {};
+    const currentStatus = updates.status || order.status || OrderStatus.PENDING;
+
+    await setDoc(
+      trackingRef,
+      {
+        orderId,
+        userId: order.userId || '',
+        vendorId: order.vendorId || '',
+        driverId: updates.driverId || order.driverId || '',
+        status: currentStatus,
+        steps:
+          currentStatus === OrderStatus.CANCELLED
+            ? existingTracking.steps || buildTrackingSteps(OrderStatus.PENDING)
+            : buildTrackingSteps(currentStatus, existingTracking.steps),
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    );
+  }
 }
 
-export async function assignDriver(orderId, driver) {
+export async function assignDriver(orderId, driver, actor = null) {
   if (!driver?.id) throw new Error('Choose a driver before assigning delivery.');
   await updateOrder(orderId, {
     driverId: driver.id,
     driverName: driver.name || driver.email || 'Driver',
-  });
+    driverLocation: driver.currentLocation || null,
+  }, actor);
+}
+
+export async function getAuthorizedOrder(orderId, user) {
+  const order = await getDocument(collectionNames.orders, orderId);
+  if (!order) return null;
+  if (!canAccessOrder(order, user)) throw new Error('You are not allowed to view this order.');
+  return order;
 }
 
 export async function updateUserStatus(userId, status, updates = {}) {
